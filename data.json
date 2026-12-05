@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05 10:44",
-  "run_type": "evening",
+  "generated_at": "2026-12-05 13:14",
+  "run_type": "morning",
   "us_market": {
     "sp500": {
       "value": "7,297.07",
@@ -8,7 +8,7 @@
       "asof": "12/5終値"
     },
     "dow": {
-      "value": "50,760.79",
+      "value": "50,760.80",
       "change_pct": -0.77,
       "asof": "12/5終値"
     },
@@ -29,19 +29,17 @@
     "asof": "12/5終値"
   },
   "nikkei_futures": {
-    "value": "60,105.00",
-    "change_pct": -2.72,
+    "value": "60,150.00",
+    "change_pct": -2.65,
     "asof": "12/5終値"
   },
   "nikkei225": {
     "value": "59,944.73",
-    "change_pct": -1.13,
+    "change_pct": -2.7,
     "asof": "12/4終値"
   },
   "overnight_news": [],
-  "tdnet_morning": [],
-  "movers_morning": [],
-  "tdnet_afterclose": [
+  "tdnet_morning": [
     {
       "time": "08:00",
       "code": "―",
@@ -203,6 +201,8 @@
       "tag": "他"
     }
   ],
+  "movers_morning": [],
+  "tdnet_afterclose": [],
   "afterclose_news": [],
   "movers_afterclose": [],
   "technical": [
@@ -937,85 +937,85 @@
     "code": "ＧＭＯ－ＰＰ"
   },
   "data_updated_at": {
-    "market_quotes": "2026-12-05 10:44",
-    "tdnet_afterclose": "2026-12-05 10:44",
-    "technical": "2026-12-05 10:44",
-    "growth_candidates": "2026-12-05 10:44",
-    "pre_earnings_watch": "2026-12-05 10:44",
-    "edinet_large_holdings": "2026-12-05 10:44",
-    "economic_calendar": "2026-12-05 10:44",
-    "pre_earnings_indicator": "2026-12-05 10:45"
+    "market_quotes": "2026-12-05 13:14",
+    "tdnet_morning": "2026-12-05 13:14",
+    "technical": "2026-12-05 13:14",
+    "growth_candidates": "2026-12-05 13:14",
+    "pre_earnings_watch": "2026-12-05 13:14",
+    "edinet_large_holdings": "2026-12-05 13:14",
+    "economic_calendar": "2026-12-05 13:14",
+    "pre_earnings_indicator": "2026-12-05 13:15"
   },
   "edinet_large_holdings": [],
   "data_status": {
     "market_quotes": {
       "state": "updated",
-      "checked_at": "2026-12-05 10:44",
+      "checked_at": "2026-12-05 13:14",
       "message": "今回の実行で取得・更新しました。"
     },
     "tdnet_morning": {
-      "state": "not_requested",
-      "checked_at": "2026-12-05 10:44",
-      "message": "今回の実行モードでは更新対象外です。"
+      "state": "updated",
+      "checked_at": "2026-12-05 13:14",
+      "message": "今回の実行で取得・更新しました。"
     },
     "tdnet_afterclose": {
-      "state": "updated",
-      "checked_at": "2026-12-05 10:44",
-      "message": "今回の実行で取得・更新しました。"
+      "state": "not_requested",
+      "checked_at": "2026-12-05 13:14",
+      "message": "今回の実行モードでは更新対象外です。"
     },
     "technical": {
       "state": "updated",
-      "checked_at": "2026-12-05 10:44",
+      "checked_at": "2026-12-05 13:14",
       "message": "今回の実行で取得・更新しました。"
     },
     "growth_candidates": {
       "state": "updated",
-      "checked_at": "2026-12-05 10:44",
+      "checked_at": "2026-12-05 13:14",
       "message": "今回の実行で取得・更新しました。"
     },
     "pre_earnings_watch": {
       "state": "updated",
-      "checked_at": "2026-12-05 10:44",
+      "checked_at": "2026-12-05 13:14",
       "message": "今回の実行で取得・更新しました。"
     },
     "overnight_news": {
-      "state": "not_requested",
-      "checked_at": "2026-12-05 10:45",
-      "message": "今回の実行モードでは更新対象外です。"
-    },
-    "afterclose_news": {
       "state": "unavailable",
-      "checked_at": "2026-12-05 10:45",
+      "checked_at": "2026-12-05 13:15",
       "message": "ニュース分析APIで取得できませんでした。"
     },
-    "movers_morning": {
+    "afterclose_news": {
       "state": "not_requested",
-      "checked_at": "2026-12-05 10:45",
+      "checked_at": "2026-12-05 13:15",
       "message": "今回の実行モードでは更新対象外です。"
     },
-    "movers_afterclose": {
+    "movers_morning": {
       "state": "unavailable",
-      "checked_at": "2026-12-05 10:45",
+      "checked_at": "2026-12-05 13:15",
       "message": "話題株分析APIで取得できませんでした。"
+    },
+    "movers_afterclose": {
+      "state": "not_requested",
+      "checked_at": "2026-12-05 13:15",
+      "message": "今回の実行モードでは更新対象外です。"
     },
     "us_good_news": {
       "state": "unavailable",
-      "checked_at": "2026-12-05 10:45",
+      "checked_at": "2026-12-05 13:15",
       "message": "ニュース分析APIで取得できませんでした。"
     },
     "edinet_large_holdings": {
       "state": "empty",
-      "checked_at": "2026-12-05 10:44",
+      "checked_at": "2026-12-05 13:14",
       "message": "取得済み・該当する大量保有報告書はありません。"
     },
     "economic_calendar": {
       "state": "updated",
-      "checked_at": "2026-12-05 10:44",
+      "checked_at": "2026-12-05 13:14",
       "message": "今回の実行で取得・更新しました。"
     },
     "pre_earnings_indicator": {
       "state": "updated",
-      "checked_at": "2026-12-05 10:45",
+      "checked_at": "2026-12-05 13:15",
       "message": "今回の実行で取得・更新しました。"
     }
   },
