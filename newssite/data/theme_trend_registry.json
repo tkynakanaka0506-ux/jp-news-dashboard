@@ -990,6 +990,35 @@
      ],
      "source": "au Webポータル",
      "title": "日銀、12月会合で利上げ方針議論 1.25％→1.5％ 物価2％からの上ぶれ防ぐ"
+    },
+    {
+     "actor_types": [
+      "media"
+     ],
+     "date": "2026-12-11",
+     "item_id": "32ea4e51979d",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "gov_policy",
+      "multi_source"
+     ],
+     "source": "TBS NEWS DIG",
+     "title": "日銀 来週の決定会合で政策金利1.5%へ引き上げ議論へ 利上げなら9月以来3か月ぶり"
+    },
+    {
+     "actor_types": [
+      "media"
+     ],
+     "date": "2026-12-11",
+     "item_id": "15cd41ff89b9",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "multi_source"
+     ],
+     "source": "読売新聞",
+     "title": "日銀の金融政策決定会合、政策金利１・５％への引き上げで調整…物価上振れリスクに対応"
     }
    ],
    "first_seen": "2026-09-20",
@@ -1000,7 +1029,7 @@
     "media": "2026-09-20",
     "research": "2026-09-20"
    },
-   "occurrences": 514,
+   "occurrences": 515,
    "signals": {
     "multi_source": "2026-09-20"
    }
@@ -1097,7 +1126,7 @@
    ],
    "first_seen": "2026-10-02",
    "milestones": {},
-   "occurrences": 64
+   "occurrences": 65
   },
   "cyber": {
    "events": [
@@ -1546,7 +1575,7 @@
     "government_jp": "2026-10-15",
     "media": "2026-10-15"
    },
-   "occurrences": 69
+   "occurrences": 70
   },
   "ev": {
    "events": [
@@ -1693,7 +1722,7 @@
    "milestones": {
     "government_foreign": "2026-10-02"
    },
-   "occurrences": 36
+   "occurrences": 37
   },
   "fed_hawkish": {
    "events": [
@@ -2198,6 +2227,34 @@
      "signals": [],
      "source": "日本経済新聞",
      "title": "FRB利上げ、27年見通しもタカ派的 利下げ求めるトランプ氏に抵抗"
+    },
+    {
+     "actor_types": [
+      "government_foreign"
+     ],
+     "date": "2026-12-11",
+     "item_id": "81b81ddc867c",
+     "origin_region": "米国",
+     "regions": [
+      "米国"
+     ],
+     "signals": [],
+     "source": "BigGo ファイナンス",
+     "title": "円相場161円台前半、FRB利上げで4カ月半ぶり円安水準に"
+    },
+    {
+     "actor_types": [
+      "government_foreign"
+     ],
+     "date": "2026-12-11",
+     "item_id": "b1c657127bbf",
+     "origin_region": "米国",
+     "regions": [
+      "米国"
+     ],
+     "signals": [],
+     "source": "BigGo ファイナンス",
+     "title": "マイクロソフトがアジュールの「ゲートキーパー」指定で下落、ダウ小幅安 ナスダックとS&P500はFRB利上げ後に小幅高"
     }
    ],
    "first_seen": "2026-09-25",
@@ -2206,7 +2263,7 @@
     "government_foreign": "2026-09-25",
     "media": "2026-10-16"
    },
-   "occurrences": 186
+   "occurrences": 187
   },
   "fusion": {
    "events": [
@@ -4189,7 +4246,7 @@
     "government_jp": "2026-09-20",
     "media": "2026-09-20"
    },
-   "occurrences": 424,
+   "occurrences": 425,
    "signals": {
     "gov_policy": "2026-09-20",
     "gov_source": "2026-09-20",
@@ -5446,7 +5503,7 @@
     "corporate": "2026-10-23",
     "media": "2026-09-20"
    },
-   "occurrences": 304
+   "occurrences": 305
   },
   "rate_cut": {
    "events": [
@@ -5610,7 +5667,7 @@
     "government_foreign": "2026-09-20",
     "media": "2026-10-07"
    },
-   "occurrences": 108,
+   "occurrences": 109,
    "signals": {}
   },
   "robotics": {
@@ -6832,7 +6889,7 @@
     "media": "2026-09-24",
     "research": "2026-10-10"
    },
-   "occurrences": 525,
+   "occurrences": 526,
    "signals": {
     "capex": "2026-09-20"
    }
@@ -7677,7 +7734,7 @@
     "media": "2026-10-08",
     "research": "2026-11-13"
    },
-   "occurrences": 278
+   "occurrences": 279
   },
   "shipbuilding_policy": {
    "events": [
@@ -10027,7 +10084,7 @@
     "media": "2026-09-26",
     "research": "2026-09-27"
    },
-   "occurrences": 410,
+   "occurrences": 411,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -13834,7 +13891,7 @@
     "international_org": "2026-09-24",
     "media": "2026-09-24"
    },
-   "occurrences": 464,
+   "occurrences": 465,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -18047,14 +18104,58 @@
      ],
      "source": "みんかぶ FX/為替",
      "title": "ダウ、ナスダックとも横ばい ＦＯＭＣはタカ派も上下動＝米国株概況"
+    },
+    {
+     "actor_types": [
+      "government_foreign"
+     ],
+     "date": "2026-12-11",
+     "item_id": "b1c657127bbf",
+     "origin_region": "米国",
+     "regions": [
+      "米国"
+     ],
+     "signals": [],
+     "source": "BigGo ファイナンス",
+     "title": "マイクロソフトがアジュールの「ゲートキーパー」指定で下落、ダウ小幅安 ナスダックとS&P500はFRB利上げ後に小幅高"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-11",
+     "item_id": "9be7cc4830c3",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "Yahoo!ファイナンス",
+     "title": "今日の株式見通し－大幅安か ダウ平均とナスダックが3％を超える下落(トレーダーズ・ウェブ)"
+    },
+    {
+     "actor_types": [
+      "media"
+     ],
+     "date": "2026-12-11",
+     "item_id": "5e6a7b17f7f3",
+     "origin_region": null,
+     "regions": [
+      "米国"
+     ],
+     "signals": [
+      "foreign",
+      "multi_source"
+     ],
+     "source": "株探",
+     "title": "ダウ先物、ナスダック１００が下落 このあと米ＣＰＩ＝米国株"
     }
    ],
    "first_seen": "2026-09-20",
    "milestones": {
     "corporate": "2026-11-07",
+    "government_foreign": "2026-12-11",
     "media": "2026-09-23"
    },
-   "occurrences": 544,
+   "occurrences": 545,
    "signals": {}
   },
   "yen_strong": {
@@ -18775,6 +18876,20 @@
      "signals": [],
      "source": "ゴールドオンライン",
      "title": "1ドル＝161円台まで上昇も円安余地は“限定的”か…ただしFOMC後に円安再燃なら「日米協調介入」再開の可能性【今週の米ドル／円「157～162」円の根拠】"
+    },
+    {
+     "actor_types": [
+      "government_foreign"
+     ],
+     "date": "2026-12-11",
+     "item_id": "81b81ddc867c",
+     "origin_region": "米国",
+     "regions": [
+      "米国"
+     ],
+     "signals": [],
+     "source": "BigGo ファイナンス",
+     "title": "円相場161円台前半、FRB利上げで4カ月半ぶり円安水準に"
     }
    ],
    "first_seen": "2026-09-20",
@@ -18783,7 +18898,7 @@
     "government_foreign": "2026-09-21",
     "media": "2026-09-24"
    },
-   "occurrences": 382,
+   "occurrences": 383,
    "signals": {}
   }
  }
