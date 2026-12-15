@@ -1095,7 +1095,7 @@
     "media": "2026-09-20",
     "research": "2026-09-20"
    },
-   "occurrences": 524,
+   "occurrences": 525,
    "signals": {
     "multi_source": "2026-09-20"
    }
@@ -1662,6 +1662,21 @@
      ],
      "source": "BigGo ファイナンス",
      "title": "韓国政府、AIデータセンター・半導体の規制緩和で16.4兆ウォン（約2兆円）投資に道筋"
+    },
+    {
+     "actor_types": [
+      "government_jp"
+     ],
+     "date": "2026-12-16",
+     "item_id": "8f2b0e53fde2",
+     "origin_region": "日本",
+     "regions": [],
+     "signals": [
+      "gov_policy",
+      "gov_source"
+     ],
+     "source": "金融庁",
+     "title": "令和８年犯収法改正に係る規則（案）に対するパブリックコメントの実施について公表しました。"
     }
    ],
    "first_seen": "2026-09-30",
@@ -1670,7 +1685,7 @@
     "government_jp": "2026-10-15",
     "media": "2026-10-15"
    },
-   "occurrences": 71
+   "occurrences": 72
   },
   "ev": {
    "events": [
@@ -2386,7 +2401,7 @@
     "government_foreign": "2026-09-25",
     "media": "2026-10-16"
    },
-   "occurrences": 191
+   "occurrences": 192
   },
   "fusion": {
    "events": [
@@ -4507,6 +4522,20 @@
      ],
      "source": "首相官邸",
      "title": "中国の甘粛省及び寧夏回族自治区で発生した地震を受けた高市内閣総理大臣発習近平・国家主席及び李強・国務院総理への書簡の発出"
+    },
+    {
+     "actor_types": [
+      "government_jp"
+     ],
+     "date": "2026-12-16",
+     "item_id": "8ce9405662e1",
+     "origin_region": "日本",
+     "regions": [],
+     "signals": [
+      "gov_source"
+     ],
+     "source": "首相官邸",
+     "title": "中西内閣官房副長官は令和８年度産業標準化事業の表彰式を行いました"
     }
    ],
    "first_seen": "2026-09-20",
@@ -4514,7 +4543,7 @@
     "government_jp": "2026-09-20",
     "media": "2026-09-20"
    },
-   "occurrences": 434,
+   "occurrences": 435,
    "signals": {
     "gov_policy": "2026-09-20",
     "gov_source": "2026-09-20",
@@ -5538,15 +5567,30 @@
      ],
      "source": "Bloomberg",
      "title": "トランプ米政権、量子コンピューター関連のソフトや機器の輸出を規制"
+    },
+    {
+     "actor_types": [
+      "government_foreign"
+     ],
+     "date": "2026-12-16",
+     "item_id": "0314f8cf90e6",
+     "origin_region": "米国",
+     "regions": [
+      "米国"
+     ],
+     "signals": [],
+     "source": "Infoseek",
+     "title": "米商務省、量子コンピュータ関連機器などを輸出管理対象とする暫定最終規則を発表（米国）"
     }
    ],
    "first_seen": "2026-10-09",
    "milestones": {
+    "government_foreign": "2026-12-16",
     "government_jp": "2026-10-09",
     "media": "2026-11-29",
     "research": "2026-11-05"
    },
-   "occurrences": 45
+   "occurrences": 46
   },
   "rare_earth": {
    "events": [
@@ -5914,6 +5958,22 @@
      ],
      "source": "西日本新聞me",
      "title": "高市首相、G20で習主席けん制 重要鉱物の輸出規制で"
+    },
+    {
+     "actor_types": [
+      "media"
+     ],
+     "date": "2026-12-16",
+     "item_id": "b88bb94e8340",
+     "origin_region": null,
+     "regions": [
+      "中国"
+     ],
+     "signals": [
+      "multi_source"
+     ],
+     "source": "時事ドットコム",
+     "title": "中国、ドイツ半導体関連企業の規制解除 レアアース調達難：時事ドットコム"
     }
    ],
    "first_seen": "2026-09-20",
@@ -5921,7 +5981,7 @@
     "corporate": "2026-10-23",
     "media": "2026-09-20"
    },
-   "occurrences": 311
+   "occurrences": 312
   },
   "rate_cut": {
    "events": [
@@ -7327,6 +7387,23 @@
      ],
      "source": "Infoseek",
      "title": "米商務省、CHIPSプラス法に基づき、グローバルファウンドリーズの半導体研究開発への助成を最終確定（米国）"
+    },
+    {
+     "actor_types": [
+      "government_jp",
+      "media"
+     ],
+     "date": "2026-12-16",
+     "item_id": "cbc39c1e7e8c",
+     "origin_region": "日本",
+     "regions": [],
+     "signals": [
+      "gov_policy",
+      "gov_source",
+      "multi_source"
+     ],
+     "source": "総務省",
+     "title": "データセンター・クラウドサービスの安全性に係る認証制度に関する検討会（第1回）"
     }
    ],
    "first_seen": "2026-09-20",
@@ -7337,7 +7414,7 @@
     "media": "2026-09-24",
     "research": "2026-10-10"
    },
-   "occurrences": 535,
+   "occurrences": 536,
    "signals": {
     "capex": "2026-09-20"
    }
@@ -8202,6 +8279,22 @@
      ],
      "source": "西日本新聞me",
      "title": "高市首相、G20で習主席けん制 重要鉱物の輸出規制で"
+    },
+    {
+     "actor_types": [
+      "media"
+     ],
+     "date": "2026-12-16",
+     "item_id": "b88bb94e8340",
+     "origin_region": null,
+     "regions": [
+      "中国"
+     ],
+     "signals": [
+      "multi_source"
+     ],
+     "source": "時事ドットコム",
+     "title": "中国、ドイツ半導体関連企業の規制解除 レアアース調達難：時事ドットコム"
     }
    ],
    "first_seen": "2026-09-22",
@@ -8212,7 +8305,7 @@
     "media": "2026-10-08",
     "research": "2026-11-13"
    },
-   "occurrences": 288
+   "occurrences": 289
   },
   "shipbuilding_policy": {
    "events": [
@@ -10642,6 +10735,51 @@
      ],
      "source": "Reuters",
      "title": "米台軍事交流は地域平和の「礎」＝台湾国防部長 | ロイター"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-16",
+     "item_id": "1b6bc0023554",
+     "origin_region": null,
+     "regions": [
+      "中国",
+      "台湾"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "フォーカス台湾",
+     "title": "中国による台湾の選挙介入や認知戦、過去最大規模に 社会の対立あおる 国家安全関係者"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-16",
+     "item_id": "e505777bff8c",
+     "origin_region": null,
+     "regions": [
+      "中国",
+      "台湾"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "風傳媒",
+     "title": "【舞台裏】中国側が台湾で育てようとした「魚の骨」とは 高金素梅氏の元側近を巡る政界浸透工作疑惑 | 林益民 | ニュース"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-16",
+     "item_id": "a4aaf2196d4a",
+     "origin_region": null,
+     "regions": [
+      "中国",
+      "台湾"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "千葉テレビ放送株式会社",
+     "title": "もし中国と台湾が本気で戦ったら、どちらが勝つのか？最新データで見る中台の軍事力"
     }
    ],
    "first_seen": "2026-09-20",
@@ -10653,7 +10791,7 @@
     "media": "2026-09-26",
     "research": "2026-09-27"
    },
-   "occurrences": 413,
+   "occurrences": 414,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -14838,6 +14976,42 @@
      ],
      "source": "朝日新聞",
      "title": "ロシア軍、ウクライナで12月25日前後も攻撃停止 国防省が表明"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-16",
+     "item_id": "7506b22cf6d8",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "Yahoo!ニュース",
+     "title": "ウクライナとロシア、クリスマスと年末年始の停戦を確認（ＡＦＰ＝時事）"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-16",
+     "item_id": "7f47474a40cb",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "BBC",
+     "title": "ロシア、クリスマスと新年の停戦への同意を発表　ウクライナはすでに表明"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-16",
+     "item_id": "95452596a579",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "テレ東BIZ",
+     "title": "ロシアとウクライナ クリスマスと年末年始に一時停戦へ"
     }
    ],
    "first_seen": "2026-09-20",
@@ -14847,7 +15021,7 @@
     "international_org": "2026-09-24",
     "media": "2026-09-24"
    },
-   "occurrences": 474,
+   "occurrences": 475,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -19229,6 +19403,37 @@
      ],
      "source": "日本経済新聞",
      "title": "NYダウ一進一退で始まる ハイテク株中心に買い、ナスダックは続伸"
+    },
+    {
+     "actor_types": [
+      "media"
+     ],
+     "date": "2026-12-16",
+     "item_id": "61cfd28afe76",
+     "origin_region": null,
+     "regions": [
+      "米国"
+     ],
+     "signals": [
+      "foreign",
+      "multi_source"
+     ],
+     "source": "株探",
+     "title": "ダウ先物、ナスダック１００とも上昇 オラクル決算で懸念が幾分緩む 米ＰＰＩはまちまち＝米国株"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-16",
+     "item_id": "358affe4f54a",
+     "origin_region": null,
+     "regions": [
+      "米国"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "外為どっとコム",
+     "title": "豪ドル円見通し｜104円台を維持できるか？米国株の軟調が重し、豪雇用統計と日銀会合に注目 2026年12月15日"
     }
    ],
    "first_seen": "2026-09-20",
@@ -19237,7 +19442,7 @@
     "government_foreign": "2026-12-11",
     "media": "2026-09-23"
    },
-   "occurrences": 552,
+   "occurrences": 553,
    "signals": {}
   },
   "yen_strong": {
@@ -19980,7 +20185,7 @@
     "government_foreign": "2026-09-21",
     "media": "2026-09-24"
    },
-   "occurrences": 390,
+   "occurrences": 391,
    "signals": {}
   }
  }
