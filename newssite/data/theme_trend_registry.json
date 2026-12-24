@@ -80,7 +80,7 @@
     "government_foreign": "2026-11-19",
     "government_jp": "2026-10-23"
    },
-   "occurrences": 55,
+   "occurrences": 56,
    "signals": {}
   },
   "aviation_policy": {
@@ -151,90 +151,6 @@
   },
   "boj_hike": {
    "events": [
-    {
-     "actor_types": [
-      "corporate"
-     ],
-     "date": "2026-09-25",
-     "item_id": "ce55133fbb73",
-     "origin_region": null,
-     "regions": [],
-     "signals": [
-      "corporate"
-     ],
-     "source": "nomura.co.jp",
-     "title": "野村證券の日銀見通しを変更 利上げ時期を12月に前倒しもターミナルレートは据え置き 野村證券・森田京平"
-    },
-    {
-     "actor_types": [
-      "media"
-     ],
-     "date": "2026-09-25",
-     "item_id": "15cad481e6f4",
-     "origin_region": null,
-     "regions": [],
-     "signals": [
-      "multi_source"
-     ],
-     "source": "沖縄タイムス社",
-     "title": "長期金利上昇3・075％ 30年ぶり高水準 米金利上昇が波及"
-    },
-    {
-     "actor_types": [
-      "government_foreign"
-     ],
-     "date": "2026-09-25",
-     "item_id": "83014a7cd97b",
-     "origin_region": "米国",
-     "regions": [
-      "米国"
-     ],
-     "signals": [],
-     "source": "財経新聞",
-     "title": "米長期金利が約22年ぶり高水準、30年債利回り5.47%　FRB高官は追加利上げに含み"
-    },
-    {
-     "actor_types": [
-      "government_foreign"
-     ],
-     "date": "2026-09-25",
-     "item_id": "b317d89b8f3d",
-     "origin_region": "米国",
-     "regions": [
-      "米国"
-     ],
-     "signals": [],
-     "source": "日本経済新聞",
-     "title": "米長期金利が上昇、19年ぶり5.2%台 FRB10月利上げ予想7割に拡大"
-    },
-    {
-     "actor_types": [
-      "media"
-     ],
-     "date": "2026-09-25",
-     "item_id": "2d00d76e4897",
-     "origin_region": null,
-     "regions": [],
-     "signals": [
-      "multi_source"
-     ],
-     "source": "朝日新聞",
-     "title": "長期金利、一時3.1% 米金利上昇の波及続き、30年ぶり高水準"
-    },
-    {
-     "actor_types": [
-      "corporate"
-     ],
-     "date": "2026-09-25",
-     "item_id": "46ae0aac4a97",
-     "origin_region": null,
-     "regions": [],
-     "signals": [
-      "corporate"
-     ],
-     "source": "nomura.co.jp",
-     "title": "長期金利の上昇が加速、「ターミナルレート」も引き上がる？ 住宅ローンや債券投資の判断のポイント 野村證券・美和卓"
-    },
     {
      "actor_types": [
       "media"
@@ -1175,7 +1091,7 @@
     "media": "2026-09-20",
     "research": "2026-09-20"
    },
-   "occurrences": 566,
+   "occurrences": 567,
    "signals": {
     "multi_source": "2026-09-20"
    }
@@ -1283,11 +1199,26 @@
      ],
      "source": "Yahoo!ニュース",
      "title": "中国人客激減に負けず、日本でのインバウンド消費はさらに成長（高口康太） - エキスパート"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "447d32036e25",
+     "origin_region": null,
+     "regions": [
+      "中国",
+      "韓国"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "日経クロストレンド",
+     "title": "インバウンド消費“中国半減”続くも全体好調 伸びる「韓国」"
     }
    ],
    "first_seen": "2026-10-02",
    "milestones": {},
-   "occurrences": 67
+   "occurrences": 68
   },
   "cyber": {
    "events": [
@@ -1545,7 +1476,7 @@
     "government_jp": "2026-10-08",
     "media": "2026-10-09"
    },
-   "occurrences": 109
+   "occurrences": 110
   },
   "defense_budget": {
    "events": [
@@ -2918,13 +2849,28 @@
      ],
      "source": "Yahoo!ニュース",
      "title": "中国人客激減に負けず、日本でのインバウンド消費はさらに成長（高口康太） - エキスパート"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "447d32036e25",
+     "origin_region": null,
+     "regions": [
+      "中国",
+      "韓国"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "日経クロストレンド",
+     "title": "インバウンド消費“中国半減”続くも全体好調 伸びる「韓国」"
     }
    ],
    "first_seen": "2026-10-02",
    "milestones": {
     "media": "2026-10-31"
    },
-   "occurrences": 107
+   "occurrences": 108
   },
   "infra_construction_policy": {
    "events": [
@@ -3241,38 +3187,6 @@
   },
   "jp_politics": {
    "events": [
-    {
-     "actor_types": [
-      "government_jp"
-     ],
-     "date": "2026-09-25",
-     "item_id": "7df4fa60b54f",
-     "origin_region": "日本",
-     "regions": [],
-     "signals": [
-      "gov_source"
-     ],
-     "source": "首相官邸",
-     "title": "木原内閣官房長官は次官連絡会議を開催しました"
-    },
-    {
-     "actor_types": [
-      "government_jp",
-      "media"
-     ],
-     "date": "2026-09-25",
-     "item_id": "abd55e33cca1",
-     "origin_region": "日本",
-     "regions": [
-      "日本"
-     ],
-     "signals": [
-      "gov_source",
-      "multi_source"
-     ],
-     "source": "財務省",
-     "title": "片山財務大臣兼内閣府特命担当大臣閣議後記者会見の概要(令和8年9月25日(金曜日))"
-    },
     {
      "actor_types": [
       "government_jp"
@@ -4929,7 +4843,7 @@
     "government_jp": "2026-09-20",
     "media": "2026-09-20"
    },
-   "occurrences": 470,
+   "occurrences": 471,
    "signals": {
     "gov_policy": "2026-09-20",
     "gov_source": "2026-09-20",
@@ -6490,7 +6404,7 @@
     "corporate": "2026-10-23",
     "media": "2026-09-20"
    },
-   "occurrences": 352
+   "occurrences": 353
   },
   "rate_cut": {
    "events": [
@@ -6709,18 +6623,6 @@
   },
   "semi_demand": {
    "events": [
-    {
-     "actor_types": [],
-     "date": "2026-09-25",
-     "item_id": "37e4e2d2adc9",
-     "origin_region": null,
-     "regions": [],
-     "signals": [
-      "capex"
-     ],
-     "source": "note",
-     "title": "AT&S、Marvell向けAI半導体基板を増産へ――マレーシア拠点を拡張、次世代AIインフラ需要を取り込む"
-    },
     {
      "actor_types": [],
      "date": "2026-09-29",
@@ -8137,7 +8039,7 @@
     "media": "2026-09-24",
     "research": "2026-10-10"
    },
-   "occurrences": 574,
+   "occurrences": 575,
    "signals": {
     "capex": "2026-09-20"
    }
@@ -8274,7 +8176,7 @@
     "government_foreign": "2026-11-17",
     "media": "2026-11-17"
    },
-   "occurrences": 63
+   "occurrences": 64
   },
   "semi_regulation": {
    "events": [
@@ -9591,7 +9493,7 @@
     "media": "2026-10-08",
     "research": "2026-11-13"
    },
-   "occurrences": 330
+   "occurrences": 331
   },
   "shipbuilding_policy": {
    "events": [
@@ -12507,60 +12409,6 @@
   },
   "ukraine_russia": {
    "events": [
-    {
-     "actor_types": [],
-     "date": "2026-09-25",
-     "item_id": "5b6c28c68e28",
-     "origin_region": null,
-     "regions": [
-      "米国"
-     ],
-     "signals": [
-      "foreign"
-     ],
-     "source": "Vietnam.vn",
-     "title": "米国は、一時的な停戦ではウクライナ紛争を解決できないことを認めている。"
-    },
-    {
-     "actor_types": [
-      "international_org",
-      "media"
-     ],
-     "date": "2026-09-25",
-     "item_id": "6e29cfa0a1f2",
-     "origin_region": null,
-     "regions": [],
-     "signals": [
-      "foreign",
-      "multi_source"
-     ],
-     "source": "ｄメニューニュース",
-     "title": "ゼレンスキー氏、停戦なければ「ロシアも苦しい冬に」　国連で外交強化訴え"
-    },
-    {
-     "actor_types": [],
-     "date": "2026-09-25",
-     "item_id": "a50311c3787f",
-     "origin_region": null,
-     "regions": [],
-     "signals": [
-      "foreign"
-     ],
-     "source": "ウクルインフォルム通信",
-     "title": "約５０か国、ロシアに対して侵略停止と即時停戦を要求"
-    },
-    {
-     "actor_types": [],
-     "date": "2026-09-25",
-     "item_id": "b80e6b726b60",
-     "origin_region": null,
-     "regions": [],
-     "signals": [
-      "foreign"
-     ],
-     "source": "newsdig.tbs.co.jp",
-     "title": "トランプ大統領とゼレンスキー大統領が会談 ロシアとの「エネルギー停戦」の提案を明らかに 米側に防空システムの供与を強く求める"
-    },
     {
      "actor_types": [],
      "date": "2026-09-26",
@@ -16490,6 +16338,60 @@
      ],
      "source": "読売新聞",
      "title": "ロシアとウクライナが４８時間の「クリスマス停戦」、米軍が履行状況を監視か…双方が「停戦違反」主張"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "1346a17a2648",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "テレ朝NEWS",
+     "title": "ウクライナとロシアがクリスマス停戦 双方が違反主張も「おおむね守られている」"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "d6298d8216e8",
+     "origin_region": null,
+     "regions": [
+      "米国"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "日本経済新聞",
+     "title": "ロシアとウクライナ、Xマス停戦「違反」主張 米国が監視体制"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "adf086c452b8",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "Yahoo!ニュース",
+     "title": "ウクライナがクリスマス停戦に違反、346件確認とロシア主張（ＡＦＰ＝時事）"
+    },
+    {
+     "actor_types": [
+      "government_foreign"
+     ],
+     "date": "2026-12-25",
+     "item_id": "9ce893c6e0f3",
+     "origin_region": "米国",
+     "regions": [
+      "米国"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "BigGo ファイナンス",
+     "title": "ザカリア氏：ウクライナは今年1,000万機のドローンを生産へ、米国防総省の調達は20万機"
     }
    ],
    "first_seen": "2026-09-20",
@@ -16499,7 +16401,7 @@
     "international_org": "2026-09-24",
     "media": "2026-09-24"
    },
-   "occurrences": 514,
+   "occurrences": 515,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -21341,27 +21243,11 @@
     "corporate": "2026-10-28",
     "media": "2026-09-20"
    },
-   "occurrences": 224,
+   "occurrences": 225,
    "signals": {}
   },
   "yen_weak": {
    "events": [
-    {
-     "actor_types": [
-      "media"
-     ],
-     "date": "2026-09-25",
-     "item_id": "7c33526f3565",
-     "origin_region": null,
-     "regions": [
-      "米国"
-     ],
-     "signals": [
-      "multi_source"
-     ],
-     "source": "Yahoo!ニュース",
-     "title": "円安進み1ドル＝159円台に 約3週間ぶり アメリカの利上げ観測高まり受け（テレビ朝日系（ANN））"
-    },
     {
      "actor_types": [
       "government_foreign"
@@ -21897,6 +21783,20 @@
      "signals": [],
      "source": "静岡新聞DIGITAL",
      "title": "【論壇】円安・物価高と米国債の役割（佐藤隆三／ニューヨーク大学 Ｃ・Ｖ・スター講座名誉教授）"
+    },
+    {
+     "actor_types": [
+      "media"
+     ],
+     "date": "2026-12-25",
+     "item_id": "2714d4b0724b",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "multi_source"
+     ],
+     "source": "ザイFX！",
+     "title": "NY外為：ドル・円162円手前から慎重な展開、円安是正介入警戒がくすぶる｜FX・為替ニュース"
     }
    ],
    "first_seen": "2026-09-20",
@@ -21906,7 +21806,7 @@
     "media": "2026-09-24",
     "research": "2026-12-22"
    },
-   "occurrences": 428,
+   "occurrences": 429,
    "signals": {}
   }
  }
