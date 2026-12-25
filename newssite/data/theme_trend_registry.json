@@ -116,6 +116,22 @@
      ],
      "source": "国土交通省(プレスリリース)",
      "title": "航空輸送統計速報（令和8年9月分）"
+    },
+    {
+     "actor_types": [
+      "government_jp",
+      "media"
+     ],
+     "date": "2026-12-25",
+     "item_id": "e9ea65a903f6",
+     "origin_region": "日本",
+     "regions": [],
+     "signals": [
+      "gov_source",
+      "multi_source"
+     ],
+     "source": "国土交通省(プレスリリース)",
+     "title": "航空輸送統計速報（令和8年10月分）"
     }
    ],
    "first_seen": "2026-09-30",
@@ -123,7 +139,7 @@
     "government_jp": "2026-09-30",
     "media": "2026-09-30"
    },
-   "occurrences": 11
+   "occurrences": 12
   },
   "battery_next_gen": {
    "events": [
@@ -1218,7 +1234,7 @@
    ],
    "first_seen": "2026-10-02",
    "milestones": {},
-   "occurrences": 70
+   "occurrences": 71
   },
   "cyber": {
    "events": [
@@ -1469,6 +1485,20 @@
      ],
      "source": "内閣府",
      "title": "内閣府が利用するメール配信サービスに対する不正アクセスによる個人情報漏えいについて【続報】"
+    },
+    {
+     "actor_types": [
+      "government_jp"
+     ],
+     "date": "2026-12-25",
+     "item_id": "75d521e3826c",
+     "origin_region": "日本",
+     "regions": [],
+     "signals": [
+      "gov_source"
+     ],
+     "source": "国土交通省(プレスリリース)",
+     "title": "不正アクセスによる個人情報漏えいの可能性について"
     }
    ],
    "first_seen": "2026-10-08",
@@ -1476,7 +1506,7 @@
     "government_jp": "2026-10-08",
     "media": "2026-10-09"
    },
-   "occurrences": 112
+   "occurrences": 113
   },
   "defense_budget": {
    "events": [
@@ -2870,7 +2900,7 @@
    "milestones": {
     "media": "2026-10-31"
    },
-   "occurrences": 110
+   "occurrences": 111
   },
   "infra_construction_policy": {
    "events": [
@@ -4912,6 +4942,53 @@
      ],
      "source": "首相官邸",
      "title": "閣議の概要／ゼイディー・イラク首相の訪日について"
+    },
+    {
+     "actor_types": [
+      "government_jp"
+     ],
+     "date": "2026-12-25",
+     "item_id": "34fcd5988906",
+     "origin_region": "日本",
+     "regions": [
+      "日本"
+     ],
+     "signals": [
+      "gov_policy",
+      "gov_source"
+     ],
+     "source": "金融庁",
+     "title": "「財務諸表等の用語、様式及び作成方法に関する規則等の一部を改正する内閣府令」等の公布及びパブリックコメントの結果について公表しました。"
+    },
+    {
+     "actor_types": [
+      "government_jp",
+      "media"
+     ],
+     "date": "2026-12-25",
+     "item_id": "638e8bcac6ec",
+     "origin_region": "日本",
+     "regions": [],
+     "signals": [
+      "gov_source",
+      "multi_source"
+     ],
+     "source": "金融庁",
+     "title": "その他,令和８年度第２次補正予算（案）について公表しました。"
+    },
+    {
+     "actor_types": [
+      "government_jp"
+     ],
+     "date": "2026-12-25",
+     "item_id": "683a94be61bb",
+     "origin_region": "日本",
+     "regions": [],
+     "signals": [
+      "gov_source"
+     ],
+     "source": "総務省",
+     "title": "令和8年度補正予算（第2号）に伴う対応等"
     }
    ],
    "first_seen": "2026-09-20",
@@ -4919,7 +4996,7 @@
     "government_jp": "2026-09-20",
     "media": "2026-09-20"
    },
-   "occurrences": 473,
+   "occurrences": 474,
    "signals": {
     "gov_policy": "2026-09-20",
     "gov_source": "2026-09-20",
@@ -6506,6 +6583,46 @@
      ],
      "source": "Yahoo!ニュース",
      "title": "「必ず断固反撃」…中国、米国の半導体規制にレアアースカードの行使を検討（中央日報日本語版）"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "01566e501b9a",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "gov_policy"
+     ],
+     "source": "BigGo ファイナンス",
+     "title": "トランプ大統領、AI半導体規制法案への署名を表明 北京は対抗措置とレアアース輸出規制強化の検討を示唆"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "ec7ee7eee3cc",
+     "origin_region": null,
+     "regions": [
+      "中国"
+     ],
+     "signals": [
+      "gov_policy"
+     ],
+     "source": "時事ドットコム",
+     "title": "中国、レアアース輸出規制強化検討 米半導体規制に対抗―報道"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "67211c81ef69",
+     "origin_region": null,
+     "regions": [
+      "中国"
+     ],
+     "signals": [
+      "gov_policy"
+     ],
+     "source": "Yahoo!ニュース",
+     "title": "中国がレアアース輸出禁止を検討か、トランプはAI半導体規制法案に難色──米中貿易休戦は半年延長"
     }
    ],
    "first_seen": "2026-09-20",
@@ -6513,7 +6630,7 @@
     "corporate": "2026-10-23",
     "media": "2026-09-20"
    },
-   "occurrences": 355
+   "occurrences": 356
   },
   "rate_cut": {
    "events": [
@@ -8138,6 +8255,18 @@
      ],
      "source": "ニュースイッチ by 日刊工業新聞社",
      "title": "半導体需要の拡大背景に…機能化学が増産投資、中国で供給網を増強"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "248453135268",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "capex"
+     ],
+     "source": "BigGo ファイナンス",
+     "title": "富楽徳、上半期純利益が最大93.5%増益へ 半導体増産とAI計算需要が追い風"
     }
    ],
    "first_seen": "2026-09-20",
@@ -8148,7 +8277,7 @@
     "media": "2026-09-24",
     "research": "2026-10-10"
    },
-   "occurrences": 577,
+   "occurrences": 578,
    "signals": {
     "capex": "2026-09-20"
    }
@@ -9625,6 +9754,60 @@
      ],
      "source": "Yahoo!ニュース",
      "title": "「必ず断固反撃」…中国、米国の半導体規制にレアアースカードの行使を検討（中央日報日本語版）"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "01566e501b9a",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "gov_policy"
+     ],
+     "source": "BigGo ファイナンス",
+     "title": "トランプ大統領、AI半導体規制法案への署名を表明 北京は対抗措置とレアアース輸出規制強化の検討を示唆"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "ec7ee7eee3cc",
+     "origin_region": null,
+     "regions": [
+      "中国"
+     ],
+     "signals": [
+      "gov_policy"
+     ],
+     "source": "時事ドットコム",
+     "title": "中国、レアアース輸出規制強化検討 米半導体規制に対抗―報道"
+    },
+    {
+     "actor_types": [
+      "corporate"
+     ],
+     "date": "2026-12-25",
+     "item_id": "8b47b0f16c9f",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "corporate"
+     ],
+     "source": "日本経済新聞",
+     "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "67211c81ef69",
+     "origin_region": null,
+     "regions": [
+      "中国"
+     ],
+     "signals": [
+      "gov_policy"
+     ],
+     "source": "Yahoo!ニュース",
+     "title": "中国がレアアース輸出禁止を検討か、トランプはAI半導体規制法案に難色──米中貿易休戦は半年延長"
     }
    ],
    "first_seen": "2026-09-22",
@@ -9635,7 +9818,7 @@
     "media": "2026-10-08",
     "research": "2026-11-13"
    },
-   "occurrences": 333
+   "occurrences": 334
   },
   "shipbuilding_policy": {
    "events": [
@@ -9877,66 +10060,6 @@
   },
   "taiwan_china": {
    "events": [
-    {
-     "actor_types": [],
-     "date": "2026-09-25",
-     "item_id": "7ab128939371",
-     "origin_region": null,
-     "regions": [
-      "台湾"
-     ],
-     "signals": [
-      "foreign"
-     ],
-     "source": "Reuters",
-     "title": "米共和4議員、台湾向け150億ドル超の安保支援実施を要求"
-    },
-    {
-     "actor_types": [],
-     "date": "2026-09-25",
-     "item_id": "54619f01e1aa",
-     "origin_region": null,
-     "regions": [
-      "中国",
-      "台湾"
-     ],
-     "signals": [
-      "foreign"
-     ],
-     "source": "JBpress",
-     "title": "中国の圧力が促す台湾とフィリピンの協力、漁船銃撃で最悪まで冷え込んだ関係はなぜ変わったのか"
-    },
-    {
-     "actor_types": [],
-     "date": "2026-09-25",
-     "item_id": "9f74cccdf8ac",
-     "origin_region": null,
-     "regions": [
-      "中国",
-      "台湾",
-      "日本"
-     ],
-     "signals": [
-      "foreign"
-     ],
-     "source": "Yahoo!ニュース",
-     "title": "台湾は日本から輸入、でもその原料は中国から―「国名表示」だけでは見えない日台・経済安全保障の急所"
-    },
-    {
-     "actor_types": [],
-     "date": "2026-09-25",
-     "item_id": "bedec97c3a2c",
-     "origin_region": null,
-     "regions": [
-      "中国",
-      "台湾"
-     ],
-     "signals": [
-      "foreign"
-     ],
-     "source": "CNN.co.jp",
-     "title": "習氏、トランプ氏に「台湾独立反対」を要請 中国国営メディア"
-    },
     {
      "actor_types": [],
      "date": "2026-09-26",
@@ -12125,6 +12248,37 @@
      ],
      "source": "Yahoo!ニュース",
      "title": "台湾問題介入をけん制 安保文書改定で新型潜水艦警戒 中国軍（時事通信）"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "0bf25b4e81de",
+     "origin_region": null,
+     "regions": [
+      "台湾",
+      "日本"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "Yahoo!ニュース",
+     "title": "外交部長「歓迎と感謝」表明 日本の新安保3文書、台湾海峡の平和と安定の重要性明記（中央社フォーカス台湾）"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "058c59ff5045",
+     "origin_region": null,
+     "regions": [
+      "中国",
+      "台湾",
+      "日本"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "風傳媒日本語版",
+     "title": "日本の新安保3文書、台湾の重要性を前面に 台湾外交部は歓迎、中国は「内政干渉」 と反発"
     }
    ],
    "first_seen": "2026-09-20",
@@ -12136,7 +12290,7 @@
     "media": "2026-09-26",
     "research": "2026-09-27"
    },
-   "occurrences": 442,
+   "occurrences": 443,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -16570,6 +16724,42 @@
      ],
      "source": "NHKニュース",
      "title": "ウクライナとロシア 停戦前に攻撃の応酬で死者も | NHKニュース | ウクライナ情勢、ロシア、ゼレンスキー大統領"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "bfe30d25b62b",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "BBC",
+     "title": "ロシアとウクライナのクリスマス停戦、おおむね維持と両大統領　ウクライナと支援各国は延長求める"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "48032658d80e",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "朝日新聞",
+     "title": "ロシアとウクライナが停戦、「双方とも順守」 互いに一部違反は主張"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-25",
+     "item_id": "4709cbebe784",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "NHKニュース",
+     "title": "「クリスマス停戦」おおむね順守 ロシアとウクライナの首脳 | NHKニュース | ウクライナ情勢、ゼレンスキー大統領、プーチン大統領"
     }
    ],
    "first_seen": "2026-09-20",
@@ -16579,7 +16769,7 @@
     "international_org": "2026-09-24",
     "media": "2026-09-24"
    },
-   "occurrences": 517,
+   "occurrences": 518,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -21236,7 +21426,7 @@
     "government_foreign": "2026-12-11",
     "media": "2026-09-23"
    },
-   "occurrences": 594,
+   "occurrences": 595,
    "signals": {}
   },
   "yen_strong": {
