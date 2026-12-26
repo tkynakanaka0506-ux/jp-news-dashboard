@@ -198,6 +198,31 @@ class UpdateWorkflowPushTest(unittest.TestCase):
         self.assertEqual(self._main_file("code.py"), "v2\n", "人のコミットが消えた")
         self.assertNotEqual(result.returncode, 0)
 
+    def test_missing_file_is_not_published_as_an_empty_file(self):
+        """無いファイルを0バイトで作って公開しないこと(次回の読み込みで壊れたデータになる)。"""
+        repo = self._checkout("run", self._main_sha())
+        self._generate(repo, "run")
+        (repo / "status.json").unlink()
+        result = self._push(repo)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("::warning::", result.stdout)
+        self.assertEqual(self._main_file("status.json"), "{}\n")
+        self.assertEqual(self._main_file(STATE_FILE).split(), ["row0", "run"])
+
+    def test_failed_legacy_step_restores_its_files_and_keeps_the_news(self):
+        """旧系が途中で失敗したら、書きかけのdata.jsonを捨て、ニュースは公開すること。"""
+        repo = self._checkout("run", self._main_sha())
+        self._generate(repo, "run")
+        self._write(repo / "data.json", "half-written")
+        step = _steps()[_find_step("git checkout -- data.json dashboard.html")]
+        restore = subprocess.run(["bash", "-e", "-c", _run_script(step)], cwd=repo, env=self.env,
+                                 text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        self.assertEqual(restore.returncode, 0, restore.stdout)
+        self.assertIn("::warning::", restore.stdout)
+        self.assertEqual(self._push(repo).returncode, 0)
+        self.assertEqual(self._main_file("data.json"), "{}\n")
+        self.assertIn("run", self._main_file("news.json"))
+
     def test_push_is_skipped_when_nothing_changed(self):
         before = self._main_sha()
         result = self._push(self._checkout("run", before))
@@ -232,6 +257,40 @@ class UpdateWorkflowStructureTest(unittest.TestCase):
         self.assertLess(tests, push)
         self.assertNotIn("continue-on-error", _steps()[tests])
         self.assertNotRegex(_steps()[tests], r"(?m)^\s+if:")
+
+    def test_news_is_generated_before_the_legacy_dashboard(self):
+        self.assertLess(_find_step("python3 build_news_site.py"), _find_step("python3 news_analyzer.py"))
+
+    def test_legacy_failures_do_not_stop_the_news(self):
+        """旧ダッシュボードの失敗でニュース更新を止めない(実例: 2026-10-23、Mavenの
+        取得失敗で5.6時間更新が止まった)。"""
+        steps = _steps()
+        legacy = [_find_step(n) for n in (
+            "actions/setup-java@", "mvn -q -B package", "java -jar", "python3 news_analyzer.py",
+            "python3 render_dashboard.py", "python3 notify_line.py")]
+        total = 0
+        for i in legacy:
+            with self.subTest(step=steps[i].splitlines()[0]):
+                self.assertRegex(steps[i], r"(?m)^        continue-on-error: true$")
+                minutes = re.search(r"(?m)^        timeout-minutes: (\d+)$", steps[i])
+                self.assertIsNotNone(minutes, "旧系のstepに上限時間がない")
+                total += int(minutes.group(1))
+        job = int(re.search(r"(?m)^    timeout-minutes: (\d+)$", "\n".join(_workflow_lines())).group(1))
+        self.assertLessEqual(total + 5, job, "旧系がすべて時間切れになると、公開前にジョブごと打ち切られる")
+        # ニュース側は失敗を隠さない
+        for needle in ("python3 build_news_site.py", "git push"):
+            self.assertNotIn("continue-on-error", steps[_find_step(needle)])
+
+    def test_legacy_steps_do_not_run_on_leftover_data(self):
+        """Javaが失敗したとき、前回のdata.jsonで分析やLINE通知をしないこと。"""
+        steps = _steps()
+        for needle, required in (("python3 news_analyzer.py", "steps.java.outcome == 'success'"),
+                                 ("python3 render_dashboard.py", "steps.analyzer.outcome == 'success'"),
+                                 ("python3 notify_line.py", "steps.legacy_html.outcome == 'success'")):
+            self.assertIn(f"if: {required}", steps[_find_step(needle)])
+        for step_id, needle in (("java", "java -jar"), ("analyzer", "python3 news_analyzer.py"),
+                                ("legacy_html", "python3 render_dashboard.py")):
+            self.assertIn(f"        id: {step_id}\n", steps[_find_step(needle)] + "\n")
 
 
 if __name__ == "__main__":

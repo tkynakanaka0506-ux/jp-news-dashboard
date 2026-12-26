@@ -79,9 +79,11 @@ class RssTest(unittest.TestCase):
         self.assertEqual(items[0]["feed_category"], "policy")
         self.assertIsNotNone(items[0]["published"])
 
-    def test_fetch_returns_empty_on_error(self):
+    def test_fetch_does_not_raise_on_error(self):
+        # 失敗はNone。空リスト(取得できて0件)とは区別する(test_operational_status.py参照)
         with mock.patch("urllib.request.urlopen", side_effect=OSError("boom")):
-            self.assertEqual(rss.fetch("dummy"), [])
+            self.assertIsNone(rss.fetch("dummy"))
+            self.assertEqual(rss.collect([("q1", "policy", 1)]), [])
 
     def test_collect_merges_duplicate_topics(self):
         payload = make_rss([
@@ -518,7 +520,8 @@ class AnalyzeTest(unittest.TestCase):
 
     def test_market_snapshot_reads_existing_data_json(self, ):
         import tempfile
-        payload = {"nikkei225": {"value": "41,000.00", "change_pct": 1.2, "asof": "15:00"},
+        payload = {"generated_at": datetime.now(JST).strftime("%Y-%m-%d %H:%M"),
+                   "nikkei225": {"value": "41,000.00", "change_pct": 1.2, "asof": "15:00"},
                    "fx": {"value": "", "change_pct": None},
                    "us_market": {"sp500": {"value": "6,000", "change_pct": -0.4}}}
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
@@ -862,7 +865,8 @@ class CIConfigTest(unittest.TestCase):
         # 維持されていることを固定する。
         text = self._workflow_text()
         self.assertIn("ALL_PERSISTED_FILES", text)
-        self.assertIn('git add "${ALL_PERSISTED_FILES[@]}"', text)
+        self.assertIn('for f in "${ALL_PERSISTED_FILES[@]}"; do', text)
+        self.assertIn('git add "${FOUND_FILES[@]}"', text)
         self.assertNotIn(
             "git add data.json news.json index.html dashboard.html \\", text,
             "個別ファイル名を並べたgit addに戻っています(一元化が崩れています)",

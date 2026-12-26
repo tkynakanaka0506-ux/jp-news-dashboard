@@ -2,13 +2,14 @@
 # -*- coding: utf-8 -*-
 """ニュース収集 → 重要度判定 → 影響銘柄付与 → news.json のデータ構造を組み立てる。"""
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from . import backtest as backtest_mod
 from . import catalyst_export
 from . import impact as impact_mod
 from . import llm as llm_mod
+from . import ops_status
 from . import policy_lifecycle
 from . import rss as rss_mod
 from . import stocks as stocks_mod
@@ -37,8 +38,17 @@ def _dig(obj, path):
     return cur
 
 
-def market_snapshot(data_json_path):
-    """既存の data.json(Javaが取得している指数・為替)があればヘッダー用に読み込む。"""
+# data.jsonはニュース生成の直前にJavaが作る(通常は1分以内)。これより古ければ、
+# 今回のJavaが失敗して前回の値が残っているとみなす。
+MARKET_DATA_MAX_AGE = timedelta(minutes=20)
+
+
+def market_snapshot(data_json_path, now=None):
+    """data.json(Javaが取得している指数・為替)をヘッダー用に読み込む。
+
+    今回の実行で取得した値だけを使う。前回の値しか無ければ空を返す
+    (古い市況を今の値として見せない)。
+    """
     path = Path(data_json_path)
     if not path.exists():
         return []
@@ -47,6 +57,15 @@ def market_snapshot(data_json_path):
             data = json.load(f)
     except Exception as e:
         log(f"data.json を読めませんでした({e})。市況ヘッダーは省略します。")
+        return []
+
+    try:
+        fetched_at = datetime.strptime(data["generated_at"], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+    except (KeyError, TypeError, ValueError):
+        log("data.json の取得時刻が分かりません。市況ヘッダーは省略します。")
+        return []
+    if (now or datetime.now(JST)) - fetched_at > MARKET_DATA_MAX_AGE:
+        log(f"data.json が古い({data['generated_at']})ため、市況ヘッダーは省略します。")
         return []
 
     out = []
@@ -98,7 +117,7 @@ def _news_novelty(item, prior_topics):
 
 
 def build_news(feeds=None, rules=None, master=None, use_llm=True, limit=MAX_NEWS_ITEMS,
-                raw_items=None, persist_lifecycle=True):
+                raw_items=None, persist_lifecycle=True, feed_health=None):
     """ニュースを集めて、1件ずつに重要度・カテゴリ・影響銘柄を付けたリストを返す。
 
     raw_items: 指定すればRSS取得をスキップしてこれを使う(sample.py等、本番と
@@ -106,12 +125,14 @@ def build_news(feeds=None, rules=None, master=None, use_llm=True, limit=MAX_NEWS
     persist_lifecycle: Falseならpolicy_event_registry.jsonの読み書きをせず、
     その場限りの空レジストリで判定する(サンプル/テスト実行が本番の
     政策ライフサイクル追跡状態を汚さないようにするため)。
+    feed_health: リストを渡すと、フィードごとの取得成否を追加する(rss.collect参照)。
     """
     rules = rules or impact_mod.load()
     master = master or stocks_mod.load()
     if raw_items is None:
         raw_items = rss_mod.collect(
-            feeds or FEEDS, direct_feeds=GOV_FEEDS, per_feed_limit=PER_FEED_LIMIT, max_age_hours=MAX_AGE_HOURS
+            feeds or FEEDS, direct_feeds=GOV_FEEDS, per_feed_limit=PER_FEED_LIMIT,
+            max_age_hours=MAX_AGE_HOURS, health=feed_health,
         )
     log(f"重複を束ねた結果 {len(raw_items)} 件の話題を取得しました。")
 
@@ -271,6 +292,7 @@ def _apply_llm(news, master, target=14):
             # ルール判定とLLM判定の平均(四捨五入)にして、片方の極端な判定に寄せない
             news_item["importance"] = int(round((news_item["importance"] + importance) / 2))
         have = {i["code"] for i in news_item["impacts"]}
+        before = len(have)
         for extra in (entry.get("extra_stocks") or [])[:3]:
             stock = master.by_code.get((extra.get("code") or "").strip())
             if not stock or stock["code"] in have:
@@ -288,7 +310,10 @@ def _apply_llm(news, master, target=14):
                 "origin": "llm",
             })
             have.add(stock["code"])
-        applied += 1
+        # idを返しただけで中身が空の応答は「反映した」と数えない
+        if summary or comment or isinstance(importance, int) or len(have) > before:
+            news_item["llm_applied"] = True
+            applied += 1
     log(f"{applied} 件のニュースにAI補強を反映しました。")
     news.sort(key=lambda n: (-n["importance"], -n["published_ts"]))
 
@@ -582,7 +607,11 @@ def build(data_json_path="data.json", use_llm=True):
     rules = impact_mod.load()
     master = stocks_mod.load()
     now = datetime.now(JST)
-    news = build_news(rules=rules, master=master, use_llm=use_llm)
+    feed_health = []
+    news = build_news(rules=rules, master=master, use_llm=use_llm, feed_health=feed_health)
+    fetch_health = ops_status.summarize_feeds(feed_health)
+    status, level, status_message = ops_status.judge(len(news), fetch_health)
+    log(f"取得状況: {status}/{level} {status_message}")
     ranking = stock_ranking(news)
     theme_stage_info = apply_emergence_signals(news, rules, now.strftime("%Y-%m-%d"))
     clusters = attach_cluster_emergence(build_material_clusters(news, rules, master), theme_stage_info)
@@ -598,7 +627,7 @@ def build(data_json_path="data.json", use_llm=True):
     # 「今アクティブな政策材料」スナップショット。統合演算はしない(catalyst_export
     # のdocstring参照)。書き出しの失敗でサイト生成自体は止めない。
     try:
-        n = catalyst_export.export_signals(news)
+        n = catalyst_export.export_signals(news, source_status=status)
         log(f"政策材料シグナルを{n}件書き出しました({catalyst_export.EXPORT_PATH})。")
     except Exception as e:
         log(f"政策材料シグナルの書き出しに失敗しました({e})。サイト生成は続行します。")
@@ -625,21 +654,23 @@ def build(data_json_path="data.json", use_llm=True):
         log(f"検証ステータスの計算に失敗しました({e})。サイト生成は続行します。")
         verification = None
 
-    status = "updated" if news else "unavailable"
-    status_message = (
-        f"{len(news)} 件のニュースを取得しました。"
-        if news
-        else "ニュースを取得できませんでした(RSS取得失敗の可能性があります)。"
-    )
+    # キーがあるだけでは「AI補強を含む」と言わない。実際に反映できたときだけにする。
+    llm_requested = bool(use_llm and llm_mod.available())
+    llm_used = any([n.pop("llm_applied", False) for n in news])
+    market = market_snapshot(data_json_path)
 
     return {
         "generated_at": now.strftime("%Y-%m-%d %H:%M"),
         "generated_iso": now.isoformat(timespec="seconds"),
         "status": status,
+        "level": level,
+        "fetch_health": fetch_health,
         "status_message": status_message,
-        "llm_used": bool(use_llm and llm_mod.available()),
+        "llm_used": llm_used,
+        "llm_status": "applied" if llm_used else ("failed" if llm_requested else "off"),
         "categories": rules.categories,
-        "market": market_snapshot(data_json_path),
+        "market": market,
+        "market_status": "ok" if market else "unavailable",
         "news": news,
         "stock_ranking": ranking,
         "clusters": clusters,

@@ -34,6 +34,7 @@ DATA_DIR = Path(__file__).resolve().parent / "data"
 REPO_ROOT = DATA_DIR.parent.parent
 
 NEWS_URL = "https://tkynakanaka0506-ux.github.io/jp-news-dashboard/news.json"
+STATUS_URL = "https://tkynakanaka0506-ux.github.io/jp-news-dashboard/status.json"
 REPO = "tkynakanaka0506-ux/jp-news-dashboard"
 WATCHDOG_LOG_PATH = Path.home() / "Library" / "Logs" / "jp-news-watchdog.log"
 
@@ -90,6 +91,18 @@ def fetch_live_generated_at(timeout=15):
         return json.loads(out).get("generated_iso")
     except json.JSONDecodeError:
         return None
+
+
+def fetch_live_status(timeout=15):
+    """本番のstatus.json(取得の成否・連続失敗回数)。取得できなければNone。"""
+    out = _run(["curl", "-fsSL", "--max-time", str(timeout), STATUS_URL])
+    if out is None:
+        return None
+    try:
+        data = json.loads(out)
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
 
 
 def _minutes_since(iso_str, now=None):
@@ -218,11 +231,25 @@ def persistent_file_git_freshness(repo_root=REPO_ROOT, files=PERSISTENT_DATA_FIL
     return results
 
 
-def classify_status(age_min):
+def classify_status(age_min, live_status=None):
     """更新の新しさから🟢🟡🟠🔴を機械的に決めるだけの表示用分類。
     投資判断・ニュース判定のロジックには一切流用しない(このモジュール
     専用の、判定基準が全く別物であることを明記しておく)。
+
+    live_status(本番のstatus.json)があれば、更新は新しくても中身の取得に
+    失敗している場合を正常と扱わない。
     """
+    by_age = _classify_age(age_min)
+    level = (live_status or {}).get("level")
+    message = (live_status or {}).get("status_message", "")
+    if level == "bad" and by_age[0] != "🔴":
+        return "🔴", f"更新は動いているが、ニュースの取得に失敗している: {message}"
+    if level == "warn" and by_age[0] == "🟢":
+        return "🟡", f"更新は動いているが、注意が必要: {message}"
+    return by_age
+
+
+def _classify_age(age_min):
     if age_min is None:
         return "🟠", "本番サイトへの到達確認自体に失敗(ネットワーク/サイト側の問題の可能性)"
     if age_min <= 90:
@@ -240,7 +267,8 @@ def build_report():
     """
     generated_iso = fetch_live_generated_at()
     age_min = _minutes_since(generated_iso)
-    status_emoji, status_label = classify_status(age_min)
+    live_status = fetch_live_status()
+    status_emoji, status_label = classify_status(age_min, live_status)
 
     runs = fetch_recent_workflow_runs()
     last_run = runs[0] if runs else None
@@ -252,6 +280,7 @@ def build_report():
         "age_min": age_min,
         "status_emoji": status_emoji,
         "status_label": status_label,
+        "live_status": live_status,
         "last_gh_run": last_run,
         "gh_cli_available": runs is not None,
         "expected_triggers_24h": EXPECTED_TRIGGERS_PER_DAY,
@@ -271,6 +300,18 @@ def print_report(report=None):
         print(f"最終更新(本番): {report['generated_iso']} (現在から{report['age_min']:.0f}分)")
     else:
         print("最終更新(本番): 取得できませんでした")
+
+    live = report.get("live_status")
+    if live:
+        print(
+            f"最終正常更新: {live.get('last_good_at') or '記録なし'} / "
+            f"連続失敗: {live.get('consecutive_failures', 0)}回 / 起動: {live.get('trigger')} / "
+            f"所要: {live.get('duration_sec')}秒 / AI補強: {live.get('llm_status')} / 市況: {live.get('market_status')}"
+        )
+        for src in (live.get("fetch_health") or {}).get("failed_sources", []):
+            print(f"  取得失敗: {src['name']} ({src['error']})")
+    else:
+        print("取得状況(status.json): 取得できませんでした")
 
     if report["gh_cli_available"]:
         run = report["last_gh_run"]

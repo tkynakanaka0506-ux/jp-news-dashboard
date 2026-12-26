@@ -18,10 +18,10 @@
   受け手側で「Policy Impact × Unpriced」のような掛け合わせ判断をする場合、
   それは受け手側の責務であり、このモジュールが決めることではない。
 """
-import json
 from datetime import datetime
 from pathlib import Path
 
+from . import statefile
 from .config import JST
 
 # 同じリポジトリ内に書き出すだけ(他プロジェクトへの自動配置はしない)。
@@ -148,7 +148,7 @@ def build_event_signals(news_items):
     return events
 
 
-def export_signals(news_items, out_path=None):
+def export_signals(news_items, out_path=None, source_status=None):
     """今回のビルドで判定した政策材料シグナルをJSONスナップショットとして書き出す。
 
     追記式(backtest_events.jsonl)ではなく、毎回上書きのスナップショット
@@ -156,20 +156,21 @@ def export_signals(news_items, out_path=None):
     backtest.load_events() 側を使う。
 
     signals: 1行=1(ニュース,銘柄)のフラットな配列(Phase1、既存のまま)。
+    source_status: ニュース取得の状態(ops_status参照)。signalsが少ない・空なのが
+             「材料が無い」のか「取得できなかった」のかを、受け手が区別するため。
     events : 1行=1ニュースで、対応銘柄を stocks 配列にまとめた表現(Phase2で追加)。
     """
     records = build_signals(news_items)
     events = build_event_signals(news_items)
     path = out_path or EXPORT_PATH
-    path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "schema_version": SCHEMA_VERSION,
         "generated_at": datetime.now(JST).isoformat(timespec="seconds"),
+        "source_status": source_status,
         "signal_count": len(records),
         "signals": records,
         "event_count": len(events),
         "events": events,
     }
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=1)
+    statefile.save_json(path, payload, indent=1)
     return len(records)

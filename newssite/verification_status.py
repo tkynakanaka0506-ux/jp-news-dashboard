@@ -39,11 +39,10 @@
   十分に集まって、いつバックテスト可能になったのか」を追跡できるように
   するため、一度到達した日付は絶対に上書きしない。
 """
-import json
 from datetime import datetime
 from pathlib import Path
 
-from . import theme_trend_history
+from . import statefile, theme_trend_history
 from .config import JST
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
@@ -143,21 +142,13 @@ def compute_status(history_rows=None, today=None):
 
 
 def _load_status_file(path=STATUS_PATH):
-    if not path.exists():
-        return {"milestones": {}}
-    try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-    except (json.JSONDecodeError, OSError):
-        return {"milestones": {}}
+    data = statefile.load_json(path, {})
     data.setdefault("milestones", {})
     return data
 
 
 def _save_status_file(data, path=STATUS_PATH):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
+    statefile.save_json(path, data, indent=1, sort_keys=True)
 
 
 def record_and_get_status(history_rows=None, today=None, persist=True, status_path=STATUS_PATH):

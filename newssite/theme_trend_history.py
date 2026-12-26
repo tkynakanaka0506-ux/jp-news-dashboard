@@ -24,6 +24,8 @@ theme_trends.py側の判定条件(しきい値)には一切影響しない。
 import json
 from pathlib import Path
 
+from . import statefile
+
 DATA_DIR = Path(__file__).resolve().parent / "data"
 HISTORY_PATH = DATA_DIR / "theme_trend_history.jsonl"
 
@@ -55,10 +57,7 @@ def record_snapshot(theme_stage_info, day, path=HISTORY_PATH):
     if not new_rows:
         return 0
 
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "a", encoding="utf-8") as f:
-        for row in new_rows:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    statefile.append_jsonl(path, new_rows)
     return len(new_rows)
 
 
