@@ -7,7 +7,9 @@
 """
 import html
 import json
+import re
 from datetime import datetime
+from pathlib import Path
 
 from . import statefile
 from .config import JST
@@ -21,6 +23,17 @@ ORIGIN_CLASS = {"direct": "origin-direct", "llm": "origin-llm", "rule": "origin-
 
 def esc(value):
     return html.escape(str(value if value is not None else ""), quote=True)
+
+
+def plain(label):
+    """データ側のラベル先頭に付く絵文字を外す(画面では文字と光だけで示す)。"""
+    return re.sub(r"^[^\w(「]+", "", label or "")
+
+
+def lamp_html(importance):
+    """重要度を、点いている段の数で示す。"""
+    n = max(1, min(5, int(importance or 1)))
+    return f'<span class="lamp" data-n="{n}" aria-hidden="true">{"<i></i>" * 5}</span>'
 
 
 def stars(n):
@@ -115,29 +128,41 @@ def market_bar_html(market, market_status=None):
 def impact_chip_html(imp):
     cls = DIRECTION_CLASS.get(imp["direction"], "flat")
     mark = DIRECTION_MARK.get(imp["direction"], "●")
-    origin = {"direct": "当事者", "llm": "AI補強", "rule": imp.get("theme", "")}.get(imp.get("origin"), "")
-    origin_cls = ORIGIN_CLASS.get(imp.get("origin"), "")
     return f"""
         <div class="chip {cls}" data-code="{esc(imp['code'])}">
-          <button class="fav-star" type="button" data-fav-code="{esc(imp['code'])}"
-                  title="お気に入り登録/解除" aria-label="お気に入り登録/解除">☆</button>
           <button class="chip-head" type="button" data-filter-code="{esc(imp['code'])}" title="この銘柄に関係するニュースだけ表示">
             <span class="chip-mark">{mark}</span>
             <span class="chip-name">{esc(imp['name'])}</span>
             <span class="chip-code">{esc(imp['code'])}</span>
-            <span class="chip-strength">影響{esc(imp.get('strength', '中'))}</span>
           </button>
-          <div class="chip-body">
-            <span class="chip-tag {origin_cls}">{esc(origin)}</span>
-            {f'<span class="chip-tag tier-{esc(imp["beneficiary_tier"])}">{esc(imp["beneficiary_tier_label"])}</span>' if imp.get('beneficiary_tier') else ''}
-            {f'<span class="chip-tag">⏱ {esc(imp["revenue_horizon_label"])}</span>' if imp.get('revenue_horizon') else ''}
-            {f'<span class="chip-tag" title="政策発表→予算確保→受注→設備投資→売上→利益のどこまで来ていそうか(政策の確度×業績到達時期の見積もりから推定。表示専用)">🛤 {esc(imp["policy_to_earnings_stage"])}</span>' if imp.get('policy_to_earnings_stage') else ''}
-            {f'<span class="chip-tag" title="政策実現度×受益距離×時間軸×感応度の合成スコア(表示専用、銘柄判定には使っていません)">🎯 {esc(imp["policy_impact_score"])}</span>' if imp.get('policy_impact_score') is not None else ''}
-            {f'<span class="chip-tag" title="巨大テックのAI設備投資サイクルが強さの拠り所(政府政策ではなく企業投資が起点。Policy Impact Scoreとは別物、表示専用)">🖥️ {esc(imp["ai_capex_impact_score"])}</span>' if imp.get('ai_capex_impact_score') is not None else ''}
-            <span class="chip-reason">{esc(imp.get('reason', ''))}</span>
-            <a class="chip-link" href="{esc(YAHOO_QUOTE.format(code=imp['code']))}" target="_blank" rel="noopener">株価 ↗</a>
-          </div>
+          <button class="fav-star" type="button" data-fav-code="{esc(imp['code'])}"
+                  title="お気に入り登録/解除" aria-label="{esc(imp['name'])}をお気に入りに登録/解除">☆</button>
         </div>"""
+
+
+def impact_reason_html(imp):
+    """影響銘柄1件の根拠。スコア類は表示専用で、銘柄判定には使っていない。"""
+    origin = {"direct": "当事者", "llm": "AI補強", "rule": imp.get("theme", "")}.get(imp.get("origin"), "")
+    tags = [(f'影響{imp.get("strength", "中")}', ""), (origin, "")]
+    if imp.get("beneficiary_tier"):
+        tags.append((imp["beneficiary_tier_label"], ""))
+    if imp.get("revenue_horizon"):
+        tags.append((imp["revenue_horizon_label"], "業績に出るまでの時期の目安"))
+    if imp.get("policy_to_earnings_stage"):
+        tags.append((imp["policy_to_earnings_stage"],
+                     "政策発表→予算確保→受注→設備投資→売上→利益のどこまで来ていそうか"
+                     "(政策の確度×業績到達時期の見積もりから推定。表示専用)"))
+    if imp.get("policy_impact_score") is not None:
+        tags.append((f'政策インパクト {imp["policy_impact_score"]}',
+                     "政策実現度×受益距離×時間軸×感応度の合成スコア(表示専用、銘柄判定には使っていません)"))
+    if imp.get("ai_capex_impact_score") is not None:
+        tags.append((f'AI投資インパクト {imp["ai_capex_impact_score"]}',
+                     "巨大テックのAI設備投資サイクルが強さの拠り所(政府政策ではなく企業投資が起点。表示専用)"))
+    tags_html = "".join(f'<span title="{esc(tip)}">{esc(plain(text))}</span>' for text, tip in tags if text)
+    return f"""
+          <li><b>{esc(imp['name'])}</b>
+            <span>{esc(imp.get('reason', ''))}<span class="tags">{tags_html}</span></span>
+            <a href="{esc(YAHOO_QUOTE.format(code=imp['code']))}" target="_blank" rel="noopener">株価を見る</a></li>"""
 
 
 def emergence_badge_html(obj):
@@ -193,7 +218,7 @@ def emergence_badge_html(obj):
     lines.append("将来重要になると予言するものではなく、観測できた事実を示すだけです")
     title = esc("\n".join(lines))
     stage = obj.get("emergence_stage")
-    stage_label = obj.get("emergence_stage_label") or "🔬 観測中"
+    stage_label = plain(obj.get("emergence_stage_label")) or "観測中"
     return (
         f'<span class="emergence-badge" data-stage="{esc(stage or "watching")}" title="{title}">'
         f'{esc(stage_label)}</span>'
@@ -245,7 +270,7 @@ def emergence_growth_html(obj):
         )
     return f"""
       <details class="emergence-growth">
-        <summary>📈 成長の経過を見る</summary>
+        <summary>成長の経過を見る</summary>
         <p class="growth-first-seen">初検知: {esc(obj.get("emergence_first_seen", ""))}</p>
         <ul class="growth-timeline">{timeline_items}</ul>
         <p class="growth-stats">情報源 {esc(obj.get("emergence_actor_type_count", 0))}種類・
@@ -271,20 +296,20 @@ def verification_status_html(v):
     ms = v.get("milestones", {})
 
     if phase == "ready_for_backtest":
-        emoji, headline = "📊", "萌芽テーマ検証：分析可能"
+        headline = "萌芽テーマ検証：分析可能"
         lines = [
             "必要な追跡データが蓄積されました。",
             "これまでの初期シグナルと、その後のテーマ拡大・継続・消滅を比較できます。",
-            "→ Backtest Ready",
+            "Backtest Ready",
         ]
     elif phase == "backtest_done":
-        emoji, headline = "✅", "萌芽テーマ検証：バックテスト完了"
+        headline = "萌芽テーマ検証：バックテスト完了"
         lines = [
             "初期シグナルと、その後の展開を比較済みです。",
             "次回検証：データ追加後に自動更新",
         ]
     else:
-        emoji, headline = "🔬", "萌芽テーマ検証：データ蓄積中"
+        headline = "萌芽テーマ検証：データ蓄積中"
         lines = [
             f"初検知テーマ：{v.get('total_themes', 0)}件",
             f"30日以上追跡可能：{age_ge.get(30, 0)}件",
@@ -312,7 +337,7 @@ def verification_status_html(v):
 
     return f"""
   <div class="verify-status-panel" data-phase="{esc(phase)}">
-    <div class="vs-headline"><span class="vs-emoji">{esc(emoji)}</span> <span class="vs-headline-text">{esc(headline)}</span></div>
+    <div class="vs-headline"><span class="vs-headline-text">{esc(headline)}</span></div>
     {body_html}
     <details class="vs-more">
       <summary>詳細を見る</summary>
@@ -326,20 +351,22 @@ def news_card_html(item, now):
     impacts = item.get("impacts", [])
     if impacts:
         chips = "".join(impact_chip_html(i) for i in impacts)
+        reasons = "".join(impact_reason_html(i) for i in impacts)
         pos = sum(1 for i in impacts if i["direction"] == "positive")
         neg = sum(1 for i in impacts if i["direction"] == "negative")
         watch = sum(1 for i in impacts if i["direction"] == "watch")
         counts = []
         if pos:
-            counts.append(f'<span class="up">▲追い風 {pos}</span>')
+            counts.append(f'<span class="up">▲ 追い風 {pos}</span>')
         if neg:
-            counts.append(f'<span class="down">▼逆風 {neg}</span>')
+            counts.append(f'<span class="down">▼ 逆風 {neg}</span>')
         if watch:
-            counts.append(f'<span class="flat">●注目 {watch}</span>')
+            counts.append(f'<span class="flat">● 注目 {watch}</span>')
         impact_block = f"""
       <div class="impact-block">
-        <div class="impact-head">影響が出うる銘柄 <span class="impact-counts">{" / ".join(counts)}</span></div>
+        <div class="impact-head">影響が出うる銘柄 <span class="impact-counts">{" ".join(counts)}</span></div>
         <div class="chips">{chips}</div>
+        <details class="quiet why"><summary>この銘柄が挙がった理由</summary><ul>{reasons}</ul></details>
       </div>"""
     else:
         impact_block = """
@@ -350,7 +377,6 @@ def news_card_html(item, now):
         f'<p class="comment"><span class="comment-label">想定される波及</span>{esc(item["impact_comment"])}</p>'
         if item.get("impact_comment") else ""
     )
-    themes = "".join(f'<span class="theme-tag">#{esc(t)}</span>' for t in item.get("themes", []))
     # マクロ材料の伝播経路(第9優先改修②、ユーザー提案)。「なぜ今日のこの
     # ニュースが日本株に関係するのか」を小さな経路図として見せる。
     # transmission_chainはPRESENTATION LAYER専用の表示情報(rules.jsonの
@@ -370,7 +396,7 @@ def news_card_html(item, now):
             for r in item["related"]
         )
         related = f"""
-      <details class="related">
+      <details class="quiet related">
         <summary>同じ話題の他媒体 {len(item['related'])}件</summary>
         <ul>{links}</ul>
       </details>"""
@@ -380,33 +406,32 @@ def news_card_html(item, now):
     search_blob = f"{item['title']} {item.get('source', '')} {' '.join(item.get('themes', []))} {codes} {names}"
 
     future_badge = (
-        '<span class="future-badge" title="審議会・検討会・パブコメなど、報道になる前の一次情報らしき見出しです">'
-        '🔮 先行情報</span>'
+        '<span class="badge" title="審議会・検討会・パブコメなど、報道になる前の一次情報らしき見出しです">'
+        '先行情報</span>'
         if item.get("future_signal") else ""
     )
     maturity_score = item.get("policy_maturity")
     maturity_badge = (
-        f'<span class="maturity-badge" data-maturity="{esc(maturity_score)}" '
+        f'<span class="badge" data-maturity="{esc(maturity_score)}" '
         f'title="政策の進行段階(0=検討段階〜100=施策実施済み)。表示のみで銘柄判定には影響しません">'
-        f'📊 {esc(item.get("policy_maturity_label", ""))} {esc(maturity_score)}</span>'
+        f'{esc(plain(item.get("policy_maturity_label", "")))} {esc(maturity_score)}</span>'
         if maturity_score is not None else ""
     )
     # ライフサイクル状態。NEW(初出)はほとんどの記事が該当し視覚ノイズに
     # なるため非表示にし、続報以降(UPDATE/MATURED/CLOSED)だけ明示する。
     lifecycle_state = item.get("policy_event_state")
-    lifecycle_emoji = {"UPDATE": "🔁", "MATURED": "✅", "CLOSED": "🏁"}.get(lifecycle_state, "")
     lifecycle_label = {"UPDATE": "続報", "MATURED": "制度成立", "CLOSED": "施策実施済み"}.get(lifecycle_state, "")
     lifecycle_badge = (
-        f'<span class="lifecycle-badge" data-state="{esc(lifecycle_state)}" '
+        f'<span class="badge" data-state="{esc(lifecycle_state)}" '
         f'title="同じ政策の続報を束ねて追跡した進行状況(表示のみで銘柄判定には影響しません)">'
-        f'{lifecycle_emoji} {esc(lifecycle_label)}</span>'
-        if lifecycle_emoji else ""
+        f'{esc(lifecycle_label)}</span>'
+        if lifecycle_label else ""
     )
     novelty_badge = (
-        f'<span class="novelty-badge" data-novelty="{esc(item.get("news_novelty"))}" '
+        f'<span class="badge" data-novelty="{esc(item.get("news_novelty"))}" '
         f'title="似た見出しが過去に記録されている、または複数媒体が同時報道済みです。'
         f'重要でも既に市場に知られている可能性があります(表示のみで銘柄判定には影響しません)">'
-        f'♻️ {esc(item.get("news_novelty_label", ""))}</span>'
+        f'{esc(item.get("news_novelty_label", ""))}</span>'
         if item.get("news_novelty") == "low" else ""
     )
     # 萌芽シグナル(theme_trends.py)。「重要になる」という予言ではなく、
@@ -418,10 +443,10 @@ def news_card_html(item, now):
     # ノイズを避け、primary(信頼度を上げた)とcommentary(下げた)だけ明示する。
     source_tier = item.get("source_tier")
     source_tier_badge = (
-        f'<span class="source-tier-badge tier-{esc(source_tier)}" '
+        f'<span class="badge" '
         f'title="情報源の区分。政策インパクトスコアの信頼度に反映済み(一次情報=そのまま/'
         f'二次情報=×0.85/市場解説=×0.65)。表示のみでtheme/direction等の判定には影響しません">'
-        f'{"🏛️" if source_tier == "primary" else "💬"} {esc(item.get("source_tier_label", ""))}</span>'
+        f'{esc(item.get("source_tier_label", ""))}</span>'
         if source_tier in ("primary", "commentary") else ""
     )
     return f"""
@@ -429,9 +454,10 @@ def news_card_html(item, now):
              data-codes="{esc(codes)}" data-search="{esc(search_blob)}" data-ts="{esc(item.get('published_at', ''))}"
              data-future="{'1' if item.get('future_signal') else '0'}"
              data-maturity="{esc(maturity_score) if maturity_score is not None else ''}">
+      {lamp_html(item['importance'])}
       <div class="news-meta">
-        <span class="stars" title="重要度 {esc(item['importance'])} / 5">{stars(item['importance'])}</span>
-        <span class="cat">{esc(item.get('category_emoji', '📰'))} {esc(item.get('category_label', ''))}</span>
+        <span class="stars" title="5段階中 {esc(item['importance'])}">重要度{esc(item['importance'])}</span>
+        <span class="cat">{esc(item.get('category_label', ''))}</span>
         {emergence_badge}
         {future_badge}
         {maturity_badge}
@@ -441,9 +467,8 @@ def news_card_html(item, now):
         <span class="time" data-ts="{int(item.get('published_ts') or 0)}">{esc(_relative(item.get('published_at'), now))}</span>
         <span class="source">{esc(item.get('source', ''))}</span>
         <button class="copy-link" type="button" data-url="{esc(item['url'])}" data-title="{esc(item['title'])}"
-                title="リンクをコピー" aria-label="リンクをコピー">🔗 コピー</button>
+                title="リンクをコピー" aria-label="リンクをコピー">リンクをコピー</button>
       </div>
-      {f'<div class="theme-tags">{themes}</div>' if themes else ''}
       <h3 class="news-title"><a href="{esc(item['url'])}" target="_blank" rel="noopener">{esc(item['title'])}</a></h3>
       {summary}
       {comment}
@@ -475,14 +500,13 @@ def ranking_html(rows):
         <div class="rank-line">
           <button class="rank-head" type="button" data-filter-code="{esc(row['code'])}"
                   title="この銘柄に関係するニュースだけ表示">
-            <span class="rank-no">{i}</span>
             <span class="rank-name">{esc(row['name'])}<span class="rank-code">{esc(row['code'])}</span></span>
             <span class="rank-badge {tone}">{esc(label)}</span>
             <span class="rank-mentions">{row['mentions']}本</span>
           </button>
           <button class="fav-star" type="button" data-fav-code="{esc(row['code'])}"
                   title="お気に入り登録/解除" aria-label="お気に入り登録/解除">☆</button>
-          <button class="rank-toggle" type="button" aria-label="関連ニュースの見出しを開く">▾</button>
+          <button class="rank-toggle" type="button" aria-label="関連ニュースの見出しを開く"></button>
         </div>
         <ul class="rank-news">{details}</ul>
       </div>""")
@@ -501,7 +525,7 @@ def cluster_html(clusters):
     out = []
     for i, c in enumerate(clusters, 1):
         stock_chips = "".join(
-            f'<span class="chip-tag {"origin-direct" if s["positive"] >= s["negative"] else "tier-peripheral"}" '
+            f'<span class="{"up" if s["positive"] > s["negative"] else "down" if s["negative"] > s["positive"] else "flat"}" '
             f'title="{esc(s["name"])}: 追い風{s["positive"]}件・逆風{s["negative"]}件">'
             f'{esc(s["name"])}</span>'
             for s in c.get("stocks", [])[:5]
@@ -530,18 +554,18 @@ def cluster_html(clusters):
       <div class="rank-row cluster-row">
         <div class="rank-line">
           <div class="rank-head">
-            <span class="rank-no">{i}</span>
-            <span class="rank-name">{esc(c.get('category_emoji', '📰'))} {esc(c['label'])}
-              <span class="cluster-type-badge">{esc(c.get('connection_label', ''))}</span>{emergence_badge}</span>
-            <span class="rank-mentions">{len(c['members'])}件のニュース</span>
+            <span class="rank-name" title="{esc(c.get('connection_label', ''))}">{esc(c['label'])}{emergence_badge}</span>
+            <span class="rank-mentions">{len(c['members'])}件</span>
           </div>
-          <button class="rank-toggle" type="button" aria-label="関連ニュースの見出しを開く">▾</button>
+          <button class="rank-toggle" type="button" aria-label="関連ニュースの見出しを開く"></button>
         </div>
         <div class="cluster-stocks">{stock_chips}</div>
-        <button class="see-in-feed" type="button" data-filter-ids="{member_ids}" data-label="{esc(c['label'])}">🔎 この材料を見る</button>
+        <button class="see-in-feed" type="button" data-filter-ids="{member_ids}" data-label="{esc(c['label'])}">この材料のニュースを見る</button>
         <ul class="rank-news">{headlines}</ul>{growth_block}
       </div>""")
-    return "".join(out)
+    head, rest = out[:5], out[5:]
+    more = f'<details class="quiet"><summary>ほか{len(rest)}件の材料</summary>{"".join(rest)}</details>' if rest else ""
+    return "".join(head) + more
 
 
 def category_filter_html(categories, news):
@@ -567,7 +591,7 @@ def category_filter_html(categories, news):
         )
         target.append(
             f'<button class="{cls}" type="button" data-category="{esc(cat["id"])}">'
-            f'{esc(cat.get("emoji", "📰"))} {esc(cat["label"])}<span class="chip-count">{count}</span></button>'
+            f'{esc(cat["label"])}<span class="chip-count">{count}</span></button>'
         )
     more_btn = (
         '<button class="filter-chip filter-more" type="button" id="filterMoreToggle" aria-expanded="false">'
@@ -577,724 +601,7 @@ def category_filter_html(categories, news):
     return all_chip + "".join(visible) + more_btn + "".join(overflow)
 
 
-CSS = """
-@property --card{
-  syntax:'<color>';
-  inherits:true;
-  initial-value:rgba(10,26,19,.86);
-}
-@property --card-2{
-  syntax:'<color>';
-  inherits:true;
-  initial-value:rgba(14,34,25,.86);
-}
-:root{
-  --bg:#010402; --bg-soft:#050f0a; --card:rgba(10,26,19,.86); --card-2:rgba(14,34,25,.86);
-  --line:rgba(110,225,255,.22); --text:#f4fff9; --muted:#8fdde6;
-  --up:#ff5d7a; --down:#3fd0ff; --flat:#e0c34a; --accent:#2fe6a8; --accent-2:#22d3ee; --accent-3:#a78bfa;
-  --accent-4:#ff4fa3; --accent-5:#ffb347; --accent-lime:#c6ff3d;
-  /* [カラー進化 2026-09-21] 重要度/先行情報の「緊急度」を装飾色(テーマ/ブランド)と分離する専用トーン。 */
-  --accent-urgent:#ff9640; --accent-critical:#ff4d6d;
-  animation:cardFill 8s ease-in-out infinite;
-  --shadow:0 14px 40px rgba(0,0,0,.7), 0 0 0 1px rgba(47,230,168,.05);
-  --glow:0 0 18px rgba(47,230,168,.45);
-  --glow-cyan:0 0 16px rgba(34,211,238,.35);
-  --glow-violet:0 0 16px rgba(167,139,250,.35);
-  --glow-pink:0 0 16px rgba(255,79,163,.35);
-  --glow-lime:0 0 18px rgba(198,255,61,.45);
-  --glow-urgent:0 0 16px rgba(255,150,64,.4);
-  --glow-critical:0 0 16px rgba(255,77,109,.4);
-  --glass-blur:blur(22px) saturate(150%);
-  /* [デザイン進化 2026-09-21] ユーザー参考画像(Liquid Glass Kit)を踏まえ、
-     単色1pxの縁取りから、上=白ハイライト/下=紫/左右=シアン・ティールの
-     淡い虹色リムに変更(四辺それぞれinset box-shadowを重ねる手法)。 */
-  --glass-edge:inset 0 1.5px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(167,139,250,.14),
-    inset 1px 0 0 rgba(34,211,238,.12), inset -1px 0 0 rgba(47,230,168,.12);
-  --glass-shine:linear-gradient(125deg, rgba(255,255,255,.12) 0%, transparent 26%, transparent 62%, rgba(255,255,255,.05) 100%);
-  --font-body:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --font-head:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
-  --font-mono:"JetBrains Mono","Noto Sans JP",monospace;
-}
-@keyframes cardFill{
-  0%,100%{--card:rgba(10,26,19,.86); --card-2:rgba(14,34,25,.86);}
-  50%{--card:rgba(8,32,38,.86); --card-2:rgba(10,38,44,.86);}
-}
-:root[data-theme="light"]{
-  --bg:#eef7f1; --bg-soft:#ffffff; --card:rgba(255,255,255,.55); --card-2:rgba(235,250,242,.6);
-  --line:rgba(4,50,60,.14); --text:#0c211a; --muted:#2a454a;
-  --up:#c81e3c; --down:#0b6fa8; --flat:#8a6d1f; --accent:#0a9a86; --accent-2:#0c8fae; --accent-3:#6d4aff;
-  --accent-4:#d6297c; --accent-5:#c97a12; --accent-lime:#7cb500; animation:none;
-  --accent-urgent:#c9660a; --accent-critical:#c11f3f;
-  --shadow:0 8px 24px rgba(10,40,25,.1);
-  --glow:0 0 0 rgba(0,0,0,0);
-  --glow-cyan:0 0 0 rgba(0,0,0,0);
-  --glow-violet:0 0 0 rgba(0,0,0,0);
-  --glow-pink:0 0 0 rgba(0,0,0,0);
-  --glow-lime:0 0 0 rgba(0,0,0,0);
-  --glow-urgent:0 0 0 rgba(0,0,0,0);
-  --glow-critical:0 0 0 rgba(0,0,0,0);
-  --glass-blur:blur(18px) saturate(140%);
-  --glass-edge:inset 0 1.5px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(109,74,255,.09),
-    inset 1px 0 0 rgba(12,143,174,.08), inset -1px 0 0 rgba(10,154,134,.08);
-  --glass-shine:linear-gradient(125deg, rgba(255,255,255,.28) 0%, transparent 26%, transparent 62%, rgba(255,255,255,.12) 100%);
-}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;position:relative;isolation:isolate;color:var(--text);
-  font-family:var(--font-body);
-  line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh}
-body::before{content:"";position:fixed;inset:-10%;z-index:-2;
-  background:
-    radial-gradient(36% 30% at 10% 6%, rgba(47,230,168,.16), transparent 60%),
-    radial-gradient(26% 24% at 40% 2%, rgba(198,255,61,.09), transparent 60%),
-    radial-gradient(28% 26% at 92% 8%, rgba(34,211,238,.10), transparent 60%),
-    radial-gradient(32% 30% at 84% 84%, rgba(124,92,255,.11), transparent 60%),
-    radial-gradient(26% 26% at 4% 88%, rgba(255,79,163,.08), transparent 60%),
-    radial-gradient(24% 24% at 55% 40%, rgba(255,179,71,.05), transparent 60%),
-    linear-gradient(160deg, #000201 0%, #000704 45%, #000a06 75%, #000302 100%);
-  filter:blur(70px) saturate(125%);
-  animation:auroraDrift 26s ease-in-out infinite alternate, hueSwing 9s ease-in-out infinite;
-}
-@keyframes hueSwing{
-  0%{filter:blur(70px) saturate(125%) hue-rotate(0deg)}
-  50%{filter:blur(70px) saturate(140%) hue-rotate(24deg)}
-  100%{filter:blur(70px) saturate(125%) hue-rotate(0deg)}
-}
-:root[data-theme="light"] body::before{animation:none}
-:root[data-theme="light"] body::before{
-  background:
-    radial-gradient(38% 32% at 12% 8%, rgba(10,154,134,.28), transparent 60%),
-    radial-gradient(32% 30% at 88% 14%, rgba(0,180,190,.16), transparent 60%),
-    radial-gradient(34% 32% at 82% 88%, rgba(109,74,255,.12), transparent 60%),
-    radial-gradient(26% 26% at 6% 88%, rgba(214,41,124,.09), transparent 60%),
-    linear-gradient(160deg, #f4fbf6 0%, #e7f6ec 50%, #dcf3e6 100%);
-  filter:blur(50px) saturate(130%);
-}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/></svg>");
-  mix-blend-mode:overlay}
-:root[data-theme="light"] body::after{opacity:.15;mix-blend-mode:multiply}
-@keyframes auroraDrift{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  50%{transform:translate3d(-2%,1.5%,0) scale(1.04)}
-  100%{transform:translate3d(1.5%,-2%,0) scale(1.02)}
-}
-a{color:inherit}
-.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
-::selection{background:rgba(47,230,168,.3);color:#04120a}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-thumb{background:rgba(47,230,168,.25);border-radius:8px}
-::-webkit-scrollbar-track{background:transparent}
-
-header.site{position:sticky;top:0;z-index:20;background:rgba(4,14,10,.42);
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-  border-bottom:1px solid var(--line);box-shadow:var(--glass-edge),0 8px 24px rgba(0,0,0,.3);
-  overflow:hidden}
-header.site::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(47,230,168,.5) 20%,rgba(34,211,238,.6) 50%,rgba(167,139,250,.5) 80%,transparent);
-  height:2px;top:auto;bottom:0;opacity:.8}
-/* [デザイン進化 2026-09-21] Liquid Glass参考画像の斜めハイライト(反射光)。
-   色は追加せず既存の白ハイライトのみ(ベースの配色は変えない)。 */
-header.site::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--glass-shine)}
-header.site>*{position:relative}
-:root[data-theme="light"] header.site{background:rgba(255,255,255,.5)}
-.head-inner{max-width:1240px;margin:0 auto;padding:14px 20px 10px;
-  display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.brand h1{margin:0;font-size:24px;font-weight:900;letter-spacing:.05em;font-family:var(--font-head);
-  background:linear-gradient(100deg,var(--accent-2) 0%,var(--accent-3) 35%,var(--accent) 60%,var(--accent-2) 85%,var(--accent-3) 100%);
-  background-size:220% auto;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 14px rgba(34,211,238,.32));
-  animation:titleShine 7s ease-in-out infinite}
-:root[data-theme="light"] .brand h1{filter:none;animation:none}
-@keyframes titleShine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.brand .eyebrow{font-size:12.5px;letter-spacing:.3em;color:var(--accent-2);text-transform:uppercase;
-  font-family:"Orbitron","Noto Sans JP",sans-serif;position:relative;padding-left:14px}
-.brand .eyebrow::before{content:"";position:absolute;left:0;top:50%;width:9px;height:9px;
-  transform:translateY(-50%);border-left:2px solid var(--accent-2);border-top:2px solid var(--accent-2)}
-.brand .sub{font-size:13.5px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
-.head-actions{display:flex;gap:8px;align-items:center}
-.theme-toggle{background:var(--card);border:1px solid var(--line);color:var(--text);
-  border-radius:999px;padding:7px 13px;cursor:pointer;font-size:14.5px;transition:box-shadow .2s,border-color .2s}
-.theme-toggle:hover{border-color:var(--accent);box-shadow:var(--glow)}
-
-.market-bar{display:flex;gap:10px;overflow-x:auto;max-width:1240px;margin:0 auto;
-  padding:0 20px 12px;scrollbar-width:thin}
-.ticker{display:flex;gap:8px;align-items:baseline;background:var(--card);border:1px solid var(--line);
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);
-  border-radius:10px;padding:6px 12px;white-space:nowrap;font-size:13.5px}
-.ticker-label{color:var(--muted);font-family:var(--font-head);font-size:12.5px}
-.ticker-value{font-weight:700;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.ticker-change{font-weight:700;font-size:13.5px;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-
-.wrap{max-width:1240px;margin:0 auto;padding:20px}
-.notice{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge);
-  border-radius:12px;padding:12px 16px;font-size:14px;color:var(--muted);margin-bottom:18px}
-.notice b{color:var(--text)}
-.notice.sample-banner{border-left-color:var(--flat);color:var(--text)}
-
-/* 更新状況の帯。正常なときは控えめに、注意・異常は色と文字の両方で示す。 */
-.status-bar{--sb:var(--accent);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sb);
-  border-radius:12px;padding:10px 16px;font-size:13.5px;line-height:1.6;color:var(--muted);margin-bottom:14px}
-.status-bar[data-level="warn"]{--sb:var(--accent-urgent)}
-.status-bar[data-level="bad"]{--sb:var(--accent-critical)}
-.sb-line{display:flex;gap:10px;align-items:baseline}
-.sb-label{flex-shrink:0;color:var(--sb);border:1px solid var(--sb);border-radius:999px;padding:0 9px;font-size:12px;font-weight:700}
-.sb-fresh{min-width:0;color:var(--text);font-variant-numeric:tabular-nums}
-.status-bar:not([data-level="ok"]) .sb-fresh{font-weight:700}
-.sb-more{margin-top:4px;font-size:12.5px}
-.sb-more summary{cursor:pointer;color:var(--accent-2);padding:4px 0}
-.sb-more ul{margin:2px 0 0;padding:0;list-style:none}
-.sb-more li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
-.sb-more li span{flex-shrink:0}
-.market-missing{font-size:13px;color:var(--muted)}
-
-/* [検証・開発ステータス] (2026-09-21) 既存の.noticeより控えめに
-   (font-sizeを1段小さく・paddingを詰める)。「Aurora Mesh」の
-   青(--accent-2)〜紫(--accent-3)グラデーションで、ニュース/銘柄カードの
-   緑系アクセントとは意図的に区別しつつ、既存トークン(--card/--line/
-   --glass-blur/--glass-edge)は再利用して統一感を保つ。 */
-.verify-status-panel{
-  position:relative;background:var(--card-2);
-  border:1px solid rgba(167,139,250,.28);border-radius:12px;
-  padding:9px 15px;margin-bottom:16px;font-size:12.5px;color:var(--muted);
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-  box-shadow:var(--glass-edge), 0 0 22px rgba(34,211,238,.08);
-  overflow:hidden;
-}
-.verify-status-panel::before{
-  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(120deg, rgba(34,211,238,.10), transparent 40%, rgba(167,139,250,.10));
-}
-.verify-status-panel[data-phase="ready_for_backtest"]{
-  border-color:rgba(47,230,168,.32);box-shadow:var(--glass-edge), 0 0 22px rgba(47,230,168,.12);
-}
-.verify-status-panel[data-phase="backtest_done"]{
-  border-color:rgba(198,255,61,.32);box-shadow:var(--glass-edge), 0 0 22px rgba(198,255,61,.12);
-}
-.verify-status-panel .vs-headline{position:relative;font-family:var(--font-head);font-weight:700;font-size:13.5px;margin-bottom:3px}
-.verify-status-panel .vs-emoji{filter:none}
-.verify-status-panel .vs-headline-text{
-  background:linear-gradient(90deg, var(--accent-2), var(--accent-3));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.verify-status-panel[data-phase="ready_for_backtest"] .vs-headline-text{
-  background:linear-gradient(90deg, var(--accent), var(--accent-2));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.verify-status-panel[data-phase="backtest_done"] .vs-headline-text{
-  background:linear-gradient(90deg, var(--accent-lime), var(--accent));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.verify-status-panel .vs-line{position:relative;margin:1px 0}
-.verify-status-panel .vs-more{position:relative;margin-top:5px}
-.verify-status-panel .vs-more summary{cursor:pointer;color:var(--accent-2);font-size:12px;list-style:none}
-.verify-status-panel .vs-more summary::-webkit-details-marker{display:none}
-.verify-status-panel .vs-more summary::before{content:"▸ ";display:inline-block}
-.verify-status-panel .vs-more[open] summary::before{content:"▾ "}
-.verify-status-panel .vs-detail-line{margin:3px 0;padding-left:8px;border-left:2px solid rgba(167,139,250,.25);font-size:12px}
-.verify-status-panel .vs-caveat{margin-top:7px;font-size:11px;opacity:.7;font-style:italic}
-:root[data-theme="light"] .verify-status-panel{background:rgba(255,255,255,.55)}
-
-.controls{position:sticky;top:74px;z-index:15;background:rgba(4,14,10,.32);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:10px 0 12px;
-  border-bottom:1px solid var(--line);margin-bottom:18px}
-:root[data-theme="light"] .controls{background:rgba(255,255,255,.4)}
-.filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.filter-chip{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-  padding:5px 11px;font-size:13px;cursor:pointer;display:inline-flex;gap:5px;align-items:center;
-  transition:box-shadow .2s,border-color .2s}
-.filter-chip:hover{border-color:var(--accent-2);box-shadow:var(--glow-cyan)}
-.filter-chip.is-active{background:linear-gradient(100deg,var(--accent-2),var(--accent-3),var(--accent-2));
-  background-size:220% auto;animation:duoFill 5s ease-in-out infinite;
-  border-color:var(--accent-2);color:#04140b;font-weight:700;box-shadow:var(--glow-cyan)}
-@keyframes duoFill{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-:root[data-theme="light"] .filter-chip.is-active{animation:none}
-.chip-count{opacity:.95;font-size:12px;font-family:var(--font-mono)}
-/* [UI再設計 2026-09-21] 「すべて」は折り返し対象外で常に先頭固定。
-   テーマ数が増えてMAX_VISIBLEを超えた分は「その他」の裏に隠し、
-   トグルで展開する(category_filter_html()参照)。 */
-.filter-chip-all{flex-shrink:0}
-.filter-chip-overflow{display:none}
-.filter-row.is-expanded .filter-chip-overflow{display:inline-flex}
-.filter-more{opacity:.85;border-style:dashed}
-.search-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.search-row input,.search-row select{background:var(--card);border:1px solid var(--line);color:var(--text);
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-  border-radius:10px;padding:8px 12px;font-size:14.5px}
-.search-row input:focus,.search-row select:focus{outline:none;border-color:var(--accent);box-shadow:var(--glow)}
-.search-row input{flex:1;min-width:200px}
-.active-filter{display:none;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
-.active-filter.is-on{display:inline-flex}
-.active-filter button{background:transparent;border:1px solid var(--line);color:var(--text);
-  border-radius:999px;padding:3px 10px;cursor:pointer;font-size:13.5px}
-/* [UI再設計 2026-09-21] 「つながっている材料」→ニュース一覧への絞り込み。
-   既存の.filter-chipより控えめな見た目にする(サイドパネル内なので
-   主役のニュース一覧より目立たせない)。 */
-.see-in-feed{margin-top:8px;background:transparent;border:1px solid rgba(34,211,238,.35);
-  color:var(--accent-2);border-radius:999px;padding:4px 12px;font-size:12.5px;cursor:pointer;
-  transition:box-shadow .2s,border-color .2s}
-.see-in-feed:hover{border-color:var(--accent-2);box-shadow:var(--glow-cyan)}
-.see-in-feed.is-active{background:var(--accent-2);color:#04140b;font-weight:700;border-color:var(--accent-2)}
-.fav-toggle.is-active{background:linear-gradient(135deg,var(--flat),var(--accent-5));color:#241a02;
-  border-color:var(--flat);animation:none}
-.future-toggle.is-active{background:linear-gradient(135deg,var(--accent-critical),var(--accent-urgent));color:#210800;
-  border-color:var(--accent-urgent);animation:none}
-.future-badge{background:linear-gradient(135deg,var(--accent-critical),var(--accent-urgent));color:#210800;
-  border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;box-shadow:var(--glow-urgent);
-  white-space:nowrap}
-.maturity-badge{background:var(--card-2);border:1px solid var(--line);color:var(--muted);
-  border-radius:999px;padding:1px 10px;font-size:12px;white-space:nowrap;font-family:var(--font-mono)}
-.novelty-badge{background:var(--card-2);border:1px solid rgba(224,195,74,.4);color:var(--flat);
-  border-radius:999px;padding:1px 10px;font-size:12px;white-space:nowrap}
-.source-tier-badge{border-radius:999px;padding:1px 10px;font-size:12px;white-space:nowrap;background:var(--card-2)}
-.source-tier-badge.tier-primary{border:1px solid rgba(47,230,168,.4);color:var(--accent)}
-.source-tier-badge.tier-commentary{border:1px solid rgba(224,195,74,.4);color:var(--flat)}
-.lifecycle-badge{background:var(--card-2);border:1px solid var(--line);color:var(--muted);
-  border-radius:999px;padding:1px 10px;font-size:12px;white-space:nowrap}
-.lifecycle-badge[data-state="MATURED"]{border-color:rgba(47,230,168,.4);color:var(--accent)}
-.lifecycle-badge[data-state="CLOSED"]{border-color:rgba(167,139,250,.4);color:var(--accent-3)}
-.emergence-badge{background:var(--card-2);border:1px solid rgba(47,230,168,.4);color:var(--accent);
-  border-radius:999px;padding:1px 10px;font-size:12px;white-space:nowrap;font-weight:700}
-.emergence-badge[data-stage="watch"]{border-color:rgba(34,211,238,.4);color:var(--accent-2)}
-.emergence-badge[data-stage="watching"]{border-color:rgba(148,163,184,.35);color:var(--muted);font-weight:600}
-
-.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:30;
-  background:linear-gradient(90deg,var(--accent-lime),var(--accent),var(--accent-2),var(--accent-3));
-  box-shadow:0 0 10px rgba(47,230,168,.6);transition:width .12s linear}
-
-.fav-star{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:15.5px;
-  line-height:1;padding:4px;border-radius:6px;transition:color .15s,transform .15s}
-.fav-star:hover{color:var(--flat);transform:scale(1.15)}
-.fav-star.is-fav{color:var(--flat);text-shadow:0 0 10px rgba(224,195,74,.6)}
-.chip{position:relative}
-.chip .fav-star{position:absolute;top:4px;right:6px;z-index:2}
-.chip-head{padding-right:26px}
-
-.copy-link{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--muted);
-  border-radius:999px;padding:2px 9px;font-size:12.5px;cursor:pointer;transition:border-color .15s,color .15s}
-.copy-link:hover{border-color:var(--accent);color:var(--accent)}
-.copy-link.is-copied{border-color:var(--accent);color:var(--accent)}
-
-:is(a,button,input,select,summary):focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;
-  box-shadow:var(--glow-cyan)}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
-    transition-duration:.001ms!important;scroll-behavior:auto!important}
-}
-
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
-@media(max-width:960px){.layout{grid-template-columns:1fr}.controls{top:0}}
-
-/* [UI再設計 2026-09-21] 「固定UI/ニュース一覧/分析パネル」の3層分離。
-   961px以上だけ、ページ全体スクロールをやめて「ニュース一覧」と
-   「右側分析パネル」をそれぞれ独立スクロールにするapp-shell構造に
-   切り替える(960px以下は既存のsticky方式のフォールバックのまま=
-   このブロックより上の既存ルールを変更しない)。 */
-@media(min-width:961px){
-  #desktop-view{height:100vh;display:flex;flex-direction:column;overflow:hidden}
-  header.site{position:static;flex-shrink:0}
-  .controls{position:static;flex-shrink:0}
-  /* [固定枠の圧縮 2026-09-21] ユーザー報告「ニュース項目で見える範囲が
-     狭い」への対応。header/market-bar/controlsが独立スクロールの外に
-     固定されたことで専有面積の影響が相対的に大きくなったため、961px
-     以上だけ縦の余白・文字サイズを詰める(960px以下のフォールバックは
-     このブロックの外なので無変更)。brand行はeyebrow/h1/subの3行縦積みを
-     1行の横並びに変え、判定ロジック・機能は一切変えていない。 */
-  .head-inner{padding:5px 20px 4px;align-items:center}
-  .brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-  .brand h1{font-size:17px}
-  .brand .eyebrow{display:none}
-  .brand .sub{margin-top:0;font-size:12.5px}
-  .theme-toggle{padding:5px 11px;font-size:13px}
-  .market-bar{padding:0 20px 5px}
-  .ticker{padding:3px 8px;font-size:11.5px}
-  .ticker-label{font-size:11px}
-  .ticker-change{font-size:11.5px}
-  .controls{padding:4px 0 6px;margin-bottom:8px}
-  .filter-chip{padding:3px 8px;font-size:11.5px}
-  .chip-count{font-size:10.5px}
-  .search-row{margin-top:4px}
-  .search-row input,.search-row select{padding:5px 9px;font-size:13.5px}
-  .wrap{display:flex;flex-direction:column;flex:1;min-height:0;padding-bottom:0;overflow:hidden}
-  /* align-items:stretch(既定のalign-items:startを上書き)しないと、
-     グリッドの行が中身(=全ニュース件数ぶんの高さ)に合わせて伸びてしまい、
-     mainのheight:100%が意味を持たない(実測: これが無いとページ全体が
-     縦に伸びきり、独立スクロールにならなかった)。 */
-  .layout{flex:1;min-height:0;height:100%;align-items:stretch;grid-template-rows:minmax(0,1fr)}
-  main{height:100%;overflow-y:auto;padding-right:6px;scrollbar-width:thin}
-  main::-webkit-scrollbar{width:8px}
-  main::-webkit-scrollbar-thumb{background:rgba(47,230,168,.25);border-radius:8px}
-  aside.side{position:static;max-height:none;height:100%}
-}
-
-/* [デザイン進化 2026-09-21] Visily AI(Dense Terminal案)を踏まえ、丸角カード+
-   すきまの「箱」から、罫線区切りの高密度リストへ変更。ヘッダー/固定バー/
-   右側パネルのAurora Glassはそのまま残し、ニュース一覧だけを端末的に締める。
-   カード内部の要素(重要度・テーマ・影響銘柄など)の構造・データは無変更。
-   ユーザー要望「もう少しガラスみたいな」への追加対応: 完全な透明フラット
-   行ではなく、他のグラスパネルと同じvar(--card)+backdrop-blurを行の背景に
-   戻しつつ、角丸・すきま・強いドロップシャドウは付けない(密なリスト構造
-   自体は維持)。 */
-.news-card{background:var(--card);border:0;border-bottom:1px solid var(--line);border-radius:0;
-  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
-  padding:14px 16px;margin-bottom:0;box-shadow:var(--glass-edge);
-  position:relative;overflow:hidden;
-  transition:background-color .15s,border-left-color .15s}
-.news-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--glass-shine)}
-.news-card>*{position:relative}
-.news-card:last-of-type{border-bottom:0}
-.news-card:hover{background:var(--card-2)}
-.news-card[data-importance="5"]{border-left:3px solid var(--accent-critical);padding-left:19px;
-  background:linear-gradient(90deg,rgba(255,77,109,.1),transparent 45%),var(--card)}
-.news-card[data-importance="4"]{border-left:3px solid var(--accent-urgent);padding-left:19px;
-  background:linear-gradient(90deg,rgba(255,150,64,.1),transparent 45%),var(--card)}
-.news-card[data-importance="5"]:hover{background:linear-gradient(90deg,rgba(255,77,109,.1),transparent 45%),var(--card-2)}
-.news-card[data-importance="4"]:hover{background:linear-gradient(90deg,rgba(255,150,64,.1),transparent 45%),var(--card-2)}
-.news-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13.5px;color:var(--muted)}
-.stars{color:var(--accent-urgent);letter-spacing:1px}
-.cat{background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
-.news-title{margin:8px 0 6px;font-size:18.5px;line-height:1.55;font-family:var(--font-head);font-weight:700}
-.news-title a{text-decoration:none}
-.news-title a:hover{text-decoration:underline;color:var(--accent)}
-.summary{margin:6px 0;font-size:15px;color:var(--text)}
-.comment{margin:6px 0;font-size:14.5px;color:var(--muted);background:var(--card-2);
-  border-radius:10px;padding:9px 12px}
-.comment-label{display:inline-block;font-size:12.5px;color:var(--accent);margin-right:8px;font-weight:700}
-.themes{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 4px;font-size:13px;color:var(--muted)}
-.theme-tag{background:var(--card-2);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
-/* [UI再設計 2026-09-21] テーマタグをカード上部(news-metaの直後)に移動し、
-   要約より前に一目で見えるようにする(ユーザー要望「重要度・先行情報・
-   テーマ・情報源・時間・影響銘柄をカード上部で瞬時に把握」)。 */
-.theme-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.theme-tags .theme-tag{font-size:12px}
-/* [デザイン進化 2026-09-21] Visily AIで検討した"AI INSIGHT"風ラベルの見た目を、
-   既存の実データ(重要度の根拠)にだけ適用(数値・分析文を新規に作らない)。 */
-.insight-line{margin:8px 0 4px;font-size:13px;color:var(--muted);display:flex;gap:8px;
-  align-items:baseline;flex-wrap:wrap}
-.insight-label{flex-shrink:0;font-size:10.5px;font-weight:700;letter-spacing:.07em;
-  color:var(--accent-2);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28);
-  border-radius:4px;padding:1px 6px}
-/* [第9優先改修②] マクロ材料の伝播経路。断定の予言ではなく「一例」で
-   あることをtitle属性でも明示している(render.py参照)。 */
-.transmission-chain{margin:6px 0;font-size:12px;color:var(--muted);
-  display:flex;flex-wrap:wrap;align-items:center;gap:4px;
-  background:var(--card-2);border:1px dashed var(--line);border-radius:8px;padding:6px 10px}
-.chain-step{white-space:nowrap}
-
-.impact-block{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
-.impact-block.empty{font-size:14px;color:var(--muted)}
-.impact-head{font-size:14px;font-weight:700;margin-bottom:9px;display:flex;gap:10px;flex-wrap:wrap}
-.impact-counts{font-weight:600;font-size:13.5px;display:flex;gap:10px}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:8px}
-.chip{border:1px solid var(--line);border-radius:12px;background:var(--card-2);overflow:hidden;
-  transition:box-shadow .2s,border-color .2s}
-.chip:hover{border-color:var(--accent);box-shadow:var(--glow)}
-.chip.up{border-left:3px solid var(--up)} .chip.down{border-left:3px solid var(--down)}
-.chip.flat{border-left:3px solid var(--flat)}
-.chip-head{width:100%;display:flex;gap:7px;align-items:baseline;background:transparent;border:0;
-  color:var(--text);padding:8px 10px 4px;cursor:pointer;text-align:left;font-size:14.5px}
-.chip-head:hover .chip-name{text-decoration:underline}
-.chip.up .chip-mark{color:var(--up)} .chip.down .chip-mark{color:var(--down)}
-.chip.flat .chip-mark{color:var(--flat)}
-.chip-name{font-weight:700;font-family:var(--font-head)}
-.chip-code{font-size:12.5px;color:var(--muted);font-family:var(--font-mono)}
-.chip-strength{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
-.chip-body{padding:0 10px 9px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
-.chip-tag{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 6px;font-size:12px}
-.chip-tag.origin-direct{border-color:rgba(34,211,238,.5);color:var(--accent-2)}
-.chip-tag.origin-llm{border-color:rgba(167,139,250,.5);color:var(--accent-3)}
-.chip-tag.origin-rule{border-color:rgba(47,230,168,.4);color:var(--accent)}
-.chip-tag.tier-direct{border-color:rgba(47,230,168,.5);color:var(--accent)}
-.chip-tag.tier-primary{border-color:rgba(34,211,238,.5);color:var(--accent-2)}
-.chip-tag.tier-secondary{border-color:rgba(255,179,71,.5);color:var(--accent-5)}
-.chip-tag.tier-peripheral{border-color:var(--line);color:var(--muted)}
-.chip-reason{flex:1 1 100%;line-height:1.55;color:var(--text)}
-.chip-link{color:var(--accent);text-decoration:none;font-size:12.5px}
-
-.related{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.related summary{cursor:pointer}
-.related ul{margin:8px 0 0;padding-left:18px}
-.related li{margin-bottom:4px}
-.related-source{margin-left:8px;font-size:12.5px;opacity:.95}
-.emergence-growth{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.emergence-growth summary{cursor:pointer}
-.growth-first-seen{margin:8px 0 4px}
-.growth-timeline{list-style:none;margin:0 0 8px;padding:0;border-left:2px solid var(--line)}
-.growth-timeline li{position:relative;padding:2px 0 2px 14px;font-variant-numeric:tabular-nums}
-.growth-timeline li::before{content:"●";position:absolute;left:-6px;font-size:9px;color:var(--accent)}
-.growth-date{font-weight:700;color:var(--text);margin-right:8px}
-.growth-stats{margin:4px 0}
-.growth-recent{margin:6px 0 0;color:var(--accent);font-weight:600}
-
-aside.side{position:sticky;top:150px;max-height:calc(100vh - 170px);
-  overflow-y:auto;overflow-x:hidden;padding-right:4px;scrollbar-width:thin}
-aside.side::-webkit-scrollbar{width:8px}
-aside.side::-webkit-scrollbar-thumb{background:rgba(47,230,168,.25);border-radius:8px}
-@media(max-width:960px){aside.side{position:static;max-height:none;overflow-y:visible}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 8px;
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-  box-shadow:var(--shadow),var(--glass-edge);margin-bottom:16px;
-  position:relative;overflow:hidden}
-.panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--glass-shine)}
-.panel>*{position:relative}
-.panel h2{margin:0 0 4px;font-size:14.5px;font-family:var(--font-head);font-weight:800;letter-spacing:.05em;
-  display:flex;align-items:center;gap:8px}
-.panel h2::before{content:"";flex-shrink:0;width:3px;height:15px;border-radius:2px;
-  background:linear-gradient(180deg,var(--accent-2),var(--accent-3))}
-.panel .panel-desc{margin:0 0 12px;font-size:13px;color:var(--muted)}
-.rank-row{border-top:1px solid var(--line)}
-.rank-row:first-of-type{border-top:0}
-.rank-line{display:flex;align-items:center;gap:4px}
-.rank-toggle{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:13.5px;
-  padding:6px 4px;border-radius:6px}
-.rank-toggle:hover{color:var(--accent)}
-.rank-row.is-open .rank-toggle{transform:rotate(180deg)}
-.rank-head{flex:1;display:flex;gap:9px;align-items:center;background:transparent;border:0;color:var(--text);
-  padding:9px 2px;cursor:pointer;text-align:left;font-size:14.5px}
-.rank-head:hover .rank-name{color:var(--accent)}
-.rank-no{width:20px;font-size:12.5px;color:var(--muted)}
-.rank-name{flex:1;font-weight:600}
-.rank-code{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.rank-badge{font-size:12.5px;white-space:nowrap}
-.rank-mentions{font-size:12.5px;color:var(--muted)}
-.rank-news{display:none;margin:0 0 10px;padding-left:30px;font-size:13px}
-.rank-row.is-open .rank-news{display:block}
-.rank-news li{margin-bottom:4px}
-.rank-news a{color:var(--muted);text-decoration:none}
-.rank-news a:hover{color:var(--accent)}
-.cluster-row .rank-head{cursor:default}
-.cluster-stocks{display:none;flex-wrap:wrap;gap:5px;padding-left:30px;margin-bottom:6px}
-.cluster-row.is-open .cluster-stocks{display:flex}
-.cluster-type-badge{display:inline-block;margin-left:7px;font-size:10.5px;font-weight:400;
-  color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px;vertical-align:1px}
-
-.empty,.no-result{background:var(--card);border:1px dashed var(--line);border-radius:14px;
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-  padding:20px;text-align:center;color:var(--muted);font-size:14.5px}
-.no-result{display:none}
-footer{margin-top:28px;padding:20px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-footer a{color:var(--accent)}
-.back-top{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;
-  border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;display:none;
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-  box-shadow:var(--shadow),var(--glass-edge);font-size:17.5px;transition:box-shadow .2s,border-color .2s}
-.back-top.is-on{display:block}
-.back-top:hover{border-color:var(--accent);box-shadow:var(--shadow),var(--glow)}
-
-/* ================================================================
-   モバイル専用UI（PWA・3画面構成、ユーザー方針2026-09-19）
-   サイバーネオン×ミニマルガラス。株ボード(jp-stock-dashboard)と
-   同じデザイン言語(SVGラインアイコン+ネオングロー+ガラスパネル)。
-   520px以下では#desktop-viewを隠し#mobile-appに完全に切り替える。
-   ================================================================ */
-#mobile-app{display:none}
-@media(max-width:520px){
-  #desktop-view{display:none}
-  #mobile-app{display:block}
-}
-/* スモークガラス・トークン(Figmaで検証した配色を移植、2026-09-19)。
-   中立白ではなく青紫がかったティント(--glass-tint)で「未来的な冷たい
-   ガラス」の質感を出す。背景も暗めのAurora Meshに(株ボードと統一)。 */
-#mobile-app{
-  --glass-tint:168,184,255;
-  --glass-bg:rgba(var(--glass-tint),.06); --glass-border:rgba(var(--glass-tint),.24);
-  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.08);
-  min-height:100vh; padding-bottom:80px;
-  font-family:var(--font-body); color:#fff;
-  /* 黒×多色の融合を強める（ユーザー要望2026-09-19）: 漆黒ベースの面積を
-     広く保ちつつ、彩度の高い色帯を増やして黒との対比でカラフルに見せる。 */
-  background:
-    radial-gradient(46% 26% at 16% 2%, rgba(157,143,255,.30), transparent 66%),
-    radial-gradient(50% 28% at 86% 10%, rgba(63,224,245,.26), transparent 66%),
-    radial-gradient(46% 28% at 90% 78%, rgba(240,138,212,.22), transparent 64%),
-    radial-gradient(40% 24% at 6% 86%, rgba(255,203,112,.14), transparent 60%),
-    radial-gradient(34% 20% at 50% 46%, rgba(180,237,74,.08), transparent 58%),
-    radial-gradient(38% 22% at 62% 68%, rgba(255,133,149,.08), transparent 58%),
-    linear-gradient(180deg,#020309 0%,#050814 34%,#0a0e24 62%,#111a3d 100%);
-}
-/* ガラス板上端のsheen(反射ライン)。全ガラスカード共通。 */
-.m-row::before, .m-stat::before, .m-cta::before{
-  content:""; position:absolute; top:0; left:8%; right:8%; height:1.5px; pointer-events:none;
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
-}
-.m-topbar{
-  position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center;
-  padding:14px 16px; background:rgba(2,3,9,.6); backdrop-filter:blur(22px) saturate(180%);
-  -webkit-backdrop-filter:blur(22px) saturate(180%);
-  border-bottom:1px solid var(--glass-border); box-shadow:var(--glass-highlight);
-}
-.m-brand{font-weight:800; font-size:16px; font-family:var(--font-head); display:flex; align-items:center; gap:8px}
-.m-updated{font-size:11px; color:var(--muted); font-family:var(--font-mono); opacity:.85}
-.m-screens{padding:16px 14px 8px}
-.m-screen{display:none}
-.m-screen.is-active{display:block}
-.m-h2{font-size:12.5px; margin:22px 0 10px; color:var(--muted); letter-spacing:.09em; text-transform:uppercase;
-  font-family:var(--font-mono); display:flex; align-items:center; gap:7px}
-.m-h2:first-child{margin-top:4px}
-.m-h2-icon, .m-cta-icon{width:15px; height:15px; flex-shrink:0; stroke:currentColor}
-.m-brand .m-h2-icon{width:19px; height:19px; color:var(--accent-2)}
-.m-cta-icon{width:16px; height:16px; margin-right:6px; vertical-align:-3px}
-.m-h2.accent-cyan{color:var(--accent-2)}
-.m-h2.accent-amber{color:#ffcb70}
-.m-h2.accent-violet{color:#b9aeff}
-.m-h2.accent-magenta{color:#f0a8dd}
-.m-h2-count{margin-left:auto;font-weight:400;opacity:.8}
-
-/* [UI再設計 2026-09-21] HOME上部の検索/絞り込み解除(コンパクトな
-   固定領域。詳細フィルターはPC版に譲り、まずは検索とワンタップ解除だけ)。 */
-.m-search-row{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 4px;margin:-4px 0 0}
-.m-search-input{width:100%;background:var(--glass-bg);border:1px solid var(--glass-border);color:#fff;
-  border-radius:12px;padding:10px 14px;font-size:14px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-.m-search-input:focus{outline:none;border-color:var(--accent-2)}
-.m-active-filter{display:none;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-top:8px}
-.m-active-filter.is-on{display:flex}
-.m-active-filter #mActiveFilterText{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.m-active-filter button{background:transparent;border:1px solid var(--glass-border);color:#fff;
-  border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;flex-shrink:0}
-.m-see-in-feed{display:block;width:100%;text-align:center;margin-bottom:10px;padding:9px 12px;font-size:13px}
-
-.m-list{display:flex; flex-direction:column; gap:8px}
-/* 枠デザイン改良（ユーザー要望2026-09-19、株ボードと統一）:
-   左端にカラーアクセントバー、右下角を落としたチケット風シェイプ。 */
-.m-row{
-  position:relative;
-  display:flex; justify-content:space-between; align-items:center; gap:10px;
-  background:var(--glass-bg); backdrop-filter:blur(20px) saturate(200%); -webkit-backdrop-filter:blur(20px) saturate(200%);
-  border:1px solid var(--glass-border); box-shadow:var(--glass-highlight), 0 12px 32px -12px rgba(0,0,0,.55);
-  border-radius:14px 14px 14px 4px; padding:13px 14px 13px 16px; text-decoration:none; color:#fff; min-height:44px;
-  transition:border-color .15s ease, background .15s ease, transform .1s ease;
-  overflow:hidden;
-}
-.m-row::after{
-  content:""; position:absolute; top:10px; bottom:10px; left:0; width:3px; border-radius:0 3px 3px 0;
-  background:var(--muted); opacity:.5;
-}
-.m-row:has(.m-chg.up)::after{background:var(--accent); box-shadow:0 0 8px rgba(47,230,168,.6); opacity:1}
-.m-row:has(.m-chg.down)::after{background:var(--up); box-shadow:0 0 8px rgba(255,93,122,.6); opacity:1}
-.m-row:active{background:rgba(34,211,238,.08); border-color:rgba(34,211,238,.35); transform:scale(.985)}
-.m-row-main{display:flex; flex-direction:column; gap:4px; min-width:0; flex:1}
-.m-row-cat{font-size:11px; color:var(--muted)}
-.m-emergence-chip{margin-left:6px;padding:1px 7px;border-radius:999px;font-weight:700;
-  background:var(--card-2);border:1px solid rgba(47,230,168,.4);color:var(--accent)}
-.m-emergence-chip[data-stage="watch"]{border-color:rgba(34,211,238,.4);color:var(--accent-2)}
-.m-emergence-chip[data-stage="watching"]{border-color:rgba(148,163,184,.35);color:var(--muted);font-weight:600}
-.m-row-title{font-size:14.5px; font-weight:700; line-height:1.4;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
-.m-row-sub{font-size:12px; color:var(--accent); letter-spacing:.06em}
-.m-row-sub .up, .m-row-sub .down, .m-row-sub .flat{margin-left:7px; font-weight:700}
-.m-row-sub .up{color:var(--accent)} .m-row-sub .down{color:var(--up)} .m-row-sub .flat{color:var(--flat)}
-.m-code-chip{display:inline-block; margin-left:6px; font-family:var(--font-mono); font-size:10.5px; color:var(--muted)}
-/* [UI再設計 2026-09-21] 材料が集まっている銘柄→ニュース一覧への絞り込み用に
-   <div>から<button>に変えたので、ボタンのデフォルト見た目だけ打ち消す
-   (レイアウトは既存の.m-rowをそのまま使う)。 */
-.m-rank-row-btn{font:inherit;text-align:left;cursor:pointer;width:100%;-webkit-appearance:none;appearance:none}
-
-/* ニュース行は展開式: タップで影響銘柄の内訳をその場に開く(PC版へ飛ばさない、2026-09-19) */
-.m-news-row{flex-direction:column; align-items:stretch; padding:13px 14px 13px 16px}
-.m-row-head{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%;
-  background:none; border:0; padding:0; margin:0; color:inherit; font:inherit; text-align:left; cursor:pointer; min-height:44px}
-.m-row-chevron{width:14px; height:14px; flex-shrink:0; color:var(--muted); transition:transform .18s ease}
-.m-news-row.is-expanded .m-row-chevron{transform:rotate(180deg)}
-.m-impact-panel{display:none; flex-direction:column; gap:7px; margin-top:11px; padding-top:11px; border-top:1px dashed var(--glass-border)}
-.m-news-row.is-expanded .m-impact-panel{display:flex}
-.m-impact-item{display:flex; align-items:center; gap:8px; font-size:12.5px}
-.m-impact-item .mark{width:13px; flex-shrink:0; text-align:center}
-.m-impact-item.up .mark{color:var(--accent)} .m-impact-item.down .mark{color:var(--up)} .m-impact-item.flat .mark{color:var(--flat)}
-.m-impact-item .name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#fff}
-.m-impact-item .code{font-family:var(--font-mono); font-size:11px; color:var(--muted); flex-shrink:0}
-.m-cluster-item .name{white-space:normal; line-height:1.5; text-decoration:none}
-.m-cluster-item .name:active{color:var(--accent-2)}
-.m-empty-sm{font-size:12.5px; color:var(--muted)}
-.m-row-link{display:inline-flex; align-items:center; gap:4px; margin-top:2px; font-size:12px; color:var(--accent-2); text-decoration:none; font-weight:700}
-/* 順位バッジは円形グロー表示、上位1-3位は金銀銅トーンで強調（株ボードと統一） */
-.m-rank{
-  flex-shrink:0; width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center;
-  font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--accent-2); border-radius:50%;
-  background:rgba(34,211,238,.14); border:1px solid rgba(34,211,238,.4); box-shadow:0 0 8px rgba(34,211,238,.35);
-  margin-right:8px;
-}
-.m-rank[data-top="1"]{color:#ffd76b; background:rgba(255,215,107,.16); border-color:rgba(255,215,107,.5); box-shadow:0 0 10px rgba(255,215,107,.5)}
-.m-rank[data-top="2"]{color:#d9e2f2; background:rgba(217,226,242,.14); border-color:rgba(217,226,242,.4); box-shadow:0 0 8px rgba(217,226,242,.35)}
-.m-rank[data-top="3"]{color:#e3a875; background:rgba(227,168,117,.14); border-color:rgba(227,168,117,.4); box-shadow:0 0 8px rgba(227,168,117,.35)}
-.m-chg{font-family:var(--font-mono); font-size:13px; font-weight:700; flex-shrink:0}
-.m-chg.up{color:var(--accent); text-shadow:0 0 10px rgba(47,230,168,.35)} .m-chg.down{color:var(--up)} .m-chg.flat{color:var(--flat)}
-.m-empty{color:var(--muted); font-size:13px; padding:20px 4px; text-align:center}
-
-/* 便利機能: 「上へ戻る」ボタン（ユーザー要望2026-09-19、株ボードと統一） */
-#m-top-btn{
-  display:none; position:fixed; right:16px; bottom:96px; z-index:35;
-  width:42px; height:42px; border-radius:50%; align-items:center; justify-content:center;
-  background:rgba(14,34,25,.7); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--glass-border); color:var(--accent-2); box-shadow:var(--glass-highlight), 0 10px 24px -8px rgba(0,0,0,.6);
-}
-#m-top-btn.is-visible{display:flex}
-#m-top-btn svg{width:18px; height:18px}
-
-.m-cat-group{margin-bottom:22px}
-.m-cat-h3{font-size:14px; font-weight:700; margin:0 0 10px; display:flex; align-items:center; gap:8px}
-.m-cat-count{font-size:11px; color:var(--muted); font-family:var(--font-mono)}
-
-.m-stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
-.m-stat{
-  position:relative;
-  background:var(--glass-bg); backdrop-filter:blur(20px) saturate(200%); -webkit-backdrop-filter:blur(20px) saturate(200%);
-  border:1px solid var(--glass-border); box-shadow:var(--glass-highlight), 0 12px 32px -12px rgba(0,0,0,.55);
-  border-radius:14px; padding:14px 8px; display:flex; flex-direction:column; align-items:center; gap:4px;
-}
-.m-stat-n{font-size:22px; font-weight:800; font-family:var(--font-mono); color:var(--accent-2); text-shadow:0 0 10px rgba(34,211,238,.4)}
-.m-stat-l{font-size:11px; color:var(--muted)}
-
-.m-cta{
-  position:relative;
-  display:block; width:100%; background:linear-gradient(135deg,rgba(157,143,255,.18),rgba(240,138,212,.16));
-  backdrop-filter:blur(20px) saturate(200%); -webkit-backdrop-filter:blur(20px) saturate(200%);
-  border:1px solid rgba(157,143,255,.4); box-shadow:var(--glass-highlight), 0 0 24px -6px rgba(157,143,255,.35);
-  color:var(--accent-2); font-weight:800; font-size:15px; border-radius:14px;
-  padding:16px; margin-top:4px;
-}
-.m-cta:active{opacity:.85}
-.m-settings-row{
-  display:flex; justify-content:space-between; padding:13px 4px; border-bottom:1px solid var(--glass-border); font-size:14px;
-}
-.m-note{font-size:12px; color:var(--muted); margin-top:16px; line-height:1.6}
-
-/* タブバー: 上端ガラスパネル+選択中タブのネオングロー */
-.m-tabbar{
-  position:fixed; left:0; right:0; bottom:0; z-index:30; display:flex;
-  background:rgba(3,10,7,.62); backdrop-filter:blur(22px) saturate(160%);
-  -webkit-backdrop-filter:blur(22px) saturate(160%);
-  border-top:1px solid rgba(255,255,255,.08);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 -12px 30px -14px rgba(34,211,238,.18);
-  padding:9px 4px calc(6px + env(safe-area-inset-bottom));
-}
-.m-tab{
-  flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;
-  background:none; border:none; color:#6b8a7a; padding:6px 0 5px; border-radius:12px;
-  position:relative; transition:color .2s ease;
-}
-.m-tab-icon{width:22px; height:22px; display:block}
-.m-tab i{font-style:normal; font-size:9.5px; letter-spacing:.06em; font-family:var(--font-mono)}
-.m-tab.is-active{color:var(--accent-2)}
-.m-tab.is-active .m-tab-icon{filter:drop-shadow(0 0 6px rgba(34,211,238,.85))}
-.m-tab.is-active::before{
-  content:""; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
-  width:22px; height:2px; border-radius:2px;
-  background:linear-gradient(90deg,transparent,var(--accent-2),transparent);
-  box-shadow:0 0 8px 1px rgba(34,211,238,.9);
-}
-
-#m-back-btn{
-  display:none; position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:40;
-  background:rgba(14,34,25,.6); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-  color:var(--accent-2); font-weight:800; font-size:13px; border:1px solid rgba(34,211,238,.4);
-  border-radius:999px; padding:10px 18px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 0 20px -4px rgba(34,211,238,.4);
-}
-"""
+CSS = (Path(__file__).resolve().parent / "style.css").read_text(encoding="utf-8")
 
 JS = r"""
 <script>
@@ -1318,6 +625,10 @@ JS = r"""
   // なっているかで判定する(リサイズでbreakpointをまたいでも壊れない)。
   function scrollEl(){
     return (main && main.scrollHeight > main.clientHeight + 1) ? main : document.documentElement;
+  }
+  function scrollToList(){
+    var list = document.querySelector('.controls');
+    if(list){ window.scrollTo({ top: list.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' }); }
   }
   function scrollToTop(){
     var el = scrollEl();
@@ -1505,7 +816,7 @@ JS = r"""
     if(btn){
       state.code = (state.code === btn.dataset.filterCode) ? '' : btn.dataset.filterCode;
       apply();
-      scrollToTop();
+      scrollToList();
       return;
     }
 
@@ -1526,7 +837,7 @@ JS = r"""
         seeBtn.dataset.active = '1';
       }
       apply();
-      scrollToTop();
+      scrollToList();
       return;
     }
   });
@@ -1615,12 +926,15 @@ JS = r"""
     window.scrollTo(0, 0);
   };
 
+  // 読み進めている間は隠し、戻ろうとしたときだけ出す(件数や開閉の印に重なるため)
+  var lastY = 0;
   window.addEventListener('scroll', function () {
     var btn = document.getElementById('m-top-btn');
     if (!btn) return;
     var mobileApp = document.getElementById('mobile-app');
     var isMobileVisible = mobileApp && getComputedStyle(mobileApp).display !== 'none';
-    btn.classList.toggle('is-visible', isMobileVisible && window.scrollY > 400);
+    btn.classList.toggle('is-visible', isMobileVisible && window.scrollY > 400 && window.scrollY < lastY);
+    lastY = window.scrollY;
   }, { passive: true });
 
   window.mobileToggleTheme = function () {
@@ -1755,6 +1069,128 @@ STATUS_BAR_JS = "<script>" + FRESHNESS_JS + """
 })();
 </script>"""
 
+# 最初の画面の動き。照明が手前から奥へ順に点き、光が奥へ抜けたあとに奥の面が
+# 灯って見出しが現れる。1回だけ再生し、完成状態の画像に戻って止まる。
+# 動きを減らす設定の人、WebGLが使えない環境、画像が間に合わない場合は、
+# 完成状態をそのまま見せる。
+HERO_TIMELINE_JS = """
+var HERO_PEAK = [5.2, 3.0, 2.0, 1.65, 1.45, 1.35, 1.3, 1.25];
+var HERO_END = 2.8;
+function heroEase(x){ x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
+function heroLights(t){
+  var out = [];
+  for(var k = 0; k < 8; k++){
+    var s = t - (0.12 + 1.3 * Math.pow(k / 7, 0.72));      // 奥へ行くほど間隔が詰まる
+    if(s <= 0){ out.push(0); continue; }
+    var rise = heroEase(s / 0.24), settle = Math.exp(-Math.max(0, s - 0.24) * 4.2);
+    out.push(rise * (1 + (HERO_PEAK[k] - 1) * settle));    // 通り過ぎたら完成状態の明るさへ落ち着く
+  }
+  out.push(0.12 + 0.88 * heroEase((t - 0.3) / 1.9));       // 補助光
+  if(t >= HERO_END){ out = out.map(function(){ return 1; }); }
+  return {lights: out, door: heroEase((t - 1.5) / 0.7),
+          text: [0, 1, 2].map(function(i){ return heroEase((t - 1.62 - i * 0.14) / 0.75); })};
+}
+"""
+
+HERO_JS = "<script>" + HERO_TIMELINE_JS + """
+(function(){
+  var root = document.documentElement;
+  if(!root.classList.contains('lights-off')){ return; }
+  var stage = Array.prototype.filter.call(document.querySelectorAll('.hero-stage'), function(el){ return el.offsetParent; })[0];
+  var started = false;
+  function finish(){ root.classList.remove('lights-off'); }
+  // 途中まで読み進めた位置で開かれたときは再生しない
+  if(!stage || window.scrollY > 200){ finish(); return; }
+  var limit = setTimeout(function(){ if(!started){ started = true; finish(); } }, 2500);
+  var sheet = new Image();
+  sheet.onerror = function(){ clearTimeout(limit); if(!started){ started = true; finish(); } };
+  sheet.onload = function(){
+    Promise.all([sheet.decode ? sheet.decode() : 0, stage.querySelector('img').decode()]).then(function(){
+      if(started){ return; }
+      started = true; clearTimeout(limit);
+      try{ play(); }catch(e){ finish(); }
+    }, function(){ sheet.onerror(); });
+  };
+  sheet.src = stage.dataset.lights;
+
+  function play(){
+    var canvas = document.createElement('canvas');
+    canvas.width = sheet.naturalWidth / 3; canvas.height = sheet.naturalHeight / 3;
+    var gl = canvas.getContext('webgl', {alpha: false, antialias: false, depth: false, powerPreference: 'low-power'});
+    if(!gl || Math.max(sheet.naturalWidth, sheet.naturalHeight) > gl.getParameter(gl.MAX_TEXTURE_SIZE)){ finish(); return; }
+    function shader(type, src){
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)){ throw new Error(gl.getShaderInfoLog(s)); }
+      return s;
+    }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER,
+      'attribute vec2 p; varying vec2 v; void main(){ v = vec2(p.x, 1.0 - p.y); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }'));
+    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, [
+      'precision highp float; varying vec2 v; uniform sampler2D sheet; uniform float k[9]; uniform vec2 size;',
+      'float lamp(float i){',
+      '  vec2 cell = vec2(mod(i, 3.0), floor(i / 3.0));',
+      '  vec2 q = clamp(v, 0.5 / size, 1.0 - 0.5 / size);',
+      '  return 6.0 * pow(texture2D(sheet, (cell + q) / 3.0).r, 2.8);',
+      '}',
+      'void main(){',
+      '  float L = 0.0;',
+      '  for(int i = 0; i < 9; i++){ L += k[i] * lamp(float(i)); }',
+      '  float x = clamp((pow(1.0 - exp(-L * 1.15), 1.0 / 2.2) - 0.012) / 0.988, 0.0, 1.0);',
+      '  x = x * x * 1.03 / (x + 0.03);',
+      '  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;',
+      '  x += n * 0.02 * (1.0 - x);',
+      '  gl_FragColor = vec4(x * 0.965, x * 0.985 + 0.002, x + 0.006, 1.0);',
+      '}'].join('\\n')));
+    gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){ throw new Error(gl.getProgramInfoLog(prog)); }
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+     [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function(o){ gl.texParameteri(gl.TEXTURE_2D, o[0], o[1]); });
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, sheet);
+    gl.uniform2f(gl.getUniformLocation(prog, 'size'), canvas.width, canvas.height);
+    var uK = gl.getUniformLocation(prog, 'k[0]');
+    var door = stage.querySelector('.hero-door'), parts = stage.querySelectorAll('.hero-lead > *');
+
+    function draw(t){
+      var s = heroLights(t);
+      gl.uniform1fv(uK, new Float32Array(s.lights));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      door.style.setProperty('--lit', s.door.toFixed(4));
+      parts.forEach(function(el, i){ el.style.opacity = s.text[Math.min(i, 2)].toFixed(4); });
+    }
+    draw(0);
+    stage.insertBefore(canvas, door);
+    // 縦長の画面では手前の2本が画面の外にあるので、見える枠が点く少し前から始める
+    var time = stage.closest('.hero-sp') ? 0.42 : 0, last = 0, stopped = false;
+    function end(){
+      if(stopped){ return; }
+      stopped = true; draw(HERO_END); finish();
+      canvas.style.opacity = 0;                             // 同じ絵の静止画像へ溶け込ませる
+      setTimeout(function(){
+        canvas.remove(); door.style.removeProperty('--lit');
+        parts.forEach(function(el){ el.style.opacity = ''; });
+        var lose = gl.getExtension('WEBGL_lose_context'); if(lose){ lose.loseContext(); }
+      }, 700);
+    }
+    canvas.addEventListener('webglcontextlost', end);
+    function frame(now){
+      if(stopped){ return; }
+      // 読み込み中に画面が固まっても、途中が飛ばないように1コマの進みを抑える
+      time += last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+      if(time >= HERO_END){ end(); return; }
+      draw(time); requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>"""
+
 DISCLAIMER = (
     "本サイトは Google ニュースの公開RSSで集めた見出しを、あらかじめ定義したキーワードルール"
     "(および任意で生成AI)で機械的に分類・関連付けした<b>情報提供のみを目的としたページ</b>です。"
@@ -1793,34 +1229,11 @@ MOBILE_TAB_ICONS = {
 
 # セクション見出しのアイコン（絵文字廃止・ユーザー要望2026-09-19。株ボードと
 # 同じライン画SVGパターンで統一する）。
-MOBILE_H2_ICONS = {
-    "brand": '<svg class="m-h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'
-             '<path d="M3 16 9 10l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/>'
-             '<path d="M15 5h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    "importance": '<svg class="m-h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'
-                  '<path d="M12 3.5 14.6 9.2 21 10l-4.7 4.3L17.5 21 12 17.7 6.5 21l1.2-6.7L3 10l6.4-.8Z" stroke-linejoin="round"/></svg>',
-    "ranking": '<svg class="m-h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'
-               '<rect x="3.5" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/>'
-               '<rect x="16.5" y="3.5" width="4" height="16.5" rx="1"/></svg>',
-    "summary": '<svg class="m-h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'
-               '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>',
-    "category": MOBILE_TAB_ICONS["category"].replace("m-tab-icon", "m-h2-icon"),
-    "settings": MOBILE_TAB_ICONS["settings"].replace("m-tab-icon", "m-h2-icon"),
-    "monitor": '<svg class="m-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'
-               '<rect x="3" y="4.5" width="18" height="12" rx="1.6"/><path d="M8.5 20h7M12 16.5V20" stroke-linecap="round"/></svg>',
-    "theme": '<svg class="m-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'
-             '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke-linejoin="round"/></svg>',
-    "clusters": '<svg class="m-h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'
-                '<circle cx="6" cy="7" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="12" cy="18" r="3"/>'
-                '<path d="M8.5 8.8 10.3 15.8M15.5 8.8 13.7 15.8" stroke-linecap="round"/></svg>',
-}
-
-
 def mobile_cluster_row(c):
     """[つながっている材料] 見出しは違っても同じテーマを共有する複数ニュースを
     その場で展開して見せる(mobile_news_rowと同じ展開式カードの流儀)。"""
     stock_chips = "".join(
-        f'<span class="m-code-chip">{esc(s["name"])}</span>'
+        f'<span class="m-cluster-stock">{esc(s["name"])}</span>'
         for s in c.get("stocks", [])[:4]
     )
     members = "".join(
@@ -1836,7 +1249,7 @@ def mobile_cluster_row(c):
     # なので、成長パネルは既存の展開エリア(.m-impact-panel)に含める。
     emergence_label = c.get("emergence_stage_label")
     has_diagnosis = bool(c.get("emergence_diagnosis"))
-    chip_label = emergence_label or ("🔬 観測中" if has_diagnosis else "")
+    chip_label = plain(emergence_label) or ("観測中" if has_diagnosis else "")
     chip_stage = c.get("emergence_stage") or ("watching" if has_diagnosis else "")
     emergence_chip = (
         f'<span class="m-emergence-chip" data-stage="{esc(chip_stage)}">{esc(chip_label)}</span>'
@@ -1850,14 +1263,14 @@ def mobile_cluster_row(c):
   <div class="m-row m-news-row">
     <button class="m-row-head" type="button" onclick="this.closest('.m-news-row').classList.toggle('is-expanded')">
       <div class="m-row-main">
-        <span class="m-row-cat">{esc(c.get('category_emoji', '📰'))} {esc(c.get('category_label', ''))}{emergence_chip}</span>
+        <span class="m-row-cat">{esc(c.get('category_label', ''))}{emergence_chip}</span>
         <span class="m-row-title">{esc(c['label'])}</span>
         <span class="m-row-sub">{len(c.get('members', []))}件のニュース{stock_chips}</span>
       </div>
       <svg class="m-row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="m-impact-panel">
-      <button class="see-in-feed m-see-in-feed" type="button" data-m-filter-ids="{member_ids}" data-m-label="{esc(c['label'])}">🔎 この材料をニュース一覧で見る</button>
+      <button class="see-in-feed m-see-in-feed" type="button" data-m-filter-ids="{member_ids}" data-m-label="{esc(c['label'])}">この材料のニュースを見る</button>
       {members}
       {growth_block}
     </div>
@@ -1871,9 +1284,9 @@ def mobile_news_row(item):
     neg = sum(1 for i in impacts if i["direction"] == "negative")
     watch = sum(1 for i in impacts if i["direction"] == "watch")
     counts_html = "".join([
-        f'<span class="up">▲{pos}</span>' if pos else "",
-        f'<span class="down">▼{neg}</span>' if neg else "",
-        f'<span class="flat">●{watch}</span>' if watch else "",
+        f'<span class="up">▲ 追い風 {pos}</span>' if pos else "",
+        f'<span class="down">▼ 逆風 {neg}</span>' if neg else "",
+        f'<span class="flat">● 注目 {watch}</span>' if watch else "",
     ])
     if impacts:
         impact_items = "".join(
@@ -1887,7 +1300,7 @@ def mobile_news_row(item):
         impact_items = '<p class="m-empty-sm">影響が出うる銘柄は現在のルールでは特定できませんでした</p>'
     emergence_label = item.get("emergence_stage_label")
     emergence_chip = (
-        f'<span class="m-emergence-chip" data-stage="{esc(item.get("emergence_stage"))}">{esc(emergence_label)}</span>'
+        f'<span class="m-emergence-chip" data-stage="{esc(item.get("emergence_stage"))}">{esc(plain(emergence_label))}</span>'
         if emergence_label else ""
     )
     # [UI再設計 2026-09-21] HOME上部の検索・材料/銘柄からの絞り込みで
@@ -1897,18 +1310,19 @@ def mobile_news_row(item):
     names = " ".join(i["name"] for i in impacts)
     search_blob = esc(f"{item['title']} {item.get('source', '')} {codes} {names}")
     return f"""
-  <div class="m-row m-news-row" id="m-news-{esc(item['id'])}" data-m-codes="{esc(codes)}" data-m-search="{search_blob}">
+  <div class="m-row m-news-row" id="m-news-{esc(item['id'])}" data-m-codes="{esc(codes)}" data-m-search="{search_blob}" data-importance="{stars_n}">
+    {lamp_html(stars_n)}
     <button class="m-row-head" type="button" onclick="this.closest('.m-news-row').classList.toggle('is-expanded')">
       <div class="m-row-main">
-        <span class="m-row-cat">{esc(item.get('category_emoji', '📰'))} {esc(item.get('category_label', ''))}{emergence_chip}</span>
+        <span class="m-row-cat"><span>重要度{stars_n}</span><span>{esc(item.get('category_label', ''))}</span><span class="time" data-ts="{int(item.get('published_ts') or 0)}">{esc(item.get('published_at', ''))}</span>{emergence_chip}</span>
         <span class="m-row-title">{esc(item['title'])}</span>
-        <span class="m-row-sub">{'★' * stars_n}{counts_html}</span>
+        <span class="m-row-sub">{counts_html}</span>
       </div>
       <svg class="m-row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <div class="m-impact-panel">
       {impact_items}
-      <a class="m-row-link" href="{esc(item['url'])}" target="_blank" rel="noopener">元記事を読む ↗</a>
+      <a class="m-row-link" href="{esc(item['url'])}" target="_blank" rel="noopener">元記事を読む</a>
     </div>
   </div>"""
 
@@ -1929,7 +1343,7 @@ def mobile_app_html(data, now):
     category_sections = "".join(
         f"""
     <div class="m-cat-group">
-      <h3 class="m-cat-h3">{esc(cat.get('emoji', '📰'))} {esc(cat['label'])}<span class="m-cat-count">{counts[cat['id']]}</span></h3>
+      <h3 class="m-cat-h3">{esc(cat['label'])}<span class="m-cat-count">{counts[cat['id']]}件</span></h3>
       <div class="m-list">
         {''.join(mobile_news_row(n) for n in news if n['category'] == cat['id'])}
       </div>
@@ -1949,18 +1363,18 @@ def mobile_app_html(data, now):
     cluster_rows = "".join(mobile_cluster_row(c) for c in data.get("clusters", []))
 
     generated_at = esc(data.get("generated_at", ""))
+    header = f"""
+  <header class="m-topbar">
+    <div class="m-brand">重要ニュース × 影響銘柄</div>
+    <div class="m-updated">{generated_at[5:]} 更新</div>
+  </header>"""
 
     return f"""
 <div id="mobile-app">
-  <header class="m-topbar">
-    <div class="m-brand">{MOBILE_H2_ICONS['brand']}日本株ニュース</div>
-    <div class="m-updated">{generated_at} 更新</div>
-  </header>
-
   <div class="m-screens">
     <section class="m-screen is-active" data-screen="home">
+      <div class="m-bleed">{hero_html(data, now, "sp", header)}</div>
       {status_bar_html(data)}
-      {verification_status_html(data.get("verification_status"))}
       <div class="m-search-row">
         <input id="mSearchInput" type="search" placeholder="キーワード・銘柄名で絞り込み" class="m-search-input">
         <span class="m-active-filter" id="mActiveFilter">
@@ -1968,7 +1382,7 @@ def mobile_app_html(data, now):
           <button id="mClearFilter" type="button">解除</button>
         </span>
       </div>
-      <h2 class="m-h2 accent-amber">{MOBILE_H2_ICONS['importance']}ニュース一覧<span class="m-h2-count">{len(news)}件</span></h2>
+      <h2 class="m-h2">ニュース一覧<span class="m-h2-count">{len(news)}件</span></h2>
       <div class="m-list" id="mNewsList">
         {''.join(mobile_news_row(n) for n in news) if news else f'<p class="m-empty">{empty_news_text(data)}</p>'}
       </div>
@@ -1976,50 +1390,94 @@ def mobile_app_html(data, now):
     </section>
 
     <section class="m-screen" data-screen="materials">
-      <h2 class="m-h2 accent-magenta">{MOBILE_H2_ICONS['clusters']}つながっている材料</h2>
+      <h2 class="m-h2">つながっている材料</h2>
       <div class="m-list">
         {cluster_rows if cluster_rows else '<p class="m-empty">今回は複数ニュースにまたがる材料はありません</p>'}
       </div>
 
-      <h2 class="m-h2 accent-cyan">{MOBILE_H2_ICONS['ranking']}材料が集まっている銘柄</h2>
+      <h2 class="m-h2">材料が集まっている銘柄</h2>
       <div class="m-list">
         {ranking_rows if ranking_rows else '<p class="m-empty">集計できる影響銘柄がありません</p>'}
       </div>
 
-      <h2 class="m-h2 accent-violet">{MOBILE_H2_ICONS['summary']}サマリー</h2>
+      <h2 class="m-h2">サマリー</h2>
       <div class="m-stat-row">
         <div class="m-stat"><span class="m-stat-n">{len(news)}</span><span class="m-stat-l">ニュース</span></div>
-        <div class="m-stat"><span class="m-stat-n">{len(high_importance)}</span><span class="m-stat-l">★4以上</span></div>
+        <div class="m-stat"><span class="m-stat-n">{len(high_importance)}</span><span class="m-stat-l">重要度4以上</span></div>
         <div class="m-stat"><span class="m-stat-n">{data.get('counts', {}).get('stocks', 0)}</span><span class="m-stat-l">影響銘柄</span></div>
       </div>
+      <h2 class="m-h2">検証の進み具合</h2>
+      {verification_status_html(data.get("verification_status"))}
     </section>
 
     <section class="m-screen" data-screen="category">
-      <h2 class="m-h2 accent-magenta">{MOBILE_H2_ICONS['category']}カテゴリ別</h2>
+      <h2 class="m-h2">カテゴリ別</h2>
       {category_sections if category_sections else '<p class="m-empty">表示できるカテゴリがありません</p>'}
     </section>
 
     <section class="m-screen" data-screen="settings">
-      <h2 class="m-h2">{MOBILE_H2_ICONS['settings']}設定</h2>
+      <h2 class="m-h2">設定</h2>
       <div class="m-settings-row"><span>最終更新</span><span>{generated_at}</span></div>
       <div class="m-settings-row"><span>ニュース件数</span><span>{len(news)}件</span></div>
-      <button class="m-cta" onclick="mobileToggleTheme()">{MOBILE_H2_ICONS['theme']}テーマ切り替え</button>
-      <button class="m-cta" onclick="mobileShowDesktop()" style="margin-top:10px">{MOBILE_H2_ICONS['monitor']}PC版を表示</button>
-      <p class="m-note">このモバイル画面はβ版です。検索・お気に入り等の詳細操作はPC版でご利用ください。</p>
+      <button class="m-cta" onclick="mobileToggleTheme()">明暗を切り替え</button>
+      <button class="m-cta" onclick="mobileShowDesktop()" style="margin-top:10px">PC版を表示</button>
+      <p class="m-note">お気に入り、並べ替え、重要度での絞り込みは、PC版の画面で使えます。</p>
     </section>
   </div>
 
   <nav class="m-tabbar">
-    <button class="m-tab is-active" data-tab="home" onclick="mobileGoTo('home')">{MOBILE_TAB_ICONS['home']}<i>HOME</i></button>
-    <button class="m-tab" data-tab="materials" onclick="mobileGoTo('materials')">{MOBILE_TAB_ICONS['materials']}<i>MATERIALS</i></button>
-    <button class="m-tab" data-tab="category" onclick="mobileGoTo('category')">{MOBILE_TAB_ICONS['category']}<i>CATEGORY</i></button>
-    <button class="m-tab" data-tab="settings" onclick="mobileGoTo('settings')">{MOBILE_TAB_ICONS['settings']}<i>SET</i></button>
+    <button class="m-tab is-active" data-tab="home" onclick="mobileGoTo('home')">{MOBILE_TAB_ICONS['home']}<i>ニュース</i></button>
+    <button class="m-tab" data-tab="materials" onclick="mobileGoTo('materials')">{MOBILE_TAB_ICONS['materials']}<i>材料</i></button>
+    <button class="m-tab" data-tab="category" onclick="mobileGoTo('category')">{MOBILE_TAB_ICONS['category']}<i>分類</i></button>
+    <button class="m-tab" data-tab="settings" onclick="mobileGoTo('settings')">{MOBILE_TAB_ICONS['settings']}<i>設定</i></button>
   </nav>
 </div>
 <button id="m-back-btn" onclick="mobileShowMobile()">{MOBILE_TAB_ICONS['home']}モバイル表示に戻る</button>
 <button id="m-top-btn" onclick="mobileScrollToTop()" aria-label="上へ戻る">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V6M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>"""
+
+
+def hero_story(news):
+    """最初の画面に置く1件。重要度がいちばん高いもののうち、最も新しいもの。"""
+    return max(news, key=lambda n: (n.get("importance") or 0, n.get("published_ts") or 0), default=None)
+
+
+def hero_html(data, now, kind, header, foot=""):
+    """最初の画面(黒い回廊)。奥の面の縁の色は、そのニュースの影響の向きを示す。
+
+    kindは"pc"(横長)か"sp"(縦長)。画像はassets/に置く(作り方はdesign/README.md)。
+    """
+    story = hero_story(data.get("news", []))
+    direction = ""
+    if story:
+        impacts = story.get("impacts", [])
+        pos = [i["name"] for i in impacts if i["direction"] == "positive"]
+        neg = [i["name"] for i in impacts if i["direction"] == "negative"]
+        names, cls, label = (pos, "up", "▲ 追い風") if len(pos) >= len(neg) else (neg, "down", "▼ 逆風")
+        direction = {"up": "positive", "down": "negative"}[cls] if names else ""
+        rest = f"<span> ほか{len(names) - 2}銘柄</span>" if len(names) > 2 else ""
+        impact = (f'<span class="hero-impact"><b class="{cls}">{label}</b>{"、".join(f"<span>{esc(x)}</span>" for x in names[:2])}{rest}</span>'
+                  if names else "")
+        length = len(story["title"])
+        size = "l" if length <= 28 else "m" if length <= 46 else "s"
+        lead = f"""
+      <a class="hero-lead" href="{esc(story['url'])}" target="_blank" rel="noopener">
+        <span class="hero-note"><span>重要度が最も高いニュース</span><span class="time" data-ts="{int(story.get('published_ts') or 0)}">{esc(_relative(story.get('published_at'), now))}</span><span>{esc(story.get('source', ''))}</span></span>
+        <span class="hero-title" data-size="{size}">{esc(story['title'])}</span>
+        {impact}
+      </a>"""
+    else:
+        lead = f'<p class="hero-lead">{empty_news_text(data)}</p>'
+    size_attr = 'width="1600" height="1000"' if kind == "pc" else 'width="800" height="1300"'
+    return f"""
+<div class="hero hero-{kind}">
+  <div class="hero-stage" data-lights="assets/hero-{kind}-lights.webp">
+    <img src="assets/hero-{kind}.webp" alt="" {size_attr} decoding="async">
+    <div class="hero-door" data-direction="{direction}">{lead}</div>
+  </div>
+  {header}{foot}
+</div>"""
 
 
 def build_html(data):
@@ -2030,7 +1488,7 @@ def build_html(data):
 
     cards = "".join(news_card_html(n, now) for n in news) or f'<p class="empty">{empty_news_text(data)}</p>'
     sample_banner = (
-        '<div class="notice sample-banner">🧪 <b>これはサンプルデータで生成した表示確認用のページです。</b>'
+        '<div class="notice sample-banner"><b>これはサンプルデータで生成した表示確認用のページです。</b>'
         '掲載されている見出しは実際のニュースではありません。</div>'
         if data.get("status") == "sample" else ""
     )
@@ -2039,7 +1497,19 @@ def build_html(data):
         if data.get("llm_used") else
         "今回は生成AIによる補強なし(キーワードルールのみ)で生成しています。"
     )
-    verify_status_block = verification_status_html(data.get("verification_status"))
+    header = f"""
+<header class="site">
+  <h1>重要ニュース × 影響銘柄</h1>
+  {market_bar_html(data.get('market', []), data.get('market_status'))}
+  <button id="themeToggle" class="quiet-btn" type="button">明暗を切り替え</button>
+</header>"""
+    foot = f"""
+  <div class="hero-foot">
+    {status_bar_html(data) or '<span></span>'}
+    <div class="hero-counts"><span><b>{counts.get('news', 0)}</b>件のニュース</span>
+      <span><b>{counts.get('high_importance', 0)}</b>件が重要度4以上</span>
+      <span><b>{counts.get('stocks', 0)}</b>銘柄に影響の可能性</span></div>
+  </div>"""
 
     return f"""<!DOCTYPE html>
 <html lang="ja">
@@ -2047,7 +1517,7 @@ def build_html(data):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="日本株に影響しうる重要ニュースと、その影響が出うる銘柄をまとめた自動更新サイト">
-<meta name="theme-color" content="#010402">
+<meta name="theme-color" content="#010204">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="株ニュース">
@@ -2055,48 +1525,36 @@ def build_html(data):
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>重要ニュース × 影響銘柄 | 日本株ニュースインパクト</title>
-<script>try{{if(localStorage.getItem('news_theme')==='light'){{document.documentElement.setAttribute('data-theme','light');}}}}catch(e){{}}</script>
+<script>try{{if(localStorage.getItem('news_theme')==='light'){{document.documentElement.setAttribute('data-theme','light');}}}}catch(e){{}}
+if(window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches){{document.documentElement.classList.add('lights-off');}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
 <body>
 {mobile_app_html(data, now)}
 <div id="desktop-view">
 <div class="scroll-progress" id="scrollProgress"></div>
-<header class="site">
-  <div class="head-inner">
-    <div class="brand">
-      <div class="eyebrow">JAPAN EQUITY ・ NEWS IMPACT</div>
-      <h1>重要ニュース × 影響銘柄</h1>
-      <div class="sub">最終更新 {esc(data.get('generated_at', ''))} (JST) ・ ニュース {counts.get('news', 0)}件
-        (うち重要度★4以上 {counts.get('high_importance', 0)}件) ・ 影響銘柄 {counts.get('stocks', 0)}銘柄</div>
-    </div>
-    <div class="head-actions">
-      <button id="themeToggle" class="theme-toggle" type="button">🌗 テーマ</button>
-    </div>
-  </div>
-  {market_bar_html(data.get('market', []), data.get('market_status'))}
-</header>
+{hero_html(data, now, "pc", header, foot)}
 
 <div class="wrap">
   <div class="controls">
-    <div class="filter-row">{category_filter_html(categories, news)}</div>
+    <div class="filter-row">{category_filter_html(categories, news)}<button class="back-top" id="backTop" type="button">最初の画面へ戻る</button></div>
     <div class="search-row">
       <input id="searchInput" type="search" placeholder="キーワード・銘柄名・証券コードで絞り込み(例: 半導体 8035)">
       <select id="minStars">
-        <option value="0">重要度: すべて</option>
-        <option value="3">★3以上</option>
-        <option value="4">★4以上</option>
-        <option value="5">★5のみ</option>
+        <option value="0">重要度すべて</option>
+        <option value="3">重要度3以上</option>
+        <option value="4">重要度4以上</option>
+        <option value="5">重要度5のみ</option>
       </select>
       <select id="sortSelect">
         <option value="new">新着順</option>
         <option value="importance">重要度順</option>
       </select>
-      <button id="favOnlyToggle" class="filter-chip fav-toggle" type="button">★ お気に入りのみ</button>
-      <button id="futureOnlyToggle" class="filter-chip future-toggle" type="button">🔮 先行情報のみ</button>
+      <button id="favOnlyToggle" class="filter-chip fav-toggle" type="button">お気に入りのみ</button>
+      <button id="futureOnlyToggle" class="filter-chip future-toggle" type="button">先行情報のみ</button>
       <span class="active-filter" id="activeFilter">
         <span id="activeFilterText"></span>
         <button id="clearCode" type="button">解除</button>
@@ -2106,17 +1564,15 @@ def build_html(data):
 
   <div class="layout">
     <main>
-      {status_bar_html(data)}
       {sample_banner}
       <div class="notice">
-        ⚠️ <b>投資助言ではありません。</b> 各ニュースの「影響が出うる銘柄」は、キーワードルールにもとづく
+        <b>投資助言ではありません。</b> 各ニュースの「影響が出うる銘柄」は、キーワードルールにもとづく
         機械的な関連付けであり、株価の値動きを保証するものではありません。{esc(llm_note)}
       </div>
-      {verify_status_block}
       {cards}
       <p class="no-result" id="noResult">条件に一致するニュースはありません。絞り込みを緩めてください。</p>
       <footer>
-        <p>⚠️ {DISCLAIMER}</p>
+        <p>{DISCLAIMER}</p>
         <p>情報源: Google ニュース RSS (news.google.com) / 株価リンク: Yahoo!ファイナンス。
           各情報の著作権は提供元に帰属します。</p>
         <p>以前のテクニカル指標つきデイトレードダッシュボードは
@@ -2126,19 +1582,20 @@ def build_html(data):
     </main>
     <aside class="side">
       <div class="panel">
-        <h2>🧩 つながっている材料</h2>
-        <p class="panel-desc">見出しの文言が違っても、同じテーマ(国・地域・資源・政策・規制など)に
-          反応しているニュースをまとめています。クリックで見出し一覧・関連銘柄を開きます。</p>
+        <h2>つながっている材料</h2>
+        <p class="panel-desc">見出しが違っても、同じテーマに反応しているニュースをまとめています。</p>
         {cluster_html(data.get('clusters', []))}
       </div>
       <div class="panel">
-        <h2>📌 材料が集まっている銘柄</h2>
-        <p class="panel-desc">表示中のニュース全体で、影響銘柄として挙がった回数と方向を集計しています。
-          クリックでその銘柄のニュースだけ表示します。</p>
+        <h2>材料が集まっている銘柄</h2>
+        <p class="panel-desc">影響銘柄として挙がった回数と方向です。銘柄を押すと、関係するニュースだけに絞り込みます。</p>
         {ranking_html(data.get('stock_ranking', []))}
       </div>
       <div class="panel">
-        <h2>🔎 このページの作り方</h2>
+        {verification_status_html(data.get("verification_status"))}
+      </div>
+      <div class="panel">
+        <h2>このページの作り方</h2>
         <p class="panel-desc">
           Google ニュースRSSの見出しを収集 → 重複を束ねて重要度を採点 → キーワードルール
           (newssite/data/rules.json)で「影響が出うる銘柄」を紐づけ → このページを生成、という流れです。
@@ -2149,8 +1606,8 @@ def build_html(data):
     </aside>
   </div>
 </div>
-<button class="back-top" id="backTop" type="button" aria-label="上に戻る">↑</button>
 </div><!-- /#desktop-view -->
+{HERO_JS}
 {JS}
 {STATUS_BAR_JS}
 </body>

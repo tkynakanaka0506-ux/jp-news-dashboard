@@ -72,10 +72,13 @@ newssite/
                         unavailable と ok/warn/bad）し、status.jsonの中身を作る
   infra_monitor.py     稼働状況のレポート（dev.py monitorが呼ぶ）
   verification_status.py 萌芽テーマ検証の進み具合の表示
-  render.py            HTML生成（CSS・JSもこの中）
+  render.py            HTML生成（JSもこの中。最初の画面の動きはHERO_JS）
+  style.css            CSS（render.pyが読み込んでページに埋め込む）
   sample.py            ネット接続なしの表示確認用データ（build_news()に委譲、判定ロジックを複製しない）
   data/stocks.json     銘柄マスタ
   data/rules.json      ニュース→影響銘柄のルール
+assets/                最初の画面の背景(hero-*.webp=完成状態、hero-*-lights.webp=照明シート)
+design/                背景画像の作り方(Blender)。ページの生成では使わない
 tests/                 test_pipeline.py 他、機能ごとに分割
 ```
 
@@ -86,7 +89,8 @@ tests/                 test_pipeline.py 他、機能ごとに分割
 | 銘柄を増やす・テーマタグを変える | `newssite/data/stocks.json` |
 | ニュース→銘柄の関係、重要度キーワード | `newssite/data/rules.json` |
 | 集めるニュースの種類 | `newssite/config.py` の `FEEDS` |
-| 見た目（配色・レイアウト） | `newssite/render.py` の `CSS` |
+| 見た目（配色・レイアウト） | `newssite/style.css` |
+| 最初の画面の動き（速さ・順番） | `newssite/render.py` の `HERO_TIMELINE_JS` |
 | ページ構成・文言 | `newssite/render.py` の `build_html` |
 | AIへの指示文 | `newssite/llm.py` の `PROMPT_HEADER` |
 
