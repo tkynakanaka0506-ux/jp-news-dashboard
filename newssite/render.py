@@ -602,6 +602,8 @@ def category_filter_html(categories, news):
 
 
 CSS = (Path(__file__).resolve().parent / "style.css").read_text(encoding="utf-8")
+# ページ全体の動き。最初の画面の点灯(HERO_JS)より後の、スクロールや操作への反応を受け持つ
+MOTION_JS = "<script>\n" + (Path(__file__).resolve().parent / "motion.js").read_text(encoding="utf-8") + "</script>"
 
 JS = r"""
 <script>
@@ -890,7 +892,7 @@ JS = r"""
 (function () {
   var TAB_KEY = 'news.mobileTab';
 
-  window.mobileGoTo = function (screen) {
+  window.mobileGoTo = function (screen, keepScroll) {
     document.querySelectorAll('#mobile-app .m-screen').forEach(function (el) {
       el.classList.toggle('is-active', el.dataset.screen === screen);
     });
@@ -898,13 +900,13 @@ JS = r"""
       el.classList.toggle('is-active', el.dataset.tab === screen);
     });
     try { sessionStorage.setItem(TAB_KEY, screen); } catch (e) { }
-    var screensEl = document.querySelector('#mobile-app .m-screens');
-    if (screensEl) screensEl.scrollTop = 0;
+    // スクロールしているのはページ全体。戻さないと、次の画面が途中から始まる
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   try {
     var savedTab = sessionStorage.getItem(TAB_KEY);
-    if (savedTab) window.mobileGoTo(savedTab);
+    if (savedTab) window.mobileGoTo(savedTab, true);
   } catch (e) { /* file:// で sessionStorage が使えない環境では諦める */ }
 
   window.mobileShowDesktop = function () {
@@ -977,6 +979,13 @@ JS = r"""
     }
   }
 
+  // 絞り込んだ結果は最初の画面の下にあるので、一覧の先頭まで進めて見せる
+  function mShowList() {
+    window.mobileGoTo('home');
+    var bar = document.querySelector('#mobile-app .m-search-row');
+    if (bar) window.scrollTo({ top: bar.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+  }
+
   mSearchInput && mSearchInput.addEventListener('input', function () {
     mState.text = mSearchInput.value.trim().toLowerCase();
     mApply();
@@ -993,14 +1002,14 @@ JS = r"""
       var ids = seeBtn.dataset.mFilterIds.split(/\s+/).filter(Boolean);
       mState.ids = new Set(ids); mState.code = ''; mState.label = seeBtn.dataset.mLabel || 'この材料';
       mApply();
-      window.mobileGoTo('home');
+      mShowList();
       return;
     }
     var codeBtn = ev.target.closest ? ev.target.closest('[data-m-filter-code]') : null;
     if (codeBtn) {
       mState.code = codeBtn.dataset.mFilterCode; mState.ids = null; mState.label = codeBtn.dataset.mLabel || mState.code;
       mApply();
-      window.mobileGoTo('home');
+      mShowList();
       return;
     }
   });
@@ -1456,8 +1465,10 @@ def hero_html(data, now, kind, header, foot=""):
         neg = [i["name"] for i in impacts if i["direction"] == "negative"]
         names, cls, label = (pos, "up", "▲ 追い風") if len(pos) >= len(neg) else (neg, "down", "▼ 逆風")
         direction = {"up": "positive", "down": "negative"}[cls] if names else ""
-        rest = f"<span> ほか{len(names) - 2}銘柄</span>" if len(names) > 2 else ""
-        impact = (f'<span class="hero-impact"><b class="{cls}">{label}</b>{"、".join(f"<span>{esc(x)}</span>" for x in names[:2])}{rest}</span>'
+        # スマホは枠が狭いので1社だけ。--nは1行に収まる文字の大きさを決めるための文字数
+        lead_names = names[:1 if kind == "sp" else 2]
+        rest = f"<span> ほか{len(names) - len(lead_names)}銘柄</span>" if len(names) > len(lead_names) else ""
+        impact = (f'<span class="hero-impact" style="--n:{max(map(len, lead_names))}"><b class="{cls}">{label}</b>{"、".join(f"<span>{esc(x)}</span>" for x in lead_names)}{rest}</span>'
                   if names else "")
         length = len(story["title"])
         size = "l" if length <= 28 else "m" if length <= 46 else "s"
@@ -1610,6 +1621,7 @@ if(window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches)
 {HERO_JS}
 {JS}
 {STATUS_BAR_JS}
+{MOTION_JS}
 </body>
 </html>
 """

@@ -89,7 +89,7 @@ def cmd_open(args):
 def _watch_sources(interval=1.0):
     """newssite/ 配下の更新を検知したら render-only で作り直し続ける。"""
     def snapshot():
-        return {p: p.stat().st_mtime for p in PKG_DIR.rglob("*") if p.is_file() and p.suffix in (".py", ".json")}
+        return {p: p.stat().st_mtime for p in PKG_DIR.rglob("*") if p.is_file() and p.suffix in (".py", ".json", ".css", ".js")}
 
     last = snapshot()
     say(f"{INFO} newssite/ の変更を監視中(保存するたびに作り直します。Ctrl+C で終了)")
