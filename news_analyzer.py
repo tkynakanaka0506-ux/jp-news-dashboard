@@ -207,6 +207,10 @@ def _log_groq_too_large(err, prompt):
     log(f"[Groq] HTTP 413: 依頼文{len(prompt)}文字。{'、'.join(numbers) or '上限の数字は返されませんでした'}")
 
 
+# 指示文には「省略してよい」とある項目も、形を守らせる指定ではキーが無いとHTTP 400になる
+STRICT_NOTE = "\n\n出力では、どの項目もキーを省略しないこと。省略してよい項目や分からない項目は、値をnullにすること。"
+
+
 def call_groq(api_key, prompt, schema):
     """Groqを呼ぶ。返事の形を守らせる指定(strict)で頼み、受け付けられなければ従来の頼み方に戻す。
 
@@ -214,7 +218,7 @@ def call_groq(api_key, prompt, schema):
     """
     if _fully_described(schema):
         try:
-            return _drop_nulls(_call_groq_once(api_key, prompt, {
+            return _drop_nulls(_call_groq_once(api_key, prompt + STRICT_NOTE, {
                 "type": "json_schema",
                 "json_schema": {"name": "analysis", "strict": True, "schema": strict_schema(schema, nullable=True)},
             }))

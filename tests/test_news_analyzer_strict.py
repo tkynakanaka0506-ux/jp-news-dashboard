@@ -18,11 +18,16 @@ def reply(content):
 
 
 class GroqStrictTest(unittest.TestCase):
+    def setUp(self):
+        self.prompts = []
+
     def _call(self, *results, schema=na.GROUP_B_SCHEMA):
         sent = []
 
         def urlopen(req, **_):
-            sent.append(json.loads(req.data)["response_format"])
+            data = json.loads(req.data)
+            sent.append(data["response_format"])
+            self.prompts.append(data["messages"][0]["content"])
             r = results[len(sent) - 1]
             if isinstance(r, Exception):
                 raise r
@@ -70,6 +75,13 @@ class GroqStrictTest(unittest.TestCase):
         self.assertIn("schema refused", log.getvalue())
         with self.assertRaises(ValueError):   # 項目が複数あると、どれの一覧か決められない
             na._as_object([], na.GROUP_B_SCHEMA)
+
+    def test_strict_request_asks_for_null_instead_of_omitting_keys(self):
+        # 実測(run 1379): 指示文の「省略してよい」に従ってキーが省かれ、書式に合わずHTTP 400になった
+        refused = urllib.error.HTTPError("https://example.com", 400, "Bad Request", {}, io.BytesIO(b"{}"))
+        self._call(refused, reply({"tech_risk_items": []}))
+        self.assertIn(na.STRICT_NOTE, self.prompts[0])
+        self.assertNotIn(na.STRICT_NOTE, self.prompts[1])   # 従来の頼み方では省略してよい
 
     def test_does_not_resend_after_too_large(self):
         large = urllib.error.HTTPError("https://example.com", 413, "Payload Too Large", {}, io.BytesIO(b"{}"))
