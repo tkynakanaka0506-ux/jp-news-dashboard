@@ -174,13 +174,11 @@ PROMPT_HEADER = """あなたは日本株の市場ニュース編集者です。�
 """
 
 
-def enrich(news_items, candidate_stocks):
-    """news_items に summary / impact_comment / extra_stocks を足すための呼び出し。
+# 返事が足りないときに、残りだけを頼み直す回数を含めた上限(無料枠を使いすぎないため)
+MAX_ROUNDS = 3
 
-    失敗しても例外を投げず None を返す。
-    """
-    if not news_items:
-        return None
+
+def _enrich_prompt(news_items, candidate_stocks):
     payload = {
         "news": [
             {
@@ -195,5 +193,31 @@ def enrich(news_items, candidate_stocks):
         ],
         "candidate_stocks": candidate_stocks,
     }
-    prompt = PROMPT_HEADER + json.dumps(payload, ensure_ascii=False, indent=1)
-    return call(prompt, ENRICH_SCHEMA)
+    count = len(news_items)
+    return (
+        PROMPT_HEADER + json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        + f"\n\nニュースは{count}件ある。途中で終えず、itemsには{count}件すべてを入力と同じ順で入れること。"
+    )
+
+
+def enrich(news_items, candidate_stocks):
+    """news_items に summary / impact_comment / extra_stocks を足すための呼び出し。
+
+    AIが一部の件数しか返さないことがあるため、足りない分だけを頼み直す。
+    失敗しても例外を投げず、1件も得られなければ None を返す。
+    """
+    if not news_items:
+        return None
+    found, rest = {}, list(news_items)
+    for _ in range(MAX_ROUNDS):
+        result = call(_enrich_prompt(rest, candidate_stocks), ENRICH_SCHEMA)
+        if not result:
+            break
+        wanted = {n["id"] for n in rest}
+        got = {e["id"]: e for e in result.get("items") or [] if isinstance(e, dict) and e.get("id") in wanted}
+        found.update(got)
+        rest = [n for n in rest if n["id"] not in got]
+        if not rest or not got:
+            break
+    log(f"AIの返事は{len(news_items)}件中{len(found)}件です。")
+    return {"items": [found[n["id"]] for n in news_items if n["id"] in found]} if found else None
