@@ -19,6 +19,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+from . import statefile
 from .config import JST
 
 EVENTS_LOG_PATH = Path(__file__).resolve().parent / "data" / "backtest_events.jsonl"
@@ -65,10 +66,7 @@ def record_events(news_items, generated_at=None):
     if not new_rows:
         return 0
 
-    EVENTS_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(EVENTS_LOG_PATH, "a", encoding="utf-8") as f:
-        for row in new_rows:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    statefile.append_jsonl(EVENTS_LOG_PATH, new_rows)
     return len(new_rows)
 
 

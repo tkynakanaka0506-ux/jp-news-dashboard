@@ -5,6 +5,7 @@ import concurrent.futures
 import hashlib
 import re
 import ssl
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -70,8 +71,33 @@ def _source_tier(source):
     return "secondary"
 
 
-def fetch(query, category="market", base_weight=1, limit=12, hl="ja", gl="JP", ceid="JP:ja", timeout=20):
-    """1クエリ分の記事リストを返す。失敗時は空リスト(パイプラインは止めない)。"""
+class FeedFormatError(ValueError):
+    """応答はあったが、RSSではなかった(エラーページなど)。"""
+
+
+def describe_error(e):
+    """画面と監視に出す短い理由。URLやキーを含みうる例外の本文は使わない。"""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    if isinstance(e, (ET.ParseError, ValueError, LookupError)):
+        return "内容を読み取れません"
+    if isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError):
+        return "時間切れ"
+    return "接続できません"
+
+
+def _record(errors, name, e):
+    if errors is not None:
+        errors[name] = describe_error(e)
+
+
+def fetch(query, category="market", base_weight=1, limit=12, hl="ja", gl="JP", ceid="JP:ja", timeout=20,
+          errors=None):
+    """1クエリ分の記事リストを返す。
+
+    取得に失敗したらNone、取得できて0件なら空リスト(どちらも例外は出さない)。
+    errorsに辞書を渡すと、失敗した理由を記録する。
+    """
     url = (
         "https://news.google.com/rss/search?q="
         + urllib.parse.quote(query)
@@ -82,9 +108,12 @@ def fetch(query, category="market", base_weight=1, limit=12, hl="ja", gl="JP", c
         with urllib.request.urlopen(req, timeout=timeout, context=ssl_context()) as res:
             raw = res.read()
         root = ET.fromstring(raw)
+        if root.find("./channel") is None:
+            raise FeedFormatError("RSSではない応答")
     except Exception as e:
         log(f"取得失敗 query={query!r}: {e}")
-        return []
+        _record(errors, query, e)
+        return None
 
     items = []
     for node in root.findall("./channel/item")[:limit]:
@@ -123,12 +152,12 @@ def _parse_rdf_date(value):
         return None
 
 
-def fetch_direct(url, source_label, category="japan", base_weight=2, limit=15, timeout=20):
+def fetch_direct(url, source_label, category="japan", base_weight=2, limit=15, timeout=20, errors=None):
     """省庁など一次情報のRSS/RDFフィードをURL指定で直接取得する。
 
     Google News 経由(報道機関が書き終えるまで待つ)より速く、
     発表そのものを最速で拾うための経路。RSS2.0とRSS1.0(RDF)の両方に対応する。
-    失敗時は空リスト(パイプラインは止めない)。
+    失敗したらNone、取得できて0件なら空リスト(どちらも例外は出さない)。
     """
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
@@ -145,9 +174,12 @@ def fetch_direct(url, source_label, category="japan", base_weight=2, limit=15, t
             # 宣言されたエンコーディングのまま re-encode すると矛盾するので UTF-8 に書き換える
             text = re.sub(r'encoding=["\'][\w-]+["\']', 'encoding="UTF-8"', text, count=1)
             root = ET.fromstring(text.encode("utf-8"))
+        if root.tag.rsplit("}", 1)[-1] not in ("rss", "RDF", "feed"):
+            raise FeedFormatError(f"RSSではない応答(<{root.tag}>)")
     except Exception as e:
         log(f"直接取得失敗 url={url!r}: {e}")
-        return []
+        _record(errors, source_label, e)
+        return None
 
     RSS1 = "{http://purl.org/rss/1.0/}"
     DC = "{http://purl.org/dc/elements/1.1/}"
@@ -271,13 +303,15 @@ class PriorTopics:
         return False
 
 
-def collect(feeds, direct_feeds=None, per_feed_limit=12, max_age_hours=48, max_workers=8):
+def collect(feeds, direct_feeds=None, per_feed_limit=12, max_age_hours=48, max_workers=8, health=None):
     """全フィードを取得し、同じ話題を束ねて1リストにする。
 
     feeds: Google News検索クエリ (query, category, weight) のリスト。
     direct_feeds: 省庁など一次情報のRSS/RDFを直接購読する (url, source_label, category, weight) のリスト。
                   一次情報を先にマージすることで、後から来る同一トピックの報道記事は
                   「related(関連報道)」側に回り、一次情報そのものが主表示になる。
+    health: リストを渡すと、フィードごとの成否を1件ずつ追加する。戻り値だけでは
+            「取得に失敗した」と「該当する記事が無かった」を区別できないため。
     フィードごとの取得はネットワーク待ちが支配的なので、スレッドで並列に投げて
     合計の待ち時間を短縮する(件数・除外条件など結果自体は逐次実行と同じ)。
     """
@@ -286,15 +320,16 @@ def collect(feeds, direct_feeds=None, per_feed_limit=12, max_age_hours=48, max_w
     direct_feeds = list(direct_feeds or [])
     results = [[] for _ in feeds]
     direct_results = [[] for _ in direct_feeds]
+    errors = {}
     total = len(feeds) + len(direct_feeds)
     if total:
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(max_workers, total))) as pool:
             future_to_slot = {}
             for idx, (query, category, weight) in enumerate(feeds):
-                fut = pool.submit(fetch, query, category, weight, per_feed_limit)
+                fut = pool.submit(fetch, query, category, weight, per_feed_limit, errors=errors)
                 future_to_slot[fut] = ("query", idx, query)
             for idx, (url, label, category, weight) in enumerate(direct_feeds):
-                fut = pool.submit(fetch_direct, url, label, category, weight, per_feed_limit)
+                fut = pool.submit(fetch_direct, url, label, category, weight, per_feed_limit, errors=errors)
                 future_to_slot[fut] = ("direct", idx, label)
             for future in concurrent.futures.as_completed(future_to_slot):
                 kind, idx, name = future_to_slot[future]
@@ -302,11 +337,23 @@ def collect(feeds, direct_feeds=None, per_feed_limit=12, max_age_hours=48, max_w
                     result = future.result()
                 except Exception as e:
                     log(f"取得失敗(並列) source={name!r}: {e}")
-                    result = []
+                    _record(errors, name, e)
+                    result = None
                 if kind == "query":
                     results[idx] = result
                 else:
                     direct_results[idx] = result
+
+    if health is not None:
+        for kind, names, rows in (
+            ("news", [f[0] for f in feeds], results),
+            ("official", [f[1] for f in direct_feeds], direct_results),
+        ):
+            for name, row in zip(names, rows):
+                health.append({
+                    "name": name, "kind": kind, "ok": row is not None, "count": len(row or []),
+                    "error": errors.get(name) if row is None else None,
+                })
 
     merged = []
 
@@ -336,10 +383,10 @@ def collect(feeds, direct_feeds=None, per_feed_limit=12, max_age_hours=48, max_w
 
     # 一次情報(省庁RSS)を先にマージし、後続の同一トピック報道は related に回す
     for idx in range(len(direct_feeds)):
-        for item in direct_results[idx]:
+        for item in direct_results[idx] or []:
             _merge_one(item)
     for idx in range(len(feeds)):
-        for item in results[idx]:
+        for item in results[idx] or []:
             _merge_one(item)
 
     for item in merged:

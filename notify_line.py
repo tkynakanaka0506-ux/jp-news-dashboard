@@ -106,12 +106,10 @@ except Exception:
     _CERTIFI_AVAILABLE = False
 
 def _get_ssl_context():
+    """証明書は常に検証する(APIキーを送る通信のため、検証なしには落とさない)。"""
     if _CERTIFI_AVAILABLE:
         return ssl.create_default_context(cafile=certifi.where())
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    return ctx
+    return ssl.create_default_context()
 
 JST = timezone(timedelta(hours=9))
 

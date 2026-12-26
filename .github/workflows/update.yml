@@ -34,8 +34,9 @@ jobs:
   update:
     runs-on: ubuntu-latest
     # 既定は360分。直列化しているので、1本が固まると後続もすべて止まる。
-    # 通常は約3分(実測の最大は約3.6分)。
-    timeout-minutes: 15
+    # 通常は約3分(実測の最大は約3.6分)。旧系のstepがすべて時間切れに
+    # なってもニュースを公開できるよう、各stepの上限の合計より長くする。
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -71,13 +72,6 @@ jobs:
             echo "mode=evening" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Java 21 セットアップ
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
-
       - name: Python セットアップ(HTML生成用・ネットワーク不要)
         uses: actions/setup-python@v5
         with:
@@ -89,36 +83,82 @@ jobs:
       - name: ニュース判定ロジックのテスト
         run: python3 -m unittest discover -s tests
 
+      # ---- ここから旧ダッシュボード(data.json・dashboard.html) ----
+      # ニュースサイトが使うのは市況(指数・為替)だけ。どのstepが失敗しても
+      # ニュースの更新は止めない(continue-on-error)。失敗は最後に警告で残す。
+      - name: Java 21 セットアップ
+        id: java_setup
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
       - name: Javaプログラムをビルド
+        id: java_build
+        if: steps.java_setup.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 3
         run: mvn -q -B package
 
       - name: データ取得・data.json更新(Java・決定論的な部分)
+        id: java
+        if: steps.java_build.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 3
         env:
           # EDINET APIはVersion 2から利用登録(無料)+APIキーが必須。未設定でも他の処理は継続する
           # (大量保有報告書チェックのみスキップされる)。
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
         run: java -jar target/dashboard-updater.jar "${{ steps.mode.outputs.mode }}" data.json
 
-      - name: ニュース分析・話題株選定(Python + Gemini無料枠・任意)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python3 news_analyzer.py "${{ steps.mode.outputs.mode }}" data.json
-
+      # ---- ニュースサイト(失敗したらジョブを失敗させる) ----
+      # 市況を使うのでJavaの後、時間のかかる旧系の分析より前に作る。
       - name: 重要ニュースサイトを生成(index.html)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python3 build_news_site.py
 
+      # ---- 旧ダッシュボードの続き ----
+      - name: ニュース分析・話題株選定(Python + Gemini無料枠・任意)
+        id: analyzer
+        if: steps.java.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 news_analyzer.py "${{ steps.mode.outputs.mode }}" data.json
+
       - name: 旧デイトレードダッシュボードを生成(dashboard.html・アーカイブ用)
+        id: legacy_html
+        if: steps.analyzer.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 1
         run: python3 render_dashboard.py data.json dashboard.html
 
       - name: 最注力銘柄をLINEへ通知(任意・条件を満たす銘柄がある場合のみ)
+        id: line
+        if: steps.legacy_html.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 2
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
         run: python3 notify_line.py data.json
+
+      - name: 旧ダッシュボードが失敗したら前回のまま残す
+        if: steps.legacy_html.outcome != 'success'
+        run: |
+          echo "::warning::旧ダッシュボードの更新に失敗したため、前回のまま残します。ニュースサイトの更新は続けます。"
+          git checkout -- data.json dashboard.html
+
+      - name: LINE通知の失敗を知らせる
+        if: steps.line.outcome == 'failure'
+        run: echo "::warning::LINE通知に失敗しました。"
 
       - name: 差分があればPush
         run: |
@@ -141,6 +181,7 @@ jobs:
           GENERATED_FILES=(
             "data.json"
             "news.json"
+            "status.json"
             "index.html"
             "dashboard.html"
           )
@@ -158,11 +199,16 @@ jobs:
           BASE_SHA="$(git rev-parse HEAD)"
 
           STASH_DIR="$(mktemp -d)"
+          FOUND_FILES=()
           for f in "${ALL_PERSISTED_FILES[@]}"; do
-            mkdir -p "$(dirname "$f")"
-            touch "$f"
+            # 無いファイルを空で作って公開しない(次回、壊れたデータとして読まれる)
+            if [ ! -s "$f" ]; then
+              echo "::warning::$f が無いか空のため、今回は更新しません。"
+              continue
+            fi
             mkdir -p "$STASH_DIR/$(dirname "$f")"
             cp "$f" "$STASH_DIR/$f"
+            FOUND_FILES+=("$f")
           done
 
           git fetch origin main
@@ -180,13 +226,13 @@ jobs:
           git reset --hard origin/main
 
           # 退避していたファイルを全て戻す
-          for f in "${ALL_PERSISTED_FILES[@]}"; do
+          for f in "${FOUND_FILES[@]}"; do
             mkdir -p "$(dirname "$f")"
             cp "$STASH_DIR/$f" "$f"
           done
           rm -rf "$STASH_DIR"
 
-          git add "${ALL_PERSISTED_FILES[@]}"
+          git add "${FOUND_FILES[@]}"
 
           if ! git diff --cached --quiet; then
             git commit -m "Auto update (Force)"

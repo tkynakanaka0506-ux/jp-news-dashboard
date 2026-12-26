@@ -9,6 +9,7 @@ import html
 import json
 from datetime import datetime
 
+from . import statefile
 from .config import JST
 
 YAHOO_QUOTE = "https://finance.yahoo.co.jp/quote/{code}.T"
@@ -55,8 +56,50 @@ def _relative(published_at, now):
     return f"{minutes // (60 * 24)}日前"
 
 
-def market_bar_html(market):
+LEVEL_LABEL = {"ok": "正常", "warn": "注意", "bad": "異常"}
+
+
+def status_bar_html(data):
+    """更新が正常かを示す帯(PC版・モバイル版で共通)。
+
+    取得の成否は生成時に確定するが、更新が止まっているかどうかは生成側では
+    分からない(止まると生成されないため)。data-generatedを閲覧時の時刻と
+    比べ、FRESHNESS_JSが表示を書き換える。
+    """
+    if data.get("status") == "sample":
+        return ""
+    level = data.get("level", "ok")
+    failed = (data.get("fetch_health") or {}).get("failed_sources", [])
+    details = ""
+    if failed:
+        rows = "".join(f'<li>{esc(f["name"])}<span>{esc(f["error"])}</span></li>' for f in failed)
+        details = (f'<details class="sb-more"><summary>取得できなかった情報源({len(failed)}件)</summary>'
+                   f"<ul>{rows}</ul></details>")
+    # 正常なときは低く保つ(失敗した情報源は下の一覧で開示する)
+    message = "" if level == "ok" else f'<div class="sb-fetch">{esc(data.get("status_message", ""))}</div>'
+    return f"""
+  <div class="status-bar" data-generated="{esc(data.get('generated_iso', ''))}" data-fetch-level="{esc(level)}" data-level="{esc(level)}">
+    <div class="sb-line"><span class="sb-label">{esc(LEVEL_LABEL.get(level, level))}</span>
+      <span class="sb-fresh">最終更新 {esc(data.get('generated_at', ''))}</span></div>
+    {message}
+    {details}
+  </div>"""
+
+
+def empty_news_text(data):
+    """ニュースが0件のときの説明。「無かった」と「取得できなかった」を区別する。"""
+    if data.get("status") == "no_news":
+        return "すべての情報源を確認しましたが、該当するニュースはありませんでした。"
+    return ("今回はニュースを取得できませんでした。"
+            "古い情報で判断してしまわないよう、前回取得した内容は表示していません。<br>"
+            "次回の自動更新をお待ちください。")
+
+
+def market_bar_html(market, market_status=None):
     if not market:
+        if market_status == "unavailable":
+            return ('<div class="market-bar"><span class="market-missing">'
+                    '日経平均・ドル円などの市況は取得できませんでした</span></div>')
         return ""
     cells = []
     for m in market:
@@ -395,7 +438,7 @@ def news_card_html(item, now):
         {lifecycle_badge}
         {novelty_badge}
         {source_tier_badge}
-        <span class="time">{esc(_relative(item.get('published_at'), now))}</span>
+        <span class="time" data-ts="{int(item.get('published_ts') or 0)}">{esc(_relative(item.get('published_at'), now))}</span>
         <span class="source">{esc(item.get('source', ''))}</span>
         <button class="copy-link" type="button" data-url="{esc(item['url'])}" data-title="{esc(item['title'])}"
                 title="リンクをコピー" aria-label="リンクをコピー">🔗 コピー</button>
@@ -690,6 +733,22 @@ header.site>*{position:relative}
   border-radius:12px;padding:12px 16px;font-size:14px;color:var(--muted);margin-bottom:18px}
 .notice b{color:var(--text)}
 .notice.sample-banner{border-left-color:var(--flat);color:var(--text)}
+
+/* 更新状況の帯。正常なときは控えめに、注意・異常は色と文字の両方で示す。 */
+.status-bar{--sb:var(--accent);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sb);
+  border-radius:12px;padding:10px 16px;font-size:13.5px;line-height:1.6;color:var(--muted);margin-bottom:14px}
+.status-bar[data-level="warn"]{--sb:var(--accent-urgent)}
+.status-bar[data-level="bad"]{--sb:var(--accent-critical)}
+.sb-line{display:flex;gap:10px;align-items:baseline}
+.sb-label{flex-shrink:0;color:var(--sb);border:1px solid var(--sb);border-radius:999px;padding:0 9px;font-size:12px;font-weight:700}
+.sb-fresh{min-width:0;color:var(--text);font-variant-numeric:tabular-nums}
+.status-bar:not([data-level="ok"]) .sb-fresh{font-weight:700}
+.sb-more{margin-top:4px;font-size:12.5px}
+.sb-more summary{cursor:pointer;color:var(--accent-2);padding:4px 0}
+.sb-more ul{margin:2px 0 0;padding:0;list-style:none}
+.sb-more li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.sb-more li span{flex-shrink:0}
+.market-missing{font-size:13px;color:var(--muted)}
 
 /* [検証・開発ステータス] (2026-09-21) 既存の.noticeより控えめに
    (font-sizeを1段小さく・paddingを詰める)。「Aurora Mesh」の
@@ -1642,6 +1701,60 @@ JS = r"""
 </script>
 """
 
+# 閲覧時の時刻と比べて「更新が止まっていないか」を示す。基準は
+# docs/second-audit/08_MONITORING_RECOVERY.md。祝日はまだ判定できず、
+# 平日として扱う(休場日の表は更新方式の見直しと一緒に入れる)。
+FRESHNESS_JS = """
+function newsElapsed(min){
+  if(min < 60){ return min + '分'; }
+  if(min < 1440){ return Math.floor(min / 60) + '時間' + (min % 60 ? (min % 60) + '分' : ''); }
+  return Math.floor(min / 1440) + '日' + (Math.floor(min % 1440 / 60) ? Math.floor(min % 1440 / 60) + '時間' : '');
+}
+function newsFreshness(generatedMs, nowMs){
+  var min = Math.max(0, Math.floor((nowMs - generatedMs) / 60000));
+  var jst = new Date(nowMs + 9 * 3600000);  // 閲覧者の時間帯によらず日本時間で判定する
+  var hm = jst.getUTCHours() * 60 + jst.getUTCMinutes();
+  var md = (jst.getUTCMonth() + 1) * 100 + jst.getUTCDate();
+  var day = jst.getUTCDay();
+  var limit = [150, 300];                                         // 平日の時間外
+  if(day === 0 || day === 6 || md === 1231 || md <= 103){ limit = [360, 720]; }  // 休場日
+  else if(hm >= 555 && hm <= 945){ limit = [45, 90]; }            // 市場時間(8:30から最初の45分は猶予)
+  if(min > limit[1]){
+    return {level: 'bad', text: '最終更新から' + newsElapsed(min) + 'たっています。新しいニュースが載っていない可能性があります'};
+  }
+  if(min > limit[0]){ return {level: 'warn', text: '最終更新から' + newsElapsed(min) + '。更新が遅れています'}; }
+  return {level: 'ok', text: min < 1 ? 'たった今更新' : newsElapsed(min) + '前に更新'};
+}
+"""
+
+STATUS_BAR_JS = "<script>" + FRESHNESS_JS + """
+(function(){
+  var rank = {ok: 0, warn: 1, bad: 2}, label = {ok: '正常', warn: '注意', bad: '異常'};
+  function refresh(){
+    var now = Date.now();
+    document.querySelectorAll('.status-bar[data-generated]').forEach(function(bar){
+      var generated = Date.parse(bar.dataset.generated);
+      if(isNaN(generated)){ return; }
+      var fresh = newsFreshness(generated, now), fetched = bar.dataset.fetchLevel;
+      var level = rank[fetched] > rank[fresh.level] ? fetched : fresh.level;
+      bar.dataset.level = level;
+      bar.querySelector('.sb-label').textContent = label[level];
+      bar.querySelector('.sb-fresh').textContent = fresh.text;
+    });
+    document.querySelectorAll('.time[data-ts]').forEach(function(el){
+      var ts = Number(el.dataset.ts);
+      if(!ts){ return; }
+      var min = Math.floor((now / 1000 - ts) / 60);
+      el.textContent = min < 1 ? 'たった今' : min < 60 ? min + '分前'
+        : min < 1440 ? Math.floor(min / 60) + '時間前' : Math.floor(min / 1440) + '日前';
+    });
+  }
+  refresh();
+  setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ refresh(); } });
+})();
+</script>"""
+
 DISCLAIMER = (
     "本サイトは Google ニュースの公開RSSで集めた見出しを、あらかじめ定義したキーワードルール"
     "(および任意で生成AI)で機械的に分類・関連付けした<b>情報提供のみを目的としたページ</b>です。"
@@ -1846,6 +1959,7 @@ def mobile_app_html(data, now):
 
   <div class="m-screens">
     <section class="m-screen is-active" data-screen="home">
+      {status_bar_html(data)}
       {verification_status_html(data.get("verification_status"))}
       <div class="m-search-row">
         <input id="mSearchInput" type="search" placeholder="キーワード・銘柄名で絞り込み" class="m-search-input">
@@ -1856,7 +1970,7 @@ def mobile_app_html(data, now):
       </div>
       <h2 class="m-h2 accent-amber">{MOBILE_H2_ICONS['importance']}ニュース一覧<span class="m-h2-count">{len(news)}件</span></h2>
       <div class="m-list" id="mNewsList">
-        {''.join(mobile_news_row(n) for n in news) if news else '<p class="m-empty">今回はニュースを取得できませんでした</p>'}
+        {''.join(mobile_news_row(n) for n in news) if news else f'<p class="m-empty">{empty_news_text(data)}</p>'}
       </div>
       <p class="m-empty" id="mNoResult" style="display:none">条件に一致するニュースはありません。絞り込みを緩めてください。</p>
     </section>
@@ -1914,11 +2028,7 @@ def build_html(data):
     categories = data.get("categories", [])
     counts = data.get("counts", {})
 
-    cards = "".join(news_card_html(n, now) for n in news) or (
-        '<p class="empty">今回はニュースを取得できませんでした。'
-        '古い情報で判断してしまわないよう、前回取得した内容は表示していません。<br>'
-        '次回の自動更新(市場時間帯は15分おき)をお待ちください。</p>'
-    )
+    cards = "".join(news_card_html(n, now) for n in news) or f'<p class="empty">{empty_news_text(data)}</p>'
     sample_banner = (
         '<div class="notice sample-banner">🧪 <b>これはサンプルデータで生成した表示確認用のページです。</b>'
         '掲載されている見出しは実際のニュースではありません。</div>'
@@ -1967,7 +2077,7 @@ def build_html(data):
       <button id="themeToggle" class="theme-toggle" type="button">🌗 テーマ</button>
     </div>
   </div>
-  {market_bar_html(data.get('market', []))}
+  {market_bar_html(data.get('market', []), data.get('market_status'))}
 </header>
 
 <div class="wrap">
@@ -1996,6 +2106,7 @@ def build_html(data):
 
   <div class="layout">
     <main>
+      {status_bar_html(data)}
       {sample_banner}
       <div class="notice">
         ⚠️ <b>投資助言ではありません。</b> 各ニュースの「影響が出うる銘柄」は、キーワードルールにもとづく
@@ -2041,6 +2152,7 @@ def build_html(data):
 <button class="back-top" id="backTop" type="button" aria-label="上に戻る">↑</button>
 </div><!-- /#desktop-view -->
 {JS}
+{STATUS_BAR_JS}
 </body>
 </html>
 """
@@ -2048,8 +2160,7 @@ def build_html(data):
 
 def render_to_file(data, out_path):
     html_text = build_html(data)
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(html_text)
+    statefile.write_text(out_path, html_text)
     return html_text
 
 

@@ -65,6 +65,13 @@ newssite/
   catalyst_export.py   他プロジェクト(jp-stock-dashboard)へのシグナル書き出し
   backtest.py          政策材料シグナルのバックテスト基盤（記録のみ）
   rule_scorecard.py    ルール(rules.json)ごとの的中率スコアカード
+  statefile.py         状態ファイルの読み書き。「無い」と「壊れている」を区別し、
+                        壊れていれば例外で止める（空とみなして上書きしない）。
+                        書き込みは一時ファイル経由。状態ファイルは必ずこれを使う
+  ops_status.py        取得結果から更新の成否を判定（updated/partial/no_news/
+                        unavailable と ok/warn/bad）し、status.jsonの中身を作る
+  infra_monitor.py     稼働状況のレポート（dev.py monitorが呼ぶ）
+  verification_status.py 萌芽テーマ検証の進み具合の表示
   render.py            HTML生成（CSS・JSもこの中）
   sample.py            ネット接続なしの表示確認用データ（build_news()に委譲、判定ロジックを複製しない）
   data/stocks.json     銘柄マスタ
@@ -93,7 +100,8 @@ GitHub Actions (`update.yml`) が定期実行され、以下の順でチェッ�
 
 1. `python3 -m py_compile` で対象.pyファイル全部の構文チェック
 2. `python3 -m unittest discover -s tests`（回帰テスト、失敗したらジョブごと失敗しpush省略）
-3. `build_news_site.py` 本体実行
+3. Java（`data.json`の市況）→ `build_news_site.py` 本体実行 → 旧ダッシュボードの分析・HTML・LINE通知
+   （Javaと旧ダッシュボードは失敗してもニュースの更新を止めない。失敗時は前回のファイルを残す）
 4. 差分があればPush(通常のpush。forceは使わない)
 
 実行は常に1本ずつで、`ref: main`により**開始時点の最新のmain**から始まる。
@@ -154,6 +162,8 @@ launchctl unload ~/Library/LaunchAgents/com.takuya.news-watchdog.plist  # 停止
   ルール判定だけでページが完成する状態を壊さない。
 - **ネットワーク失敗で落とさない**: RSS取得やAPI呼び出しの失敗はログに残して処理を続ける。
   取得できなかったときは前回値を使わず空表示にする（古い情報で判断させない）。
+- **取得失敗を隠さない**: `rss.fetch()`は失敗をNone、該当なしを空リストで返す。この2つを
+  混同しない。失敗した情報源は`news.json`・`status.json`・画面の帯に出す。
 - **断定表現を書かない**: 表示文・プロンプトとも「必ず上がる」等の確約表現は使わず、
   「〜の可能性がある」「〜が意識されやすい」に留める。投資助言にしない。
 - **数字を創作しない**: 見出しに無い株価・業績数値をコードやプロンプトで作らない。

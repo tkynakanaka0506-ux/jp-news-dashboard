@@ -31,7 +31,8 @@ BASE_DIR = Path(__file__).resolve().parent
 # ローカル作業でうっかり上書き・コミットしてしまうことがない。
 PREVIEW_HTML = BASE_DIR / "preview.html"
 PREVIEW_JSON = BASE_DIR / "preview.news.json"
-PREVIEW_ARGS = ["--out", str(PREVIEW_HTML), "--news-json", str(PREVIEW_JSON)]
+PREVIEW_STATUS = BASE_DIR / "preview.status.json"
+PREVIEW_ARGS = ["--out", str(PREVIEW_HTML), "--news-json", str(PREVIEW_JSON), "--status-json", str(PREVIEW_STATUS)]
 PKG_DIR = BASE_DIR / "newssite"
 MIN_PYTHON = (3, 9)
 

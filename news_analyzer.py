@@ -47,13 +47,10 @@ except Exception:
     _CERTIFI_AVAILABLE = False
 
 def _get_ssl_context():
+    """証明書は常に検証する(APIキーを送る通信のため、検証なしには落とさない)。"""
     if _CERTIFI_AVAILABLE:
         return ssl.create_default_context(cafile=certifi.where())
-    # certifi が無ければ検証無効化してでも動かす(ユーザは pip install certifi を推奨)
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    return ctx
+    return ssl.create_default_context()
 from datetime import datetime, timezone, timedelta
 
 UA = "Mozilla/5.0 (compatible; jp-news-dashboard-bot/1.0)"

@@ -44,11 +44,11 @@ impact.pyのdirection/theme/direct-indirect(FACTUAL LAYER)判定には
      eventsとは別に、一度記録したら絶対に削除・上書きしない
      (後から「テーマがどのように広がってきたか」を辿れるようにする)。
 """
-import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
 from . import impact as impact_mod
+from . import statefile
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 REGISTRY_PATH = DATA_DIR / "theme_trend_registry.json"
@@ -267,21 +267,13 @@ def _enrich_event(existing_event, fresh_info):
 
 
 def _load_registry(path=REGISTRY_PATH):
-    if not path.exists():
-        return {"themes": {}}
-    try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-    except (json.JSONDecodeError, OSError):
-        return {"themes": {}}
+    data = statefile.load_json(path, {})
     data.setdefault("themes", {})
     return data
 
 
 def _save_registry(registry, path=REGISTRY_PATH):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(registry, f, ensure_ascii=False, indent=1, sort_keys=True)
+    statefile.save_json(path, registry, indent=1, sort_keys=True)
 
 
 def _days_between(day_a, day_b):

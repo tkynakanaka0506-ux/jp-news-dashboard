@@ -118,16 +118,10 @@ class PolicyLifecycleTest(unittest.TestCase):
         policy_lifecycle.sweep_expired(registry, "2026-10-05")
         self.assertEqual(registry["active"][key]["state"], policy_lifecycle.STATE_CLOSED)
 
-    def test_load_registry_missing_or_corrupt_file_does_not_crash(self):
+    def test_load_registry_missing_file_starts_empty(self):
+        # 壊れたファイルを空とみなさないことはtest_operational_status.pyで確かめる
         missing = policy_lifecycle._load_registry(Path("/nonexistent/registry.json"))
         self.assertEqual(missing, {"active": {}, "_seq": {}})
-
-        import tempfile
-        with tempfile.TemporaryDirectory() as tmpdir:
-            path = Path(tmpdir) / "broken.json"
-            path.write_text("{not valid json", encoding="utf-8")
-            broken = policy_lifecycle._load_registry(path)
-            self.assertEqual(broken, {"active": {}, "_seq": {}})
 
 
 if __name__ == "__main__":

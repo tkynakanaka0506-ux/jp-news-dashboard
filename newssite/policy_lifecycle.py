@@ -36,9 +36,10 @@ active[key]エントリに持たせる。①(織り込み済み検知)②(政策
 ため、無音のまま追跡終了するケースは毎回のパイプライン実行時に一括で
 検知する必要がある。analyze.py参照)。
 """
-import json
 from datetime import datetime
 from pathlib import Path
+
+from . import statefile
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 REGISTRY_PATH = DATA_DIR / "policy_event_registry.json"
@@ -65,22 +66,14 @@ def _derive_state(max_maturity, is_new):
 
 
 def _load_registry(path=REGISTRY_PATH):
-    if not path.exists():
-        return {"active": {}, "_seq": {}}
-    try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-    except (json.JSONDecodeError, OSError):
-        return {"active": {}, "_seq": {}}
+    data = statefile.load_json(path, {})
     data.setdefault("active", {})
     data.setdefault("_seq", {})
     return data
 
 
 def _save_registry(registry, path=REGISTRY_PATH):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(registry, f, ensure_ascii=False, indent=1)
+    statefile.save_json(path, registry, indent=1)
 
 
 def _days_between(day_a, day_b):
