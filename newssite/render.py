@@ -1137,8 +1137,9 @@ HERO_JS = "<script>" + HERO_TIMELINE_JS + """
       '  float L = 0.0;',
       '  for(int i = 0; i < 9; i++){ L += k[i] * lamp(float(i)); }',
       '  float x = clamp((pow(1.0 - exp(-L * 1.15), 1.0 / 2.2) - 0.012) / 0.988, 0.0, 1.0);',
+      '  x = x * x * 1.03 / (x + 0.03);',
       '  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;',
-      '  x += n * 0.016 * (1.0 - x);',
+      '  x += n * 0.02 * (1.0 - x);',
       '  gl_FragColor = vec4(x * 0.965, x * 0.985 + 0.002, x + 0.006, 1.0);',
       '}'].join('\\n')));
     gl.linkProgram(prog);
@@ -1165,7 +1166,8 @@ HERO_JS = "<script>" + HERO_TIMELINE_JS + """
     }
     draw(0);
     stage.insertBefore(canvas, door);
-    var time = 0, last = 0, stopped = false;
+    // 縦長の画面では手前の2本が画面の外にあるので、見える枠が点く少し前から始める
+    var time = stage.closest('.hero-sp') ? 0.42 : 0, last = 0, stopped = false;
     function end(){
       if(stopped){ return; }
       stopped = true; draw(HERO_END); finish();

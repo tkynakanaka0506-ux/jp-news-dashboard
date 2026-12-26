@@ -63,6 +63,15 @@ class HeroFallbackTest(unittest.TestCase):
         self.assertRegex(self.html, r"!matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\)\{document\.documentElement\.classList\.add\('lights-off'\)")
         self.assertNotRegex(self.html, r'<html[^>]*lights-off')
 
+    def test_page_and_builder_use_the_same_finish(self):
+        # 仕上げの式がずれると、動きの最後に静止画へ切り替わる瞬間に明るさが飛ぶ
+        builder = (ROOT / "design" / "corridor_composite.py").read_text(encoding="utf-8")
+        for shader, python in (("exp(-L * 1.15)", "np.exp(-light * 1.15)"), ("1.0 / 2.2", "1 / 2.2"),
+                               ("x * x * 1.03 / (x + 0.03)", "x * x * 1.03 / (x + .03)"),
+                               ("6.0 * pow(", "np.clip(small, 0, 6) / 6"), (".r, 2.8)", "(1 / 2.8)")):
+            self.assertIn(shader, render.HERO_JS)
+            self.assertIn(python, builder)
+
     def test_light_sheets_exist(self):
         sheets = re.findall(r'data-lights="(assets/[^"]+)"', self.html)
         self.assertEqual(len(sheets), 2)

@@ -46,7 +46,8 @@ def smooth(e0, e1, z):
 def tone(light):
     """ページ側のシェーダーと同じ式。変えるときは両方そろえる(render.pyのHERO_JS)。"""
     x = np.clip(1 - np.exp(-light * 1.15), 0, 1) ** (1 / 2.2)
-    return np.clip((x - .012) / .988, 0, 1)
+    x = np.clip((x - .012) / .988, 0, 1)
+    return x * x * 1.03 / (x + .03)    # 最暗部をなだらかに黒へ(刻みの粗さが模様に見えるのを防ぐ)
 
 
 layers = [load(k) * WEIGHT[k] for k in range(8)] + [load(9) * .55 + load(10) * .5]
@@ -76,5 +77,5 @@ for i, a in enumerate(layers):
     code = (np.clip(small, 0, 6) / 6) ** (1 / 2.8)    # 暗い側を細かく残す(粗いと暗部に四角いむらが出る)
     sheet.paste(Image.fromarray((code * 255 + .5).astype("uint8")), ((i % 3) * TILE[0], (i // 3) * TILE[1]))
 path = f"{OUT}/hero-{kind}-lights.webp"
-sheet.save(path, quality=88, method=6)
+sheet.save(path, quality=96, method=6)
 print(path, os.path.getsize(path) // 1024, "KB", sheet.size)
