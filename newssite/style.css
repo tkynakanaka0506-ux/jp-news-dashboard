@@ -20,7 +20,12 @@ body{margin:0;color:var(--text);font:400 15px/1.75 var(--font);-webkit-font-smoo
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-summary{cursor:pointer}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+/* 開閉の印は全画面でこの形だけ(▼は「逆風」の印なので使わない) */
+summary::before,.rank-toggle::before{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:45deg;translate:0 -3px;transition:rotate .25s cubic-bezier(.2,.7,.2,1),translate .25s cubic-bezier(.2,.7,.2,1)}
+summary::before{margin:0 10px 0 2px}
+details[open]>summary::before,.rank-row.is-open .rank-toggle::before{rotate:225deg;translate:0 1px}
 :focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:2px}
 h1,h2,h3,p,ul{margin:0}
 ul{padding:0;list-style:none}
@@ -36,9 +41,9 @@ ul{padding:0;list-style:none}
 .hero-door{position:absolute;z-index:2;left:var(--door-l);top:var(--door-t);width:var(--door-w);height:var(--door-h);
   container-type:size;display:grid;--tone:#e9edf0}
 /* 縁の光と、床へのうっすらした映り込み */
-.hero-door::before{content:"";position:absolute;inset:0;border:1.5px solid color-mix(in srgb,var(--tone) 82%,#fff);
+.hero-door::before{opacity:var(--lit,1);content:"";position:absolute;inset:0;border:1.5px solid color-mix(in srgb,var(--tone) 82%,#fff);
   box-shadow:0 0 22px color-mix(in srgb,var(--tone) 38%,transparent),inset 0 0 34px color-mix(in srgb,var(--tone) 13%,transparent);pointer-events:none}
-.hero-door::after{content:"";position:absolute;left:-8%;right:-8%;top:103%;height:62%;pointer-events:none;mix-blend-mode:screen;filter:blur(6px);
+.hero-door::after{opacity:var(--lit,1);content:"";position:absolute;left:-8%;right:-8%;top:103%;height:62%;pointer-events:none;mix-blend-mode:screen;filter:blur(6px);
   background:radial-gradient(50% 100% at 50% 0,color-mix(in srgb,var(--tone) 36%,transparent),color-mix(in srgb,var(--tone) 12%,transparent) 55%,transparent)}
 .hero-door[data-direction="positive"]{--tone:#f60b0e}
 .hero-door[data-direction="negative"]{--tone:#41a8d3}
@@ -53,6 +58,12 @@ ul{padding:0;list-style:none}
 .hero-impact b{margin-right:.7em}
 .hero-impact span{white-space:nowrap}
 .hero-impact .up{color:#ff5148}.hero-impact .down{color:#5fbde4}
+
+/* 点灯前(動きを再生するときだけ付く)。中身は動きの側が見せる */
+.lights-off .hero-stage>img{opacity:0}
+.lights-off .hero-door{--lit:0}
+.lights-off .hero-lead>*{opacity:0}
+.hero-stage canvas{transition:opacity .6s cubic-bezier(.4,0,.6,1)}
 
 /* ---- PC版 ---- */
 .hero-pc{height:min(84svh,60vw);min-height:460px;--stage-ratio:1.6;--stage-w:max(100vw,min(84svh,60vw)*1.65,760px);
@@ -103,7 +114,7 @@ input::placeholder{color:var(--faint);opacity:1}
 .active-filter button,.m-active-filter button{background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:4px 8px}
 
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 44px;align-items:start;padding-top:10px}
-.notice{font-size:13px;line-height:1.75;color:var(--muted);padding:4px 0 18px;max-width:76ch}
+.notice{font-size:13px;line-height:1.75;color:var(--muted);padding:4px 0 18px;text-wrap:pretty}
 .notice b{color:var(--text)}
 
 /* ニュース1件=1枚の黒い石板。左端の光の段数が重要度 */
@@ -172,8 +183,7 @@ input::placeholder{color:var(--faint);opacity:1}
 .rank-badge{font-size:12px;white-space:nowrap}
 .rank-mentions{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 button.rank-head:hover .rank-name{text-decoration:underline;text-underline-offset:3px}
-.rank-toggle{background:none;border:0;padding:8px 6px;color:var(--faint);transition:rotate .25s cubic-bezier(.2,.7,.2,1)}
-.rank-row.is-open .rank-toggle{rotate:180deg}
+.rank-toggle{background:none;border:0;padding:8px 10px;color:var(--muted)}
 .rank-news{display:none;padding:2px 0 8px}
 .rank-row.is-open .rank-news{display:block}
 .rank-news li{font-size:13px;line-height:1.65;padding:5px 0 5px 12px;box-shadow:inset 2px 0 0 var(--joint)}
@@ -197,9 +207,12 @@ button.rank-head:hover .rank-name{text-decoration:underline;text-underline-offse
 .vs-caveat{margin-top:8px}
 footer{font-size:12px;line-height:1.85;color:var(--faint);padding:36px 0 60px;max-width:78ch}
 footer p{margin-bottom:8px}
-.back-top,#m-top-btn,#m-back-btn{position:fixed;z-index:30;right:20px;bottom:22px;background:var(--text);color:var(--bg);border:0;border-radius:3px;padding:10px 14px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s}
-.back-top.is-on,#m-top-btn.is-visible{opacity:1;pointer-events:auto}
-#m-back-btn{display:none;opacity:1;pointer-events:auto;right:auto;left:16px}
+.back-top{margin-left:auto;background:none;border:0;padding:6px 0;font-size:13px;color:var(--muted);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:5px}
+.back-top:hover{color:var(--text)}
+#m-top-btn,#m-back-btn{position:fixed;z-index:30;right:16px;bottom:22px;background:var(--slab-2);color:var(--text);border:1px solid var(--edge);border-radius:3px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.back-top,#m-top-btn{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.back-top.is-on,#m-top-btn.is-visible{opacity:1;visibility:visible}
+#m-back-btn{display:none;right:auto;left:16px}
 .scroll-progress{display:none}
 
 /* ---- モバイル版 ---- */
@@ -239,6 +252,7 @@ footer p{margin-bottom:8px}
 .m-row-main{flex:1;min-width:0;display:block}
 .m-row-cat,.m-row-sub{display:flex;flex-wrap:wrap;gap:0 12px;font-size:12px;color:var(--muted);line-height:1.7}
 .m-row-sub{font-weight:700;margin-top:2px}
+.m-cluster-stock{font-weight:400}
 .m-row-title{display:block;font-size:15px;font-weight:700;line-height:1.55;text-wrap:pretty}
 .m-rank-row-btn .m-row-main{display:flex;gap:12px;align-items:baseline}
 .m-rank{color:var(--faint);font-size:13px;min-width:1.4em;font-variant-numeric:tabular-nums}
@@ -271,7 +285,7 @@ footer p{margin-bottom:8px}
 .m-tab i{font-style:normal}
 .m-tab.is-active{color:var(--text);font-weight:700}
 .m-tab.is-active::before{content:"";position:absolute;top:0;width:44px;height:2px;background:var(--lamp);box-shadow:0 0 12px 1px color-mix(in srgb,var(--lamp) 45%,transparent)}
-#m-top-btn{bottom:88px;padding:10px;line-height:0}
+#m-top-btn{bottom:88px;padding:11px;line-height:0}
 #m-top-btn svg{width:20px;height:20px}
 #m-back-btn svg{display:none}
 
