@@ -55,7 +55,7 @@ from datetime import datetime, timezone, timedelta
 
 UA = "Mozilla/5.0 (compatible; jp-news-dashboard-bot/1.0)"
 GEMINI_MODEL = "gemini-2.5-flash-lite"
-from newssite.llm import GROQ_MODEL  # モデル名の置き場所は1か所にする
+from newssite.llm import GROQ_MODEL, strict_schema  # モデル名の置き場所は1か所にする
 
 # 無料枠のレート制限(429 Too Many Requests)対策:
 # 呼び出し間隔を最低○秒空け、429時はバックオフしてリトライする。
@@ -208,24 +208,64 @@ def _log_groq_too_large(err, prompt):
 
 
 def call_groq(api_key, prompt, schema):
-    """Groq(OpenAI互換API)を使い、JSONオブジェクトを1回のchat completionsで取得する。
+    """Groqを呼ぶ。返事の形を守らせる指定(strict)で頼み、受け付けられなければ従来の頼み方に戻す。
+
+    実測: json_objectの指定だけでは、項目がオブジェクトでなく文字列で返り、結果を反映できなかった。
+    """
+    if _fully_described(schema):
+        try:
+            return _drop_nulls(_call_groq_once(api_key, prompt, {
+                "type": "json_schema",
+                "json_schema": {"name": "analysis", "strict": True, "schema": strict_schema(schema, nullable=True)},
+            }))
+        except urllib.error.HTTPError as e:
+            if e.code != 400:
+                raise
+            log("[Groq] HTTP 400: 形を守らせる指定で失敗したため、従来の頼み方に切り替えます。")
+    return _call_groq_json(api_key, prompt, schema)
+
+
+def _fully_described(schema):
+    """すべてのオブジェクトの項目名が決まっているか。決まっていない書式をstrictにすると、中身が空で返る。"""
+    if schema.get("type") == "OBJECT":
+        return bool(schema.get("properties")) and all(map(_fully_described, schema["properties"].values()))
+    if schema.get("type") == "ARRAY":
+        return _fully_described(schema["items"])
+    return "type" in schema
+
+
+def _drop_nulls(value):
+    """null(該当なし)の項目を消し、項目が無い場合と同じに扱う。"""
+    if isinstance(value, dict):
+        return {k: _drop_nulls(v) for k, v in value.items() if v is not None}
+    if isinstance(value, list):
+        return [_drop_nulls(v) for v in value if v is not None]
+    return value
+
+
+def _call_groq_json(api_key, prompt, schema):
+    """JSONオブジェクトを1回のchat completionsで取得する(従来の頼み方)。
     Groqの構造化出力(response_format=json_object)には「JSON」という語をプロンプトに
     含める必要があるため、指示文にも明記している。スキーマはプロンプト内の説明で
     表現し、パース側は既存コードと同様に.get()で欠損キーに寛容に対応する。"""
-    url = "https://api.groq.com/openai/v1/chat/completions"
     schema_hint = (
         "\n\n出力は必ず次のJSONスキーマ(キー名)に従うJSONオブジェクトのみとし、"
         "説明文やコードブロック記法(```)は一切付けないこと:\n"
         + json.dumps(schema, ensure_ascii=False, separators=(",", ":"))
     )
+    return _call_groq_once(api_key, prompt + schema_hint, {"type": "json_object"})
+
+
+def _call_groq_once(api_key, prompt, response_format):
+    url = "https://api.groq.com/openai/v1/chat/completions"
     body = {
         "model": GROQ_MODEL,
         "messages": [
-            {"role": "user", "content": prompt + schema_hint},
+            {"role": "user", "content": prompt},
         ],
         "temperature": 0.2,
         "reasoning_effort": "low",  # newssite/llm.pyと同じ。考える過程も1分あたりの上限を消費する
-        "response_format": {"type": "json_object"},
+        "response_format": response_format,
     }
     req = urllib.request.Request(
         url,
