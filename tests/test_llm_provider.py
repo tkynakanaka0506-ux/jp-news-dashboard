@@ -32,7 +32,7 @@ class LlmProviderTest(unittest.TestCase):
         out = io.StringIO()
         with mock.patch.dict("os.environ", {"GROQ_API_KEY": "dummy", "GEMINI_API_KEY": ""}), \
                 mock.patch.object(llm, "_post", side_effect=error), contextlib.redirect_stdout(out):
-            self.assertIsNone(llm.call("p", {}))
+            self.assertIsNone(llm.call("p", {"type": "OBJECT"}))
         return out.getvalue()
 
     def test_log_says_why_the_call_failed(self):
@@ -40,6 +40,42 @@ class LlmProviderTest(unittest.TestCase):
         body = json.dumps({"error": {"message": "The model `x` does not exist"}}).encode()
         self.assertIn("HTTP 404: The model `x` does not exist", self._log_of(body))
         self.assertIn("HTTP 404\n", self._log_of(b"<html>"))
+
+    def test_groq_is_asked_with_a_strict_schema(self):
+        # 実測バグ: json_objectの指定では返事の形式が崩れ、HTTP 400で0件になる更新が続いた
+        sent = {}
+
+        def post(_url, body, _headers):
+            sent.update(body)
+            return {"choices": [{"message": {"content": '{"items": []}'}}]}
+
+        with mock.patch.object(llm, "_post", side_effect=post):
+            llm.call_groq("dummy", "p", llm.ENRICH_SCHEMA)
+        self.assertEqual(sent["response_format"]["type"], "json_schema")
+        self.assertTrue(sent["response_format"]["json_schema"]["strict"])
+
+        def check(node):
+            self.assertEqual(node["type"], node["type"].lower())
+            if node["type"] == "object":
+                self.assertIs(node["additionalProperties"], False)
+                self.assertEqual(node["required"], list(node["properties"]))
+                for child in node["properties"].values():
+                    check(child)
+            if node["type"] == "array":
+                check(node["items"])
+        check(sent["response_format"]["json_schema"]["schema"])
+        self.assertEqual(llm.ENRICH_SCHEMA["type"], "OBJECT")   # Gemini用の書式は変えない
+
+    def test_broken_format_is_asked_again(self):
+        body = json.dumps({"error": {"message": "Failed to generate JSON", "code": "json_validate_failed",
+                                     "failed_generation": '{"items": [{"id": "n0"'}}).encode()
+        error = urllib.error.HTTPError("https://example.com", 400, "Bad Request", {}, io.BytesIO(body))
+        good = {"choices": [{"message": {"content": '{"items": [1]}'}}]}
+        out = io.StringIO()
+        with mock.patch.dict("os.environ", {"GROQ_API_KEY": "dummy", "GEMINI_API_KEY": ""}), \
+                mock.patch.object(llm, "_post", side_effect=[error, good]), contextlib.redirect_stdout(out):
+            self.assertEqual(llm.call("p", {"type": "OBJECT"}), {"items": [1]})
+        self.assertIn("崩れた返事は22文字", out.getvalue())
 
 
 class EnrichAllItemsTest(unittest.TestCase):
