@@ -1,16 +1,26 @@
 {
-  "generated_at": "2026-12-27 02:26",
-  "generated_iso": "2026-12-27T02:26:51+09:00",
+  "generated_at": "2026-12-27 02:32",
+  "generated_iso": "2026-12-27T02:32:04+09:00",
   "status": "updated",
   "level": "ok",
   "fetch_health": {
     "total": 55,
-    "failed": 1,
+    "failed": 3,
     "news_total": 36,
-    "news_failed": 0,
+    "news_failed": 2,
     "official_total": 19,
     "official_failed": 1,
     "failed_sources": [
+      {
+        "name": "中東情勢 原油 イスラエル イラン",
+        "kind": "news",
+        "error": "HTTP 429"
+      },
+      {
+        "name": "英国政府 産業戦略 投資",
+        "kind": "news",
+        "error": "HTTP 429"
+      },
       {
         "name": "経済産業省",
         "kind": "official",
@@ -18,7 +28,7 @@
       }
     ]
   },
-  "status_message": "40件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
+  "status_message": "40件のニュースを取得しました。情報源55件のうち3件は取得できませんでした。",
   "llm_used": true,
   "llm_status": "applied",
   "categories": [
@@ -143,8 +153,8 @@
         "ukraine_russia"
       ],
       "transmission_chain": null,
-      "summary": "ロシアがウクライナに大規模攻撃を準備、年末年始の停戦前にゼレンスキー大統領が警告した。",
-      "impact_comment": "攻撃リスクの高まりはエネルギー価格や防衛関連銘柄への関心を高める可能性がある。",
+      "summary": "ロシアがウクライナに大規模攻撃を準備し、ゼレンスキー大統領が年末年始の停戦前に警告した。",
+      "impact_comment": "攻撃リスクの高まりはエネルギー価格や防衛関連需要に影響し、資源系や防衛関連銘柄が注目される可能性がある。",
       "impacts": [
         {
           "code": "8058",
@@ -3671,8 +3681,8 @@
         "ukraine_russia"
       ],
       "transmission_chain": null,
-      "summary": "ウクライナのクリスマス停戦が終了し、直後に首都キーウへのミサイル攻撃が行われた。",
-      "impact_comment": "停戦崩壊は地域の不安定化を招き、エネルギー・防衛関連銘柄への注目が高まる可能性がある。",
+      "summary": "ウクライナのクリスマス停戦が終了し、直後に首都キーウがミサイル攻撃を受けた。",
+      "impact_comment": "停戦崩壊はエネルギー供給不安や防衛関連需要の変動を招き、資源系商社や防衛関連企業の業績見通しが変わる可能性がある。",
       "impacts": [
         {
           "code": "8058",
@@ -7200,7 +7210,7 @@
       ],
       "transmission_chain": null,
       "summary": "日銀が政策金利を1.5％に引き上げることを決定した。",
-      "impact_comment": "金利上昇は銀行の利ざや拡大期待を高め、金融株の評価に影響する可能性がある。",
+      "impact_comment": "金利上昇は金融機関の利ざや拡大や債券価格の下落リスクが意識されやすく、銀行株に影響がある可能性がある。",
       "impacts": [
         {
           "code": "8604",
@@ -8191,8 +8201,8 @@
         "ukraine_russia"
       ],
       "transmission_chain": null,
-      "summary": "クリスマス停戦終了で攻撃が再開し、ウクライナに弾道ミサイル、ロシアに無人機が使用された。",
-      "impact_comment": "軍事衝突の激化は防衛関連企業への関心を高め、エネルギー市場の不安感を増す可能性がある。",
+      "summary": "クリスマス停戦終了に伴いウクライナへの弾道ミサイル、ロシアへの無人機攻撃が再開された。",
+      "impact_comment": "軍事衝突の激化はエネルギー価格や防衛関連需要に影響し、資源系商社や防衛関連銘柄が意識されやすい。",
       "impacts": [
         {
           "code": "8058",
@@ -11719,8 +11729,8 @@
         "ukraine_russia"
       ],
       "transmission_chain": null,
-      "summary": "ロシアがミサイルとドローンでウクライナを攻撃、クリスマス停戦終了後に実施された。",
-      "impact_comment": "衝突激化はエネルギー価格上昇圧力となり、防衛関連銘柄への注目が高まる可能性がある。",
+      "summary": "ロシアがミサイルとドローンでウクライナを攻撃し、クリスマス停戦が終了した。",
+      "impact_comment": "軍事行動の再開はエネルギー供給リスクや防衛関連需要に影響し、資源系商社が注目される可能性がある。",
       "impacts": [
         {
           "code": "8058",
@@ -15247,8 +15257,8 @@
         "semi_regulation"
       ],
       "transmission_chain": null,
-      "summary": "米大統領が対中半導体輸出規制の署名意向を示し、貿易休戦を2027年7月まで延長する。",
-      "impact_comment": "半導体関連企業の中国向け需要が抑制される可能性があり、サプライチェーンリスクが意識されやすい。",
+      "summary": "米大統領が対中半導体輸出規制に署名し、貿易休戦を2027年7月まで延長する意向を示した。",
+      "impact_comment": "対中半導体規制は中国向け半導体装置メーカーの受注環境に影響し、関連銘柄の業績見通しが変化する可能性がある。",
       "impacts": [
         {
           "code": "8035",
@@ -16669,8 +16679,8 @@
         "semi_regulation"
       ],
       "transmission_chain": null,
-      "summary": "トランプ米大統領がAIチップの対中輸出規制法に署名の方針を示し、米下院は賛成331で可決した。",
-      "impact_comment": "AIチップ輸出規制は半導体装置メーカーの中国向け売上に影響を与える可能性がある。",
+      "summary": "トランプ米大統領がAIチップの対中輸出規制法に署名する方針を示し、米下院が賛成331で可決した。",
+      "impact_comment": "AIチップ規制は先端半導体装置メーカーの輸出先が限定され、関連企業の売上見通しに影響が出る可能性がある。",
       "impacts": [
         {
           "code": "8035",
@@ -18091,8 +18101,8 @@
         "semi_regulation"
       ],
       "transmission_chain": null,
-      "summary": "東京エレクトロン株が米半導体輸出規制への警戒感から反落した。",
-      "impact_comment": "米国の半導体輸出規制強化は、国内半導体装置メーカーの受注見通しに影響する可能性がある。",
+      "summary": "東京エレクトロンが米半導体輸出規制に警戒感を示し、株価が下落した。",
+      "impact_comment": "輸出規制への懸念は半導体装置メーカーの受注見通しに影響し、関連銘柄の株価が変動しやすい。",
       "impacts": [
         {
           "code": "8035",
@@ -19513,8 +19523,8 @@
         "ukraine_russia"
       ],
       "transmission_chain": null,
-      "summary": "ロシアとウクライナのクリスマス停戦が大筋で維持され、両大統領が延長を求めた。",
-      "impact_comment": "停戦維持はエネルギー供給リスクの緩和要因となり、資源関連銘柄の不安感が和らぐ可能性がある。",
+      "summary": "ロシアとウクライナのクリスマス停戦が概ね維持され、両大統領が延長を求めた。",
+      "impact_comment": "停戦維持はエネルギー資源関連の供給不安が緩和される可能性があり、資源系商社株に影響が出やすい。",
       "impacts": [
         {
           "code": "8058",
@@ -23052,8 +23062,8 @@
         "rare_earth"
       ],
       "transmission_chain": null,
-      "summary": "中国がイットリウムの輸出を98％削減し、レアアース規制を強化した。",
-      "impact_comment": "レアアース供給制限は、国内の半導体材料メーカーの調達コスト上昇につながる可能性がある。",
+      "summary": "対日イットリウム輸出が98％減少し、中国へのレアアース輸出規制が実施された。",
+      "impact_comment": "レアアース供給制限は関連素材メーカーや電池・半導体関連企業の調達コストに影響し、関連銘柄が意識される可能性がある。",
       "impacts": [
         {
           "code": "4063",
@@ -23700,8 +23710,8 @@
         "jp_politics"
       ],
       "transmission_chain": null,
-      "summary": "財務諸表等の用語・様式等に関する規則等の一部改正内閣府令の公布とパブリックコメント結果が公表された。",
-      "impact_comment": "会計基準の変更は上場企業の開示内容に影響し、投資家の情報評価に変化をもたらす可能性がある。",
+      "summary": "財務諸表等の用語・様式等に関する規則の一部改正内閣府令が公布され、パブリックコメント結果が公表された。",
+      "impact_comment": "会計基準の変更は上場企業の開示内容や投資家の評価に影響し、財務関連銘柄の注目度が変わる可能性がある。",
       "impacts": [
         {
           "code": "1801",
@@ -25367,8 +25377,8 @@
       "themes": [],
       "theme_ids": [],
       "transmission_chain": null,
-      "summary": "長期金利が大きく変動し、利上げ加速で低下基調になる可能性が示された。",
-      "impact_comment": "金利変動は金融セクターの収益見通しや債券関連銘柄の評価に影響を与える可能性がある。",
+      "summary": "長期金利が大きく変動し、利上げ加速で低下基調へと転じた。",
+      "impact_comment": "金利変動は債券市場や金融機関の収益構造に影響し、銀行株や金利感応銘柄が意識される可能性がある。",
       "impacts": [
         {
           "code": "8306",
@@ -25377,7 +25387,7 @@
           "direction": "watch",
           "direction_label": "注目",
           "strength": "中",
-          "reason": "金利上昇で純利益が増える可能性があるため金融株が注目されやすい。",
+          "reason": "金利変動が収益に直結するため",
           "theme": "AI判定",
           "origin": "llm"
         },
@@ -25388,7 +25398,7 @@
           "direction": "watch",
           "direction_label": "注目",
           "strength": "中",
-          "reason": "同様に金利変動が収益に影響し、投資家の関心が高まる可能性がある。",
+          "reason": "同様に金利環境の変化が影響する",
           "theme": "AI判定",
           "origin": "llm"
         }
@@ -25513,7 +25523,7 @@
       ],
       "transmission_chain": null,
       "summary": "令和８年度第２次補正予算（案）が公表された。",
-      "impact_comment": "予算案の内容次第で公共事業やインフラ関連企業の業績見通しが意識されやすい。",
+      "impact_comment": "予算案は公共投資や補助金の規模に影響し、関連産業の業績見通しが変わる可能性がある。",
       "impacts": [
         {
           "code": "1801",
@@ -27189,8 +27199,8 @@
         "jp_politics"
       ],
       "transmission_chain": null,
-      "summary": "ゼイディー・イラク首相の来日が閣議で概略された。",
-      "impact_comment": "中東諸国との外交接触はエネルギー関連銘柄の需給感覚に影響する可能性がある。",
+      "summary": "閣議の概要としてゼイディー・イラク首相の訪日が取り上げられた。",
+      "impact_comment": "首脳訪問は貿易・投資関係の期待感を高める可能性があり、関連商社や輸出企業が注目されやすい。",
       "impacts": [
         {
           "code": "1801",
@@ -27338,6 +27348,17 @@
           "policy_impact_score": 46,
           "ai_capex_impact_score": null,
           "policy_to_earnings_stage": null
+        },
+        {
+          "code": "8058",
+          "name": "三菱商事",
+          "sector": "卸売",
+          "direction": "watch",
+          "direction_label": "注目",
+          "strength": "中",
+          "reason": "商社として中東諸国との取引が意識される",
+          "theme": "AI判定",
+          "origin": "llm"
         }
       ],
       "related": [],
@@ -36781,6 +36802,54 @@
       "emergence_growth": {}
     },
     {
+      "id": "1cff628f6a65",
+      "title": "来週・再来週の為替予想（米ドル/円）3年連続で米雇用統計の日に高値、年末の下値はどこまで？ ハロンズFX 2026/12/26",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBhazRHdWlZN2tTUWpmUGRCTy13N08wZ2x6VTEwbENRd3RPdWtTVVV6Um1nYlQyNlRiaWxKdDZCam5ydDhnaVNoeFMyeHdmWElqU1BEQkI1aHIyMmZfZmJOQlJ3aw?oc=5",
+      "source": "外為どっとコム",
+      "source_tier": "secondary",
+      "source_tier_label": "二次情報",
+      "published_at": "2026-12-26 06:08",
+      "published_ts": 1798232922.0,
+      "category": "fx",
+      "category_label": "為替",
+      "category_emoji": "💱",
+      "importance": 1,
+      "importance_reason": "重要語「雇用統計」",
+      "future_signal": false,
+      "policy_maturity": null,
+      "policy_maturity_label": null,
+      "news_novelty": "high",
+      "news_novelty_label": "新規",
+      "policy_event_id": null,
+      "policy_event_is_update": null,
+      "policy_event_first_seen": null,
+      "policy_event_state": null,
+      "themes": [],
+      "theme_ids": [],
+      "transmission_chain": null,
+      "summary": "",
+      "impact_comment": "",
+      "impacts": [],
+      "related": [],
+      "emergence_stage": null,
+      "emergence_stage_label": "",
+      "emergence_signal_labels": [],
+      "emergence_event_count": 0,
+      "emergence_source_count": 0,
+      "emergence_actor_type_count": 0,
+      "emergence_actor_type_labels": [],
+      "emergence_actor_type_breakdown": [],
+      "emergence_region_count": 0,
+      "emergence_regions": [],
+      "emergence_origin_regions": [],
+      "emergence_first_seen": null,
+      "emergence_window_counts": {},
+      "emergence_timeline": [],
+      "emergence_milestones": [],
+      "emergence_diagnosis": {},
+      "emergence_growth": {}
+    },
+    {
       "id": "a9318cf525ab",
       "title": "来週の為替予想（豪ドル/円 NZドル/円）「豪CPIは年明けに持ち越し 年末年始の相場急変に警戒」ハロンズ FX 2026/12/26",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE0yWnU0S1BiX2V5MkVZT180NUpHandaYXE5SmpwUHZfTEJuUmszOHROTnF6UHVTNUhLaEg3TmxkaDkzSEZKVE04TV9nVnZmeElRdHN4UHZMSzlNMWJjYTJka2N2WQ?oc=5",
@@ -37259,54 +37328,6 @@
       "emergence_milestones": [],
       "emergence_diagnosis": {},
       "emergence_growth": {}
-    },
-    {
-      "id": "32c10c31133e",
-      "title": "高市総理は第８回サイバーセキュリティ戦略本部を開催しました",
-      "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html",
-      "source": "首相官邸",
-      "source_tier": "primary",
-      "source_tier_label": "一次情報",
-      "published_at": "2026-12-25 23:00",
-      "published_ts": 1798207200.0,
-      "category": "japan",
-      "category_label": "日本経済・政治",
-      "category_emoji": "🗾",
-      "importance": 1,
-      "importance_reason": "一般的な市況ニュース",
-      "future_signal": false,
-      "policy_maturity": null,
-      "policy_maturity_label": null,
-      "news_novelty": "high",
-      "news_novelty_label": "新規",
-      "policy_event_id": null,
-      "policy_event_is_update": null,
-      "policy_event_first_seen": null,
-      "policy_event_state": null,
-      "themes": [],
-      "theme_ids": [],
-      "transmission_chain": null,
-      "summary": "",
-      "impact_comment": "",
-      "impacts": [],
-      "related": [],
-      "emergence_stage": null,
-      "emergence_stage_label": "",
-      "emergence_signal_labels": [],
-      "emergence_event_count": 0,
-      "emergence_source_count": 0,
-      "emergence_actor_type_count": 0,
-      "emergence_actor_type_labels": [],
-      "emergence_actor_type_breakdown": [],
-      "emergence_region_count": 0,
-      "emergence_regions": [],
-      "emergence_origin_regions": [],
-      "emergence_first_seen": null,
-      "emergence_window_counts": {},
-      "emergence_timeline": [],
-      "emergence_milestones": [],
-      "emergence_diagnosis": {},
-      "emergence_growth": {}
     }
   ],
   "stock_ranking": [
@@ -37377,6 +37398,39 @@
       "mentions": 7
     },
     {
+      "code": "8058",
+      "name": "三菱商事",
+      "sector": "卸売",
+      "positive": 0,
+      "negative": 5,
+      "watch": 1,
+      "score": -20,
+      "news": [
+        {
+          "title": "ロシアがウクライナに大規模攻撃準備か 年末年始の停戦前にゼレンスキー大統領が警告",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBjM1ZPcjhUTXRYZmJHXzZPTUMzSHZlLWRaSUpLQ0J2TmZKYnRyYTBla2NIR05sSUV0TllIbnZ4TVRPN2FYLXhuNHhTMy1BN2FMajV4YlBDVFFpQkFqOVo5LThmUFpSaGhoWndvN1J2eHJzX3JuYjFMUTZ3?oc=5",
+          "direction": "negative",
+          "reason": "「ウクライナ」に反応: 資源価格・LNG権益への思惑が働きやすい(方向は情勢緊迫化か沈静化かによって変わる)",
+          "importance": 4
+        },
+        {
+          "title": "ウクライナ、クリスマス停戦が終了 直後に首都キーウにミサイル攻撃",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5OOFhMbVZTU0hnWmtZYlpTQjNFTl85TzBmTVM5YU1LQTRRRzBFMkVfMWZqU1h0MDBYcHNlMEpTYlN5TFBqcmE3SmZVaHZIazJ2dkhJWDFhVGxDWmVYRzR4OG56eUJTeU0?oc=5",
+          "direction": "negative",
+          "reason": "「ウクライナ」に反応: 資源価格・LNG権益への思惑が働きやすい(方向は情勢緊迫化か沈静化かによって変わる)",
+          "importance": 4
+        },
+        {
+          "title": "クリスマス停戦終了で攻撃再開 ウクライナに弾道弾、ロシアに無人機",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04aWR5MENwQUpkQlk4dWNyOVZGVDR4dG82ZmszbG1ISFBMSDZqSEFadVEteTdjUjJtLTNKTmZuRklvRVBvczlBQ0NvMFY3M2VtQTBreFh3ZmtSWDNKYU5VUE1JbVd1WjdFWDlxNQ?oc=5",
+          "direction": "negative",
+          "reason": "「ウクライナ」に反応: 資源価格・LNG権益への思惑が働きやすい(方向は情勢緊迫化か沈静化かによって変わる)",
+          "importance": 4
+        }
+      ],
+      "mentions": 6
+    },
+    {
       "code": "8035",
       "name": "東京エレクトロン",
       "sector": "電気機器",
@@ -37408,39 +37462,6 @@
         }
       ],
       "mentions": 6
-    },
-    {
-      "code": "8058",
-      "name": "三菱商事",
-      "sector": "卸売",
-      "positive": 0,
-      "negative": 5,
-      "watch": 0,
-      "score": -20,
-      "news": [
-        {
-          "title": "ロシアがウクライナに大規模攻撃準備か 年末年始の停戦前にゼレンスキー大統領が警告",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBjM1ZPcjhUTXRYZmJHXzZPTUMzSHZlLWRaSUpLQ0J2TmZKYnRyYTBla2NIR05sSUV0TllIbnZ4TVRPN2FYLXhuNHhTMy1BN2FMajV4YlBDVFFpQkFqOVo5LThmUFpSaGhoWndvN1J2eHJzX3JuYjFMUTZ3?oc=5",
-          "direction": "negative",
-          "reason": "「ウクライナ」に反応: 資源価格・LNG権益への思惑が働きやすい(方向は情勢緊迫化か沈静化かによって変わる)",
-          "importance": 4
-        },
-        {
-          "title": "ウクライナ、クリスマス停戦が終了 直後に首都キーウにミサイル攻撃",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5OOFhMbVZTU0hnWmtZYlpTQjNFTl85TzBmTVM5YU1LQTRRRzBFMkVfMWZqU1h0MDBYcHNlMEpTYlN5TFBqcmE3SmZVaHZIazJ2dkhJWDFhVGxDWmVYRzR4OG56eUJTeU0?oc=5",
-          "direction": "negative",
-          "reason": "「ウクライナ」に反応: 資源価格・LNG権益への思惑が働きやすい(方向は情勢緊迫化か沈静化かによって変わる)",
-          "importance": 4
-        },
-        {
-          "title": "クリスマス停戦終了で攻撃再開 ウクライナに弾道弾、ロシアに無人機",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04aWR5MENwQUpkQlk4dWNyOVZGVDR4dG82ZmszbG1ISFBMSDZqSEFadVEteTdjUjJtLTNKTmZuRklvRVBvczlBQ0NvMFY3M2VtQTBreFh3ZmtSWDNKYU5VUE1JbVd1WjdFWDlxNQ?oc=5",
-          "direction": "negative",
-          "reason": "「ウクライナ」に反応: 資源価格・LNG権益への思惑が働きやすい(方向は情勢緊迫化か沈静化かによって変わる)",
-          "importance": 4
-        }
-      ],
-      "mentions": 5
     },
     {
       "code": "8031",
@@ -46342,6 +46363,94 @@
       "connection_type": "company",
       "connection_label": "同じ企業",
       "theme_id": null,
+      "label": "三菱商事に関するニュース",
+      "category": "",
+      "category_label": "同じ企業",
+      "category_emoji": "🏢",
+      "member_ids": [
+        "b074d3a5ea3c",
+        "ddbe6fdd60ad",
+        "08b772e77132",
+        "85f0c75c28f0",
+        "bfe30d25b62b",
+        "2c0d7c43dd93"
+      ],
+      "members": [
+        {
+          "id": "b074d3a5ea3c",
+          "title": "ロシアがウクライナに大規模攻撃準備か 年末年始の停戦前にゼレンスキー大統領が警告",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBjM1ZPcjhUTXRYZmJHXzZPTUMzSHZlLWRaSUpLQ0J2TmZKYnRyYTBla2NIR05sSUV0TllIbnZ4TVRPN2FYLXhuNHhTMy1BN2FMajV4YlBDVFFpQkFqOVo5LThmUFpSaGhoWndvN1J2eHJzX3JuYjFMUTZ3?oc=5",
+          "importance": 4,
+          "source": "テレ朝NEWS"
+        },
+        {
+          "id": "ddbe6fdd60ad",
+          "title": "ウクライナ、クリスマス停戦が終了 直後に首都キーウにミサイル攻撃",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5OOFhMbVZTU0hnWmtZYlpTQjNFTl85TzBmTVM5YU1LQTRRRzBFMkVfMWZqU1h0MDBYcHNlMEpTYlN5TFBqcmE3SmZVaHZIazJ2dkhJWDFhVGxDWmVYRzR4OG56eUJTeU0?oc=5",
+          "importance": 4,
+          "source": "朝日新聞"
+        },
+        {
+          "id": "08b772e77132",
+          "title": "クリスマス停戦終了で攻撃再開 ウクライナに弾道弾、ロシアに無人機",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04aWR5MENwQUpkQlk4dWNyOVZGVDR4dG82ZmszbG1ISFBMSDZqSEFadVEteTdjUjJtLTNKTmZuRklvRVBvczlBQ0NvMFY3M2VtQTBreFh3ZmtSWDNKYU5VUE1JbVd1WjdFWDlxNQ?oc=5",
+          "importance": 4,
+          "source": "日本経済新聞"
+        },
+        {
+          "id": "85f0c75c28f0",
+          "title": "ロシア、ミサイルとドローンでウクライナを攻撃 クリスマス停戦終了で",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1xRlhWOTVJZzFjYWVlLVNCVXhlYzV4UmV2THQxNG8zQy1sYjRKX1M0dFdNQ2JGTVNoVjJmQzdmcXIxMUxrOXVhQXVXVG9SUkFtd2lV?oc=5",
+          "importance": 4,
+          "source": "CNN.co.jp"
+        },
+        {
+          "id": "bfe30d25b62b",
+          "title": "ロシアとウクライナのクリスマス停戦、おおむね維持と両大統領　ウクライナと支援各国は延長求める",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1hRG1GcmpKaXFlVVFSaC1OR3dwcWNPSzdDaEw1SmUtTjd1VHBicWc1QVpxWWY3cE9lTzdJMGJtS0w5RmtoNFpZV0RMeGlydUp3RGNuWlRFWm1XdTBGQ2k0atIBZkFVX3lxTE9TRzhIY2ZnQ1NoaldxX3MzUTNLTXBTNXRzaDNwbUtTcGQ5dVJoZXhhNUtMcHlFYXFkckxBemxiVk1qMXRTNlVkMXh0SVVqaTM3MG0yZGJ4ZndVb1ZyWEZjZW9LZ0dGUQ?oc=5",
+          "importance": 4,
+          "source": "BBC"
+        },
+        {
+          "id": "2c0d7c43dd93",
+          "title": "閣議の概要／ゼイディー・イラク首相の訪日について",
+          "url": "https://www.kantei.go.jp/jp/tyoukanpress/202612/25_a.html",
+          "importance": 2,
+          "source": "首相官邸"
+        }
+      ],
+      "stocks": [
+        {
+          "code": "8058",
+          "name": "三菱商事",
+          "positive": 0,
+          "negative": 5,
+          "watch": 1
+        }
+      ],
+      "max_importance": 4,
+      "emergence_stage": null,
+      "emergence_stage_label": "",
+      "emergence_signal_labels": [],
+      "emergence_event_count": 0,
+      "emergence_source_count": 0,
+      "emergence_actor_type_count": 0,
+      "emergence_actor_type_labels": [],
+      "emergence_actor_type_breakdown": [],
+      "emergence_region_count": 0,
+      "emergence_regions": [],
+      "emergence_origin_regions": [],
+      "emergence_first_seen": null,
+      "emergence_window_counts": {},
+      "emergence_timeline": [],
+      "emergence_milestones": [],
+      "emergence_diagnosis": {},
+      "emergence_growth": {}
+    },
+    {
+      "connection_type": "company",
+      "connection_label": "同じ企業",
+      "theme_id": null,
       "label": "東京エレクトロンに関するニュース",
       "category": "",
       "category_label": "同じ企業",
@@ -46405,86 +46514,6 @@
           "positive": 1,
           "negative": 4,
           "watch": 1
-        }
-      ],
-      "max_importance": 4,
-      "emergence_stage": null,
-      "emergence_stage_label": "",
-      "emergence_signal_labels": [],
-      "emergence_event_count": 0,
-      "emergence_source_count": 0,
-      "emergence_actor_type_count": 0,
-      "emergence_actor_type_labels": [],
-      "emergence_actor_type_breakdown": [],
-      "emergence_region_count": 0,
-      "emergence_regions": [],
-      "emergence_origin_regions": [],
-      "emergence_first_seen": null,
-      "emergence_window_counts": {},
-      "emergence_timeline": [],
-      "emergence_milestones": [],
-      "emergence_diagnosis": {},
-      "emergence_growth": {}
-    },
-    {
-      "connection_type": "company",
-      "connection_label": "同じ企業",
-      "theme_id": null,
-      "label": "ファナックに関するニュース",
-      "category": "",
-      "category_label": "同じ企業",
-      "category_emoji": "🏢",
-      "member_ids": [
-        "352cac554707",
-        "a66a9b279ce5",
-        "8b47b0f16c9f",
-        "3d1d34b95519",
-        "058c59ff5045"
-      ],
-      "members": [
-        {
-          "id": "352cac554707",
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "importance": 4,
-          "source": "innovaTopia"
-        },
-        {
-          "id": "a66a9b279ce5",
-          "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
-          "importance": 4,
-          "source": "Yahoo!ニュース"
-        },
-        {
-          "id": "8b47b0f16c9f",
-          "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
-          "importance": 4,
-          "source": "日本経済新聞"
-        },
-        {
-          "id": "3d1d34b95519",
-          "title": "外交部長「歓迎と感謝」表明 日本の新安保3文書、台湾海峡の平和と安定の重要性明記",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1oa0NPaldBYkNveHNMQWsxOEFUcGh0V2pLRXktdXpVamN1bUZVSWJVWHpxNHk4TVJEeU5VOXRlaVpGWDVVSV9sS0VqQmwtTWtVcmp6X0VCV1lSLTBaSVFN?oc=5",
-          "importance": 2,
-          "source": "フォーカス台湾"
-        },
-        {
-          "id": "058c59ff5045",
-          "title": "日本の新安保3文書、台湾の重要性を前面に 台湾外交部は歓迎、中国は「内政干渉」 と反発",
-          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1wRThjRDNuYlMxZUtVbnJDcFliWkw5NGZWUmRwOHRadjhNUHZsNHdmN1BjQ0t6WTdOUlR1LVNCd1hsZlJ6N1ltbHA5UTFwS0Jp?oc=5",
-          "importance": 2,
-          "source": "風傳媒日本語版"
-        }
-      ],
-      "stocks": [
-        {
-          "code": "6954",
-          "name": "ファナック",
-          "positive": 0,
-          "negative": 5,
-          "watch": 0
         }
       ],
       "max_importance": 4,
@@ -46691,7 +46720,8 @@
         "08b772e77132",
         "85f0c75c28f0",
         "bfe30d25b62b",
-        "374cae0f7942"
+        "374cae0f7942",
+        "2c0d7c43dd93"
       ],
       "members": [
         {
@@ -46735,6 +46765,13 @@
           "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE02WHd3OW1nYUtDTkFWWGpTT1N6c2lHZGtfU1pWSTJWQW5PRHpyUWNqdk1aSjlORGVyM0p2M1N5OS0zeHUxRFZZeW8zTzRfM3FuUWdVcFVRSnA0eVdFNTc2dk0yaHZ3NkFIcTY0X1Nnbw?oc=5",
           "importance": 3,
           "source": "山陽新聞"
+        },
+        {
+          "id": "2c0d7c43dd93",
+          "title": "閣議の概要／ゼイディー・イラク首相の訪日について",
+          "url": "https://www.kantei.go.jp/jp/tyoukanpress/202612/25_a.html",
+          "importance": 2,
+          "source": "首相官邸"
         }
       ],
       "stocks": [
@@ -46743,7 +46780,7 @@
           "name": "三菱商事",
           "positive": 0,
           "negative": 5,
-          "watch": 0
+          "watch": 1
         },
         {
           "code": "8031",
@@ -47567,7 +47604,7 @@
       "accumulating": "2026-09-21",
       "ready_for_backtest": "2026-10-20"
     },
-    "last_computed_at": "2026-12-27T02:27:03+09:00"
+    "last_computed_at": "2026-12-27T02:32:14+09:00"
   },
   "counts": {
     "news": 40,
