@@ -1,35 +1,30 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T00:43:34+09:00",
+ "generated_at": "2026-12-27T02:21:44+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源54件のうち2件は取得できませんでした。",
- "last_good_at": "2026-12-27T00:43:34+09:00",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
+ "last_good_at": "2026-12-27T02:21:44+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
-  "total": 54,
-  "failed": 2,
-  "news_total": 35,
+  "total": 55,
+  "failed": 1,
+  "news_total": 36,
   "news_failed": 0,
   "official_total": 19,
-  "official_failed": 2,
+  "official_failed": 1,
   "failed_sources": [
    {
     "name": "経済産業省",
     "kind": "official",
     "error": "HTTP 403"
-   },
-   {
-    "name": "消費者庁",
-    "kind": "official",
-    "error": "内容を読み取れません"
    }
   ]
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 8.2,
+ "duration_sec": 10.5,
  "trigger": "workflow_dispatch",
- "run_number": "1375"
+ "run_number": "1376"
 }
