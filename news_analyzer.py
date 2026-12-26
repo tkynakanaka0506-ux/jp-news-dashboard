@@ -55,7 +55,7 @@ from datetime import datetime, timezone, timedelta
 
 UA = "Mozilla/5.0 (compatible; jp-news-dashboard-bot/1.0)"
 GEMINI_MODEL = "gemini-2.5-flash-lite"
-from newssite.llm import GROQ_MODEL, strict_schema  # モデル名の置き場所は1か所にする
+from newssite.llm import GROQ_MODEL, error_detail, strict_schema  # モデル名の置き場所は1か所にする
 
 # 無料枠のレート制限(429 Too Many Requests)対策:
 # 呼び出し間隔を最低○秒空け、429時はバックオフしてリトライする。
@@ -221,8 +221,18 @@ def call_groq(api_key, prompt, schema):
         except urllib.error.HTTPError as e:
             if e.code != 400:
                 raise
-            log("[Groq] HTTP 400: 形を守らせる指定で失敗したため、従来の頼み方に切り替えます。")
-    return _call_groq_json(api_key, prompt, schema)
+            log(f"[Groq] HTTP 400{error_detail(e)[1]}。形を守らせる指定で失敗したため、従来の頼み方に切り替えます。")
+    return _as_object(_call_groq_json(api_key, prompt, schema), schema)
+
+
+def _as_object(result, schema):
+    """外側の枠を省いて一覧だけが返ったら、枠を補う。どの項目の一覧か決められなければ失敗にする。"""
+    if isinstance(result, dict):
+        return result
+    keys = list(schema.get("properties", {}))
+    if isinstance(result, list) and len(keys) == 1:
+        return {keys[0]: result}
+    raise ValueError(f"AIの返事の形が想定と違います({type(result).__name__})")
 
 
 def _fully_described(schema):

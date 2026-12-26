@@ -59,6 +59,18 @@ class GroqStrictTest(unittest.TestCase):
         _, sent = self._call(reply({"assessments": [{"tone": "positive"}]}), schema=schema)
         self.assertEqual(sent, [{"type": "json_object"}])
 
+    def test_bare_list_is_put_back_into_its_frame(self):
+        # 実測(2026-12-27): 米国株だけ、枠を省いた一覧が返り、「'list' object has no attribute 'get'」で0件になった
+        body = json.dumps({"error": {"message": "schema refused", "code": "x"}}).encode()
+        refused = urllib.error.HTTPError("https://example.com", 400, "Bad Request", {}, io.BytesIO(body))
+        log = io.StringIO()
+        with contextlib.redirect_stderr(log):
+            got, _ = self._call(refused, reply([{"headline": "h"}]), schema=na.US_NEWS_SCHEMA)
+        self.assertEqual(got, {"us_news_items": [{"headline": "h"}]})
+        self.assertIn("schema refused", log.getvalue())
+        with self.assertRaises(ValueError):   # 項目が複数あると、どれの一覧か決められない
+            na._as_object([], na.GROUP_B_SCHEMA)
+
     def test_does_not_resend_after_too_large(self):
         large = urllib.error.HTTPError("https://example.com", 413, "Payload Too Large", {}, io.BytesIO(b"{}"))
         with self.assertRaises(urllib.error.HTTPError):
