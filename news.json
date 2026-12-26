@@ -1,26 +1,16 @@
 {
-  "generated_at": "2026-12-27 02:32",
-  "generated_iso": "2026-12-27T02:32:04+09:00",
+  "generated_at": "2026-12-27 04:24",
+  "generated_iso": "2026-12-27T04:24:03+09:00",
   "status": "updated",
   "level": "ok",
   "fetch_health": {
     "total": 55,
-    "failed": 3,
+    "failed": 1,
     "news_total": 36,
-    "news_failed": 2,
+    "news_failed": 0,
     "official_total": 19,
     "official_failed": 1,
     "failed_sources": [
-      {
-        "name": "中東情勢 原油 イスラエル イラン",
-        "kind": "news",
-        "error": "HTTP 429"
-      },
-      {
-        "name": "英国政府 産業戦略 投資",
-        "kind": "news",
-        "error": "HTTP 429"
-      },
       {
         "name": "経済産業省",
         "kind": "official",
@@ -28,7 +18,7 @@
       }
     ]
   },
-  "status_message": "40件のニュースを取得しました。情報源55件のうち3件は取得できませんでした。",
+  "status_message": "40件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
   "llm_used": true,
   "llm_status": "applied",
   "categories": [
@@ -153,8 +143,8 @@
         "ukraine_russia"
       ],
       "transmission_chain": null,
-      "summary": "ロシアがウクライナに大規模攻撃を準備し、ゼレンスキー大統領が年末年始の停戦前に警告した。",
-      "impact_comment": "攻撃リスクの高まりはエネルギー価格や防衛関連需要に影響し、資源系や防衛関連銘柄が注目される可能性がある。",
+      "summary": "ロシアがウクライナに大規模攻撃を準備している可能性があり、年末年始の停戦前にゼレンスキー大統領が警告した。",
+      "impact_comment": "緊張の高まりはエネルギー価格上昇リスクが意識されやすくなる。",
       "impacts": [
         {
           "code": "8058",
@@ -3682,7 +3672,7 @@
       ],
       "transmission_chain": null,
       "summary": "ウクライナのクリスマス停戦が終了し、直後に首都キーウがミサイル攻撃を受けた。",
-      "impact_comment": "停戦崩壊はエネルギー供給不安や防衛関連需要の変動を招き、資源系商社や防衛関連企業の業績見通しが変わる可能性がある。",
+      "impact_comment": "停戦崩壊はエネルギー・防衛関連銘柄への関心が高まる可能性がある。",
       "impacts": [
         {
           "code": "8058",
@@ -7210,7 +7200,7 @@
       ],
       "transmission_chain": null,
       "summary": "日銀が政策金利を1.5％に引き上げることを決定した。",
-      "impact_comment": "金利上昇は金融機関の利ざや拡大や債券価格の下落リスクが意識されやすく、銀行株に影響がある可能性がある。",
+      "impact_comment": "金利上昇は銀行の利ざや拡大の可能性がある一方、債券価格の下落が意識されやすい。",
       "impacts": [
         {
           "code": "8604",
@@ -8201,8 +8191,8 @@
         "ukraine_russia"
       ],
       "transmission_chain": null,
-      "summary": "クリスマス停戦終了に伴いウクライナへの弾道ミサイル、ロシアへの無人機攻撃が再開された。",
-      "impact_comment": "軍事衝突の激化はエネルギー価格や防衛関連需要に影響し、資源系商社や防衛関連銘柄が意識されやすい。",
+      "summary": "クリスマス停戦終了に伴いウクライナへの攻撃が再開され、ウクライナに弾道ミサイル、ロシアに無人機が使用された。",
+      "impact_comment": "紛争激化は防衛関連企業やエネルギー資源の需給見通しに影響を与える可能性がある。",
       "impacts": [
         {
           "code": "8058",
@@ -11730,7 +11720,7 @@
       ],
       "transmission_chain": null,
       "summary": "ロシアがミサイルとドローンでウクライナを攻撃し、クリスマス停戦が終了した。",
-      "impact_comment": "軍事行動の再開はエネルギー供給リスクや防衛関連需要に影響し、資源系商社が注目される可能性がある。",
+      "impact_comment": "軍事衝突の激化は防衛関連株やエネルギー資源株への注目が高まる可能性がある。",
       "impacts": [
         {
           "code": "8058",
@@ -15228,1428 +15218,6 @@
       }
     },
     {
-      "id": "352cac554707",
-      "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-      "source": "innovaTopia",
-      "source_tier": "secondary",
-      "source_tier_label": "二次情報",
-      "published_at": "2026-12-26 13:07",
-      "published_ts": 1798258020.0,
-      "category": "trade",
-      "category_label": "通商・規制",
-      "category_emoji": "⚖️",
-      "importance": 4,
-      "importance_reason": "重要語「輸出規制」・影響テーマ「半導体の輸出規制・対中規制」に該当",
-      "future_signal": false,
-      "policy_maturity": null,
-      "policy_maturity_label": null,
-      "news_novelty": "low",
-      "news_novelty_label": "再報道",
-      "policy_event_id": "semi_regulation-20261102-04",
-      "policy_event_is_update": true,
-      "policy_event_first_seen": "2026-11-02",
-      "policy_event_state": "UPDATE",
-      "themes": [
-        "半導体の輸出規制・対中規制"
-      ],
-      "theme_ids": [
-        "semi_regulation"
-      ],
-      "transmission_chain": null,
-      "summary": "米大統領が対中半導体輸出規制に署名し、貿易休戦を2027年7月まで延長する意向を示した。",
-      "impact_comment": "対中半導体規制は中国向け半導体装置メーカーの受注環境に影響し、関連銘柄の業績見通しが変化する可能性がある。",
-      "impacts": [
-        {
-          "code": "8035",
-          "name": "東京エレクトロン",
-          "sector": "電気機器",
-          "direction": "negative",
-          "direction_label": "逆風",
-          "strength": "大",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
-          "theme": "半導体の輸出規制・対中規制",
-          "theme_id": "semi_regulation",
-          "origin": "rule",
-          "beneficiary_tier": null,
-          "beneficiary_tier_label": "",
-          "revenue_horizon": null,
-          "revenue_horizon_label": "",
-          "matched_keyword": "半導体 規制",
-          "intelligence_layer": "government_policy",
-          "policy_impact_score": 51,
-          "ai_capex_impact_score": null,
-          "policy_to_earnings_stage": null
-        },
-        {
-          "code": "6857",
-          "name": "アドバンテスト",
-          "sector": "電気機器",
-          "direction": "negative",
-          "direction_label": "逆風",
-          "strength": "大",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
-          "theme": "半導体の輸出規制・対中規制",
-          "theme_id": "semi_regulation",
-          "origin": "rule",
-          "beneficiary_tier": null,
-          "beneficiary_tier_label": "",
-          "revenue_horizon": null,
-          "revenue_horizon_label": "",
-          "matched_keyword": "半導体 規制",
-          "intelligence_layer": "government_policy",
-          "policy_impact_score": 51,
-          "ai_capex_impact_score": null,
-          "policy_to_earnings_stage": null
-        },
-        {
-          "code": "6920",
-          "name": "レーザーテック",
-          "sector": "電気機器",
-          "direction": "negative",
-          "direction_label": "逆風",
-          "strength": "大",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
-          "theme": "半導体の輸出規制・対中規制",
-          "theme_id": "semi_regulation",
-          "origin": "rule",
-          "beneficiary_tier": null,
-          "beneficiary_tier_label": "",
-          "revenue_horizon": null,
-          "revenue_horizon_label": "",
-          "matched_keyword": "半導体 規制",
-          "intelligence_layer": "government_policy",
-          "policy_impact_score": 51,
-          "ai_capex_impact_score": null,
-          "policy_to_earnings_stage": null
-        },
-        {
-          "code": "6146",
-          "name": "ディスコ",
-          "sector": "機械",
-          "direction": "negative",
-          "direction_label": "逆風",
-          "strength": "大",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
-          "theme": "半導体の輸出規制・対中規制",
-          "theme_id": "semi_regulation",
-          "origin": "rule",
-          "beneficiary_tier": null,
-          "beneficiary_tier_label": "",
-          "revenue_horizon": null,
-          "revenue_horizon_label": "",
-          "matched_keyword": "半導体 規制",
-          "intelligence_layer": "government_policy",
-          "policy_impact_score": 51,
-          "ai_capex_impact_score": null,
-          "policy_to_earnings_stage": null
-        },
-        {
-          "code": "7735",
-          "name": "SCREENホールディングス",
-          "sector": "電気機器",
-          "direction": "negative",
-          "direction_label": "逆風",
-          "strength": "大",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
-          "theme": "半導体の輸出規制・対中規制",
-          "theme_id": "semi_regulation",
-          "origin": "rule",
-          "beneficiary_tier": null,
-          "beneficiary_tier_label": "",
-          "revenue_horizon": null,
-          "revenue_horizon_label": "",
-          "matched_keyword": "半導体 規制",
-          "intelligence_layer": "government_policy",
-          "policy_impact_score": 51,
-          "ai_capex_impact_score": null,
-          "policy_to_earnings_stage": null
-        },
-        {
-          "code": "6954",
-          "name": "ファナック",
-          "sector": "電気機器",
-          "direction": "negative",
-          "direction_label": "逆風",
-          "strength": "中",
-          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
-          "theme": "半導体の輸出規制・対中規制",
-          "theme_id": "semi_regulation",
-          "origin": "rule",
-          "beneficiary_tier": null,
-          "beneficiary_tier_label": "",
-          "revenue_horizon": null,
-          "revenue_horizon_label": "",
-          "matched_keyword": "半導体 規制",
-          "intelligence_layer": "government_policy",
-          "policy_impact_score": 44,
-          "ai_capex_impact_score": null,
-          "policy_to_earnings_stage": null
-        },
-        {
-          "code": "6506",
-          "name": "安川電機",
-          "sector": "電気機器",
-          "direction": "negative",
-          "direction_label": "逆風",
-          "strength": "中",
-          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
-          "theme": "半導体の輸出規制・対中規制",
-          "theme_id": "semi_regulation",
-          "origin": "rule",
-          "beneficiary_tier": null,
-          "beneficiary_tier_label": "",
-          "revenue_horizon": null,
-          "revenue_horizon_label": "",
-          "matched_keyword": "半導体 規制",
-          "intelligence_layer": "government_policy",
-          "policy_impact_score": 44,
-          "ai_capex_impact_score": null,
-          "policy_to_earnings_stage": null
-        },
-        {
-          "code": "6645",
-          "name": "オムロン",
-          "sector": "電気機器",
-          "direction": "negative",
-          "direction_label": "逆風",
-          "strength": "中",
-          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
-          "theme": "半導体の輸出規制・対中規制",
-          "theme_id": "semi_regulation",
-          "origin": "rule",
-          "beneficiary_tier": null,
-          "beneficiary_tier_label": "",
-          "revenue_horizon": null,
-          "revenue_horizon_label": "",
-          "matched_keyword": "半導体 規制",
-          "intelligence_layer": "government_policy",
-          "policy_impact_score": 44,
-          "ai_capex_impact_score": null,
-          "policy_to_earnings_stage": null
-        }
-      ],
-      "related": [],
-      "emergence_stage": "watch",
-      "emergence_stage_label": "👀 要監視テーマ",
-      "emergence_signal_labels": [
-        "企業の設備投資",
-        "関連企業の直接発表",
-        "政策の検討・審議段階",
-        "政府・省庁の一次情報",
-        "複数媒体での同時報道"
-      ],
-      "emergence_event_count": 91,
-      "emergence_source_count": 46,
-      "emergence_actor_type_count": 5,
-      "emergence_actor_type_labels": [
-        "関連企業",
-        "海外政府・当局",
-        "日本政府・省庁",
-        "複数メディア",
-        "研究機関・大学"
-      ],
-      "emergence_actor_type_breakdown": [
-        {
-          "label": "関連企業",
-          "count": 6
-        },
-        {
-          "label": "海外政府・当局",
-          "count": 43
-        },
-        {
-          "label": "日本政府・省庁",
-          "count": 1
-        },
-        {
-          "label": "複数メディア",
-          "count": 38
-        },
-        {
-          "label": "研究機関・大学",
-          "count": 2
-        }
-      ],
-      "emergence_region_count": 6,
-      "emergence_regions": [
-        "EU/欧州",
-        "中国",
-        "台湾",
-        "日本",
-        "米国",
-        "韓国"
-      ],
-      "emergence_origin_regions": [
-        "中国",
-        "日本",
-        "米国",
-        "韓国"
-      ],
-      "emergence_first_seen": "2026-09-22",
-      "emergence_window_counts": {
-        "7": 25,
-        "30": 49,
-        "90": 91
-      },
-      "emergence_timeline": [
-        {
-          "date": "2026-09-30",
-          "source": "finance.biggo.jp",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-10-08",
-          "source": "財務省",
-          "signal_labels": [
-            "政府・省庁の一次情報"
-          ],
-          "actor_type_labels": [
-            "日本政府・省庁"
-          ],
-          "regions": []
-        },
-        {
-          "date": "2026-10-08",
-          "source": "静岡新聞DIGITAL",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": []
-        },
-        {
-          "date": "2026-10-08",
-          "source": "ｄメニューニュース",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-10-12",
-          "source": "読売新聞",
-          "signal_labels": [
-            "企業の設備投資"
-          ],
-          "actor_type_labels": [],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-10-13",
-          "source": "読売新聞",
-          "signal_labels": [
-            "企業の設備投資"
-          ],
-          "actor_type_labels": [],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-10-21",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-10-23",
-          "source": "亜州ビジネス中国",
-          "signal_labels": [
-            "関連企業の直接発表",
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [
-            "関連企業"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-11-02",
-          "source": "Reuters",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": []
-        },
-        {
-          "date": "2026-11-05",
-          "source": "四国新聞",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-11-10",
-          "source": "BigGo ファイナンス",
-          "signal_labels": [
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [],
-          "regions": []
-        },
-        {
-          "date": "2026-11-11",
-          "source": "毎日新聞",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-11",
-          "source": "47NEWS",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-11",
-          "source": "時事ドットコム",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": []
-        },
-        {
-          "date": "2026-11-11",
-          "source": "読売新聞",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-12",
-          "source": "読売新聞",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-12",
-          "source": "徳島新聞デジタル",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-12",
-          "source": "北國新聞",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-12",
-          "source": "Chosunbiz",
-          "signal_labels": [
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-13",
-          "source": "ニコニコニュース",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "研究機関・大学"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-11-13",
-          "source": "Yahoo!ファイナンス",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": []
-        },
-        {
-          "date": "2026-11-16",
-          "source": "BigGo ファイナンス",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": []
-        },
-        {
-          "date": "2026-11-17",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-17",
-          "source": "時事ドットコム",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-11-17",
-          "source": "WSJ",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-17",
-          "source": "日本経済新聞",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-18",
-          "source": "テレ東BIZ",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-18",
-          "source": "テレ東BIZ",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-18",
-          "source": "NNAアジア",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": []
-        },
-        {
-          "date": "2026-11-18",
-          "source": "Infoseek",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "中国",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-20",
-          "source": "BigGo ファイナンス",
-          "signal_labels": [
-            "関連企業の直接発表"
-          ],
-          "actor_type_labels": [
-            "関連企業"
-          ],
-          "regions": [
-            "中国",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-20",
-          "source": "BigGo ファイナンス",
-          "signal_labels": [
-            "関連企業の直接発表"
-          ],
-          "actor_type_labels": [
-            "関連企業"
-          ],
-          "regions": [
-            "中国",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-20",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [
-            "関連企業の直接発表"
-          ],
-          "actor_type_labels": [
-            "関連企業"
-          ],
-          "regions": [
-            "中国",
-            "台湾",
-            "韓国"
-          ]
-        },
-        {
-          "date": "2026-11-24",
-          "source": "BigGo ファイナンス",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "中国",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-24",
-          "source": "読売新聞",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "中国",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-24",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-24",
-          "source": "日本経済新聞",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-24",
-          "source": "디지털투데이",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-24",
-          "source": "Chosunbiz",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-24",
-          "source": "ビジネス+IT",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-25",
-          "source": "ｄメニューニュース",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-26",
-          "source": "時事ドットコム",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-11-27",
-          "source": "東洋経済オンライン",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-01",
-          "source": "東洋経済オンライン",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-04",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": []
-        },
-        {
-          "date": "2026-12-05",
-          "source": "BigGo ファイナンス",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-09",
-          "source": "BigGo ファイナンス",
-          "signal_labels": [
-            "関連企業の直接発表"
-          ],
-          "actor_type_labels": [
-            "関連企業"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-09",
-          "source": "BigGo ファイナンス",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "韓国"
-          ]
-        },
-        {
-          "date": "2026-12-14",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-15",
-          "source": "西日本新聞me",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": []
-        },
-        {
-          "date": "2026-12-16",
-          "source": "時事ドットコム",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "source": "Nippon.com",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "source": "AGARA 紀伊民報",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "source": "電波新聞デジタル",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "source": "静岡新聞DIGITAL",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "日本"
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "source": "読売新聞",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "source": "CRYPTO TIMES",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "source": "朝日新聞",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "source": "AFPBB News",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "source": "ダイヤモンド・オンライン",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "source": "NHKニュース",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "source": "テレ朝NEWS",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-19",
-          "source": "産経ニュース",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-20",
-          "source": "沖縄タイムス社",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-20",
-          "source": "ライブドアニュース",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-20",
-          "source": "NHKニュース",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-20",
-          "source": "日テレNEWS NNN",
-          "signal_labels": [
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "海外政府・当局",
-            "複数メディア"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-22",
-          "source": "第一ライフ資産運用経済研究所",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "研究機関・大学"
-          ],
-          "regions": []
-        },
-        {
-          "date": "2026-12-23",
-          "source": "財経新聞",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-23",
-          "source": "NOVAIST",
-          "signal_labels": [
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-23",
-          "source": "Reuters",
-          "signal_labels": [
-            "政策の検討・審議段階",
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-23",
-          "source": "47NEWS",
-          "signal_labels": [
-            "政策の検討・審議段階",
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-23",
-          "source": "Chosunbiz",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-23",
-          "source": "NOVAIST",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-23",
-          "source": "Vietnam.vn",
-          "signal_labels": [
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [],
-          "regions": [
-            "EU/欧州",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-23",
-          "source": "WSJ",
-          "signal_labels": [],
-          "actor_type_labels": [
-            "海外政府・当局"
-          ],
-          "regions": [
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-23",
-          "source": "株探",
-          "signal_labels": [
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [],
-          "regions": [
-            "中国",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-23",
-          "source": "BigGo ファイナンス",
-          "signal_labels": [
-            "政策の検討・審議段階",
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-24",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [
-            "政策の検討・審議段階",
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-24",
-          "source": "Forbes JAPAN",
-          "signal_labels": [
-            "政策の検討・審議段階",
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-24",
-          "source": "財経新聞",
-          "signal_labels": [
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-24",
-          "source": "産経ニュース",
-          "signal_labels": [
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-25",
-          "source": "Reuters",
-          "signal_labels": [
-            "政策の検討・審議段階",
-            "複数媒体での同時報道"
-          ],
-          "actor_type_labels": [
-            "複数メディア"
-          ],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-25",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [],
-          "regions": [
-            "中国",
-            "日本",
-            "米国"
-          ]
-        },
-        {
-          "date": "2026-12-25",
-          "source": "BigGo ファイナンス",
-          "signal_labels": [
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [],
-          "regions": []
-        },
-        {
-          "date": "2026-12-25",
-          "source": "時事ドットコム",
-          "signal_labels": [
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [],
-          "regions": [
-            "中国"
-          ]
-        },
-        {
-          "date": "2026-12-25",
-          "source": "日本経済新聞",
-          "signal_labels": [
-            "関連企業の直接発表"
-          ],
-          "actor_type_labels": [
-            "関連企業"
-          ],
-          "regions": []
-        },
-        {
-          "date": "2026-12-25",
-          "source": "Yahoo!ニュース",
-          "signal_labels": [
-            "政策の検討・審議段階"
-          ],
-          "actor_type_labels": [],
-          "regions": [
-            "中国"
-          ]
-        }
-      ],
-      "emergence_milestones": [
-        {
-          "date": "2026-09-30",
-          "actor_type_label": "海外政府・当局"
-        },
-        {
-          "date": "2026-10-08",
-          "actor_type_label": "日本政府・省庁"
-        },
-        {
-          "date": "2026-10-08",
-          "actor_type_label": "複数メディア"
-        },
-        {
-          "date": "2026-10-23",
-          "actor_type_label": "関連企業"
-        },
-        {
-          "date": "2026-11-13",
-          "actor_type_label": "研究機関・大学"
-        }
-      ],
-      "emergence_diagnosis": {
-        "target_stage": "watch",
-        "target_stage_label": "👀 要監視テーマ",
-        "source_count": 46,
-        "required_sources": 2,
-        "signal_count": 5,
-        "required_signals": 3,
-        "missing": []
-      },
-      "emergence_growth": {
-        "window_days": 14,
-        "recent_new_actor_types": 0,
-        "total_actor_types": 5
-      }
-    },
-    {
       "id": "a66a9b279ce5",
       "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
@@ -16679,8 +15247,8 @@
         "semi_regulation"
       ],
       "transmission_chain": null,
-      "summary": "トランプ米大統領がAIチップの対中輸出規制法に署名する方針を示し、米下院が賛成331で可決した。",
-      "impact_comment": "AIチップ規制は先端半導体装置メーカーの輸出先が限定され、関連企業の売上見通しに影響が出る可能性がある。",
+      "summary": "トランプ米大統領がAIチップの対中輸出規制法に署名する方針を示し、米下院で賛成331で可決された。",
+      "impact_comment": "対中半導体輸出規制は国内半導体装置メーカーの受注環境に影響する可能性がある。",
       "impacts": [
         {
           "code": "8035",
@@ -18101,8 +16669,8 @@
         "semi_regulation"
       ],
       "transmission_chain": null,
-      "summary": "東京エレクトロンが米半導体輸出規制に警戒感を示し、株価が下落した。",
-      "impact_comment": "輸出規制への懸念は半導体装置メーカーの受注見通しに影響し、関連銘柄の株価が変動しやすい。",
+      "summary": "東京エレクトロンが米半導体輸出規制に対する警戒感から株価が下落した。",
+      "impact_comment": "輸出規制への懸念は半導体装置メーカーの業績見通しに影響を与える可能性がある。",
       "impacts": [
         {
           "code": "8035",
@@ -19523,8 +18091,8 @@
         "ukraine_russia"
       ],
       "transmission_chain": null,
-      "summary": "ロシアとウクライナのクリスマス停戦が概ね維持され、両大統領が延長を求めた。",
-      "impact_comment": "停戦維持はエネルギー資源関連の供給不安が緩和される可能性があり、資源系商社株に影響が出やすい。",
+      "summary": "ロシアとウクライナのクリスマス停戦が大筋で維持され、両大統領は延長を求めた。",
+      "impact_comment": "停戦維持はエネルギー資源関連銘柄の供給リスクが緩和される可能性がある。",
       "impacts": [
         {
           "code": "8058",
@@ -23033,6 +21601,1434 @@
       }
     },
     {
+      "id": "7b80ad838278",
+      "title": "米商務長官、他閣僚に責任転嫁 エヌビディア輸出管理",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aNFNKUWs1TGs3QWwwWGpwY0Y3UkgyRFhHT2VkMUhVY0RJTkV6V2RUNmEwdG5IX1JvOFJaMUp1TmFlcHhDczRMUGJPWnd5QzRKOWRLWTJmUGlfY3pDWDdabnhMQm5hTkp6UUlsNFEtRmxVbVJ3dHE3RDRLcGg?oc=5",
+      "source": "山陽新聞",
+      "source_tier": "secondary",
+      "source_tier_label": "二次情報",
+      "published_at": "2026-12-26 13:03",
+      "published_ts": 1798257825.0,
+      "category": "tech",
+      "category_label": "半導体・AI",
+      "category_emoji": "🤖",
+      "importance": 3,
+      "importance_reason": "影響テーマ「半導体・AI投資の拡大」に該当",
+      "future_signal": false,
+      "policy_maturity": null,
+      "policy_maturity_label": null,
+      "news_novelty": "low",
+      "news_novelty_label": "再報道",
+      "policy_event_id": "semi_demand-20261006-04",
+      "policy_event_is_update": true,
+      "policy_event_first_seen": "2026-10-06",
+      "policy_event_state": "UPDATE",
+      "themes": [
+        "半導体・AI投資の拡大"
+      ],
+      "theme_ids": [
+        "semi_demand"
+      ],
+      "transmission_chain": null,
+      "summary": "米商務長官が他閣僚にエヌビディア輸出管理の責任を転嫁した。",
+      "impact_comment": "米国の半導体輸出管理強化は国内半導体関連企業の輸出環境に影響する可能性がある。",
+      "impacts": [
+        {
+          "code": "8035",
+          "name": "東京エレクトロン",
+          "sector": "電気機器",
+          "direction": "positive",
+          "direction_label": "追い風",
+          "strength": "大",
+          "reason": "「エヌビディア」に反応: 半導体設備投資の増加は装置メーカーの受注に直結しやすい",
+          "theme": "半導体・AI投資の拡大",
+          "theme_id": "semi_demand",
+          "origin": "rule",
+          "beneficiary_tier": null,
+          "beneficiary_tier_label": "",
+          "revenue_horizon": null,
+          "revenue_horizon_label": "",
+          "matched_keyword": "エヌビディア",
+          "intelligence_layer": "government_policy",
+          "policy_impact_score": 51,
+          "ai_capex_impact_score": null,
+          "policy_to_earnings_stage": null
+        },
+        {
+          "code": "6857",
+          "name": "アドバンテスト",
+          "sector": "電気機器",
+          "direction": "positive",
+          "direction_label": "追い風",
+          "strength": "大",
+          "reason": "「エヌビディア」に反応: 半導体設備投資の増加は装置メーカーの受注に直結しやすい",
+          "theme": "半導体・AI投資の拡大",
+          "theme_id": "semi_demand",
+          "origin": "rule",
+          "beneficiary_tier": null,
+          "beneficiary_tier_label": "",
+          "revenue_horizon": null,
+          "revenue_horizon_label": "",
+          "matched_keyword": "エヌビディア",
+          "intelligence_layer": "government_policy",
+          "policy_impact_score": 51,
+          "ai_capex_impact_score": null,
+          "policy_to_earnings_stage": null
+        },
+        {
+          "code": "6920",
+          "name": "レーザーテック",
+          "sector": "電気機器",
+          "direction": "positive",
+          "direction_label": "追い風",
+          "strength": "大",
+          "reason": "「エヌビディア」に反応: 半導体設備投資の増加は装置メーカーの受注に直結しやすい",
+          "theme": "半導体・AI投資の拡大",
+          "theme_id": "semi_demand",
+          "origin": "rule",
+          "beneficiary_tier": null,
+          "beneficiary_tier_label": "",
+          "revenue_horizon": null,
+          "revenue_horizon_label": "",
+          "matched_keyword": "エヌビディア",
+          "intelligence_layer": "government_policy",
+          "policy_impact_score": 51,
+          "ai_capex_impact_score": null,
+          "policy_to_earnings_stage": null
+        },
+        {
+          "code": "6146",
+          "name": "ディスコ",
+          "sector": "機械",
+          "direction": "positive",
+          "direction_label": "追い風",
+          "strength": "大",
+          "reason": "「エヌビディア」に反応: 半導体設備投資の増加は装置メーカーの受注に直結しやすい",
+          "theme": "半導体・AI投資の拡大",
+          "theme_id": "semi_demand",
+          "origin": "rule",
+          "beneficiary_tier": null,
+          "beneficiary_tier_label": "",
+          "revenue_horizon": null,
+          "revenue_horizon_label": "",
+          "matched_keyword": "エヌビディア",
+          "intelligence_layer": "government_policy",
+          "policy_impact_score": 51,
+          "ai_capex_impact_score": null,
+          "policy_to_earnings_stage": null
+        },
+        {
+          "code": "7735",
+          "name": "SCREENホールディングス",
+          "sector": "電気機器",
+          "direction": "positive",
+          "direction_label": "追い風",
+          "strength": "大",
+          "reason": "「エヌビディア」に反応: 半導体設備投資の増加は装置メーカーの受注に直結しやすい",
+          "theme": "半導体・AI投資の拡大",
+          "theme_id": "semi_demand",
+          "origin": "rule",
+          "beneficiary_tier": null,
+          "beneficiary_tier_label": "",
+          "revenue_horizon": null,
+          "revenue_horizon_label": "",
+          "matched_keyword": "エヌビディア",
+          "intelligence_layer": "government_policy",
+          "policy_impact_score": 51,
+          "ai_capex_impact_score": null,
+          "policy_to_earnings_stage": null
+        },
+        {
+          "code": "3436",
+          "name": "SUMCO",
+          "sector": "金属製品",
+          "direction": "positive",
+          "direction_label": "追い風",
+          "strength": "中",
+          "reason": "「エヌビディア」に反応: ウエハー・材料の需要増が業績に波及しやすい",
+          "theme": "半導体・AI投資の拡大",
+          "theme_id": "semi_demand",
+          "origin": "rule",
+          "beneficiary_tier": null,
+          "beneficiary_tier_label": "",
+          "revenue_horizon": null,
+          "revenue_horizon_label": "",
+          "matched_keyword": "エヌビディア",
+          "intelligence_layer": "government_policy",
+          "policy_impact_score": 44,
+          "ai_capex_impact_score": null,
+          "policy_to_earnings_stage": null
+        },
+        {
+          "code": "4063",
+          "name": "信越化学工業",
+          "sector": "化学",
+          "direction": "positive",
+          "direction_label": "追い風",
+          "strength": "中",
+          "reason": "「エヌビディア」に反応: ウエハー・材料の需要増が業績に波及しやすい",
+          "theme": "半導体・AI投資の拡大",
+          "theme_id": "semi_demand",
+          "origin": "rule",
+          "beneficiary_tier": null,
+          "beneficiary_tier_label": "",
+          "revenue_horizon": null,
+          "revenue_horizon_label": "",
+          "matched_keyword": "エヌビディア",
+          "intelligence_layer": "government_policy",
+          "policy_impact_score": 44,
+          "ai_capex_impact_score": null,
+          "policy_to_earnings_stage": null
+        },
+        {
+          "code": "4004",
+          "name": "レゾナック・ホールディングス",
+          "sector": "化学",
+          "direction": "positive",
+          "direction_label": "追い風",
+          "strength": "中",
+          "reason": "「エヌビディア」に反応: ウエハー・材料の需要増が業績に波及しやすい",
+          "theme": "半導体・AI投資の拡大",
+          "theme_id": "semi_demand",
+          "origin": "rule",
+          "beneficiary_tier": null,
+          "beneficiary_tier_label": "",
+          "revenue_horizon": null,
+          "revenue_horizon_label": "",
+          "matched_keyword": "エヌビディア",
+          "intelligence_layer": "government_policy",
+          "policy_impact_score": 44,
+          "ai_capex_impact_score": null,
+          "policy_to_earnings_stage": null
+        }
+      ],
+      "related": [],
+      "emergence_stage": "watch",
+      "emergence_stage_label": "👀 要監視テーマ",
+      "emergence_signal_labels": [
+        "企業の設備投資",
+        "関連企業の直接発表",
+        "政策の検討・審議段階",
+        "政府・省庁の一次情報",
+        "複数媒体での同時報道",
+        "研究開発の進展"
+      ],
+      "emergence_event_count": 98,
+      "emergence_source_count": 41,
+      "emergence_actor_type_count": 5,
+      "emergence_actor_type_labels": [
+        "関連企業",
+        "海外政府・当局",
+        "日本政府・省庁",
+        "複数メディア",
+        "研究機関・大学"
+      ],
+      "emergence_actor_type_breakdown": [
+        {
+          "label": "関連企業",
+          "count": 19
+        },
+        {
+          "label": "海外政府・当局",
+          "count": 25
+        },
+        {
+          "label": "日本政府・省庁",
+          "count": 7
+        },
+        {
+          "label": "複数メディア",
+          "count": 28
+        },
+        {
+          "label": "研究機関・大学",
+          "count": 2
+        }
+      ],
+      "emergence_region_count": 5,
+      "emergence_regions": [
+        "中国",
+        "台湾",
+        "日本",
+        "米国",
+        "韓国"
+      ],
+      "emergence_origin_regions": [
+        "日本",
+        "米国",
+        "韓国"
+      ],
+      "emergence_first_seen": "2026-09-20",
+      "emergence_window_counts": {
+        "7": 11,
+        "30": 35,
+        "90": 98
+      },
+      "emergence_timeline": [
+        {
+          "date": "2026-09-29",
+          "source": "digitaltoday.co.kr",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-10-02",
+          "source": "TBS NEWS DIG",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表",
+            "政策の検討・審議段階"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-05",
+          "source": "Business Insider Japan",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-10-05",
+          "source": "Business Insider Japan",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-10-06",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-06",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-09",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-09",
+          "source": "日経ビジネス電子版",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-10",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "研究機関・大学"
+          ],
+          "regions": [
+            "中国"
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "source": "Moomoo",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "中国"
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "source": "Moomoo",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "中国"
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "source": "マイナビニュース",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "source": "マイナビニュース",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "source": "みんかぶ FX/為替",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "source": "財務省",
+          "signal_labels": [
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-15",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "source": "PR TIMES",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-15",
+          "source": "総務省",
+          "signal_labels": [
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-15",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "source": "財務省",
+          "signal_labels": [
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-22",
+          "source": "XenoSpectrum",
+          "signal_labels": [
+            "研究開発の進展"
+          ],
+          "actor_type_labels": [
+            "研究機関・大学"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-23",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "source": "財経新聞",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-10-26",
+          "source": "財経新聞",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-10-27",
+          "source": "https://kabu-ir.com/",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-28",
+          "source": "Yahoo!ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-29",
+          "source": "株探",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-29",
+          "source": "Yahoo!ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-29",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-31",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "中国"
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "source": "Yahoo!ファイナンス",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-03",
+          "source": "Yahoo!ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-03",
+          "source": "ログミーFinance",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-05",
+          "source": "Yahoo!ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-06",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": [
+            "日本"
+          ]
+        },
+        {
+          "date": "2026-11-07",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "source": "XenoSpectrum",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "中国",
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-11",
+          "source": "디지털투데이",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-11",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-11",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-12",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-13",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "中国",
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "source": "Forbes JAPAN",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-17",
+          "source": "みんかぶ FX/為替",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-11-18",
+          "source": "みんかぶ FX/為替",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-18",
+          "source": "外為どっとコム",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "source": "電波新聞デジタル",
+          "signal_labels": [
+            "研究開発の進展"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-11-20",
+          "source": "日本経済新聞",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-21",
+          "source": "ニコニコニュース",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-23",
+          "source": "Infoseek",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-23",
+          "source": "風傳媒日本語版",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": [
+            "中国",
+            "台湾"
+          ]
+        },
+        {
+          "date": "2026-11-24",
+          "source": "財経新聞",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-24",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-24",
+          "source": "財経新聞",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-24",
+          "source": "Yahoo!ニュース",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-26",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "中国",
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-26",
+          "source": "日本経済新聞",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-26",
+          "source": "日本経済新聞",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-27",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-27",
+          "source": "エコノミックニュース",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-27",
+          "source": "デジタル庁",
+          "signal_labels": [
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-30",
+          "source": "Traders Union",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-12-01",
+          "source": "ビジネス+IT",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "日本",
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "source": "Chosunbiz",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-12-03",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "中国",
+            "台湾",
+            "韓国"
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "source": "デジタル庁",
+          "signal_labels": [
+            "政策の検討・審議段階",
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-04",
+          "source": "日本経済新聞",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-12-05",
+          "source": "日本経済新聞",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-08",
+          "source": "みんかぶ FX/為替",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "source": "朝日新聞",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-09",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "source": "조선일보",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "韓国"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "source": "グロービス学び放題",
+          "signal_labels": [
+            "政策の検討・審議段階"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "日本"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "source": "Infoseek",
+          "signal_labels": [
+            "研究開発の進展"
+          ],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "source": "総務省",
+          "signal_labels": [
+            "政策の検討・審議段階",
+            "政府・省庁の一次情報",
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁",
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-16",
+          "source": "IPA(新着情報)",
+          "signal_labels": [
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-18",
+          "source": "au Webポータル",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-18",
+          "source": "財経新聞",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "source": "産経ニュース",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-18",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "source": "Reuters",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "source": "NOVAIST",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "中国",
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "source": "電波新聞デジタル",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-12-21",
+          "source": "ダイヤモンド・オンライン",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-21",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "韓国"
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "source": "조선일보",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "韓国"
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "韓国"
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "source": "ニュースイッチ by 日刊工業新聞社",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "中国"
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        }
+      ],
+      "emergence_milestones": [
+        {
+          "date": "2026-09-24",
+          "actor_type_label": "複数メディア"
+        },
+        {
+          "date": "2026-10-02",
+          "actor_type_label": "関連企業"
+        },
+        {
+          "date": "2026-10-10",
+          "actor_type_label": "研究機関・大学"
+        },
+        {
+          "date": "2026-10-15",
+          "actor_type_label": "日本政府・省庁"
+        },
+        {
+          "date": "2026-10-23",
+          "actor_type_label": "海外政府・当局"
+        }
+      ],
+      "emergence_diagnosis": {
+        "target_stage": "watch",
+        "target_stage_label": "👀 要監視テーマ",
+        "source_count": 41,
+        "required_sources": 2,
+        "signal_count": 6,
+        "required_signals": 3,
+        "missing": []
+      },
+      "emergence_growth": {
+        "window_days": 14,
+        "recent_new_actor_types": 0,
+        "total_actor_types": 5
+      }
+    },
+    {
       "id": "374cae0f7942",
       "title": "対日イットリウム９８％減 中国輸出、レアアース規制",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE02WHd3OW1nYUtDTkFWWGpTT1N6c2lHZGtfU1pWSTJWQW5PRHpyUWNqdk1aSjlORGVyM0p2M1N5OS0zeHUxRFZZeW8zTzRfM3FuUWdVcFVRSnA0eVdFNTc2dk0yaHZ3NkFIcTY0X1Nnbw?oc=5",
@@ -23062,8 +23058,8 @@
         "rare_earth"
       ],
       "transmission_chain": null,
-      "summary": "対日イットリウム輸出が98％減少し、中国へのレアアース輸出規制が実施された。",
-      "impact_comment": "レアアース供給制限は関連素材メーカーや電池・半導体関連企業の調達コストに影響し、関連銘柄が意識される可能性がある。",
+      "summary": "対日イットリウム輸出が98％減少し、中国がレアアース輸出規制を実施した。",
+      "impact_comment": "レアアース供給縮小は半導体・電池関連企業の材料調達リスクを高める可能性がある。",
       "impacts": [
         {
           "code": "4063",
@@ -23710,8 +23706,8 @@
         "jp_politics"
       ],
       "transmission_chain": null,
-      "summary": "財務諸表等の用語・様式等に関する規則の一部改正内閣府令が公布され、パブリックコメント結果が公表された。",
-      "impact_comment": "会計基準の変更は上場企業の開示内容や投資家の評価に影響し、財務関連銘柄の注目度が変わる可能性がある。",
+      "summary": "財務諸表等の用語・様式等に関する規則等の一部改正内閣府令が公布され、パブリックコメント結果が公表された。",
+      "impact_comment": "会計基準の変更は上場企業の開示コストや投資家の情報評価に影響する可能性がある。",
       "impacts": [
         {
           "code": "1801",
@@ -25378,16 +25374,16 @@
       "theme_ids": [],
       "transmission_chain": null,
       "summary": "長期金利が大きく変動し、利上げ加速で低下基調へと転じた。",
-      "impact_comment": "金利変動は債券市場や金融機関の収益構造に影響し、銀行株や金利感応銘柄が意識される可能性がある。",
+      "impact_comment": "金利変動は金融株や債券関連銘柄の評価に影響を与える可能性がある。",
       "impacts": [
         {
           "code": "8306",
           "name": "三菱UFJフィナンシャル・グループ",
           "sector": "銀行",
-          "direction": "watch",
-          "direction_label": "注目",
+          "direction": "positive",
+          "direction_label": "追い風",
           "strength": "中",
-          "reason": "金利変動が収益に直結するため",
+          "reason": "金利上昇で銀行の利ざやが拡大する期待があるため",
           "theme": "AI判定",
           "origin": "llm"
         },
@@ -25395,10 +25391,10 @@
           "code": "8316",
           "name": "三井住友フィナンシャルグループ",
           "sector": "銀行",
-          "direction": "watch",
-          "direction_label": "注目",
+          "direction": "positive",
+          "direction_label": "追い風",
           "strength": "中",
-          "reason": "同様に金利環境の変化が影響する",
+          "reason": "同様に金利上昇が収益にプラスになる可能性があるため",
           "theme": "AI判定",
           "origin": "llm"
         }
@@ -25523,7 +25519,7 @@
       ],
       "transmission_chain": null,
       "summary": "令和８年度第２次補正予算（案）が公表された。",
-      "impact_comment": "予算案は公共投資や補助金の規模に影響し、関連産業の業績見通しが変わる可能性がある。",
+      "impact_comment": "予算案は公共投資や産業支援策に影響し、関連セクターの業績期待に変化をもたらす可能性がある。",
       "impacts": [
         {
           "code": "1801",
@@ -27200,7 +27196,7 @@
       ],
       "transmission_chain": null,
       "summary": "閣議の概要としてゼイディー・イラク首相の訪日が取り上げられた。",
-      "impact_comment": "首脳訪問は貿易・投資関係の期待感を高める可能性があり、関連商社や輸出企業が注目されやすい。",
+      "impact_comment": "首脳訪問は貿易・投資関係の強化期待があるが、直接的な株価影響は限定的である可能性がある。",
       "impacts": [
         {
           "code": "1801",
@@ -27348,17 +27344,6 @@
           "policy_impact_score": 46,
           "ai_capex_impact_score": null,
           "policy_to_earnings_stage": null
-        },
-        {
-          "code": "8058",
-          "name": "三菱商事",
-          "sector": "卸売",
-          "direction": "watch",
-          "direction_label": "注目",
-          "strength": "中",
-          "reason": "商社として中東諸国との取引が意識される",
-          "theme": "AI判定",
-          "origin": "llm"
         }
       ],
       "related": [],
@@ -36562,17 +36547,17 @@
       "emergence_growth": {}
     },
     {
-      "id": "215df662d0e1",
-      "title": "米ドル/円【USDJPY】：外国為替相場FXレート・チャートをリアルタイム表示",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBzbWxqc1ltSU1ndEE0VElnZldUTGdyRVJpOTdKeXBsc0RDSm40dm9kLTJqaDZlOVpoR2E5eEZIX1o0bFR1SFR2N2k4WjRiTnN5dHVBTHJn?oc=5",
+      "id": "252bcb8f0d35",
+      "title": "NYダウの指数情報・推移",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9RX1F0c3NoRW1WOGhKVzFzd0tzWTlBS0NtMVZFbUUyZm14Z1Y5VWhzMjctd201Y2RMTFhBSGx0Rmdqc0ZFY1R2VzZUUG9PVjdUaXc?oc=5",
       "source": "Yahoo!ファイナンス",
       "source_tier": "secondary",
       "source_tier_label": "二次情報",
-      "published_at": "2026-12-26 23:47",
-      "published_ts": 1798296463.0,
-      "category": "fx",
-      "category_label": "為替",
-      "category_emoji": "💱",
+      "published_at": "2026-12-27 01:47",
+      "published_ts": 1798303673.0,
+      "category": "us",
+      "category_label": "米国市場",
+      "category_emoji": "🇺🇸",
       "importance": 1,
       "importance_reason": "一般的な市況ニュース",
       "future_signal": false,
@@ -36610,17 +36595,17 @@
       "emergence_growth": {}
     },
     {
-      "id": "252bcb8f0d35",
-      "title": "NYダウの指数情報・推移",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9RX1F0c3NoRW1WOGhKVzFzd0tzWTlBS0NtMVZFbUUyZm14Z1Y5VWhzMjctd201Y2RMTFhBSGx0Rmdqc0ZFY1R2VzZUUG9PVjdUaXc?oc=5",
+      "id": "215df662d0e1",
+      "title": "米ドル/円【USDJPY】：外国為替相場FXレート・チャートをリアルタイム表示",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBzbWxqc1ltSU1ndEE0VElnZldUTGdyRVJpOTdKeXBsc0RDSm40dm9kLTJqaDZlOVpoR2E5eEZIX1o0bFR1SFR2N2k4WjRiTnN5dHVBTHJn?oc=5",
       "source": "Yahoo!ファイナンス",
       "source_tier": "secondary",
       "source_tier_label": "二次情報",
-      "published_at": "2026-12-26 22:47",
-      "published_ts": 1798292860.0,
-      "category": "us",
-      "category_label": "米国市場",
-      "category_emoji": "🇺🇸",
+      "published_at": "2026-12-26 23:47",
+      "published_ts": 1798296463.0,
+      "category": "fx",
+      "category_label": "為替",
+      "category_emoji": "💱",
       "importance": 1,
       "importance_reason": "一般的な市況ニュース",
       "future_signal": false,
@@ -36767,54 +36752,6 @@
       "category_emoji": "🤖",
       "importance": 1,
       "importance_reason": "一般的な市況ニュース",
-      "future_signal": false,
-      "policy_maturity": null,
-      "policy_maturity_label": null,
-      "news_novelty": "high",
-      "news_novelty_label": "新規",
-      "policy_event_id": null,
-      "policy_event_is_update": null,
-      "policy_event_first_seen": null,
-      "policy_event_state": null,
-      "themes": [],
-      "theme_ids": [],
-      "transmission_chain": null,
-      "summary": "",
-      "impact_comment": "",
-      "impacts": [],
-      "related": [],
-      "emergence_stage": null,
-      "emergence_stage_label": "",
-      "emergence_signal_labels": [],
-      "emergence_event_count": 0,
-      "emergence_source_count": 0,
-      "emergence_actor_type_count": 0,
-      "emergence_actor_type_labels": [],
-      "emergence_actor_type_breakdown": [],
-      "emergence_region_count": 0,
-      "emergence_regions": [],
-      "emergence_origin_regions": [],
-      "emergence_first_seen": null,
-      "emergence_window_counts": {},
-      "emergence_timeline": [],
-      "emergence_milestones": [],
-      "emergence_diagnosis": {},
-      "emergence_growth": {}
-    },
-    {
-      "id": "1cff628f6a65",
-      "title": "来週・再来週の為替予想（米ドル/円）3年連続で米雇用統計の日に高値、年末の下値はどこまで？ ハロンズFX 2026/12/26",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBhazRHdWlZN2tTUWpmUGRCTy13N08wZ2x6VTEwbENRd3RPdWtTVVV6Um1nYlQyNlRiaWxKdDZCam5ydDhnaVNoeFMyeHdmWElqU1BEQkI1aHIyMmZfZmJOQlJ3aw?oc=5",
-      "source": "外為どっとコム",
-      "source_tier": "secondary",
-      "source_tier_label": "二次情報",
-      "published_at": "2026-12-26 06:08",
-      "published_ts": 1798232922.0,
-      "category": "fx",
-      "category_label": "為替",
-      "category_emoji": "💱",
-      "importance": 1,
-      "importance_reason": "重要語「雇用統計」",
       "future_signal": false,
       "policy_maturity": null,
       "policy_maturity_label": null,
@@ -37328,6 +37265,54 @@
       "emergence_milestones": [],
       "emergence_diagnosis": {},
       "emergence_growth": {}
+    },
+    {
+      "id": "32c10c31133e",
+      "title": "高市総理は第８回サイバーセキュリティ戦略本部を開催しました",
+      "url": "https://www.kantei.go.jp/jp/105/actions/202612/25security.html",
+      "source": "首相官邸",
+      "source_tier": "primary",
+      "source_tier_label": "一次情報",
+      "published_at": "2026-12-25 23:00",
+      "published_ts": 1798207200.0,
+      "category": "japan",
+      "category_label": "日本経済・政治",
+      "category_emoji": "🗾",
+      "importance": 1,
+      "importance_reason": "一般的な市況ニュース",
+      "future_signal": false,
+      "policy_maturity": null,
+      "policy_maturity_label": null,
+      "news_novelty": "high",
+      "news_novelty_label": "新規",
+      "policy_event_id": null,
+      "policy_event_is_update": null,
+      "policy_event_first_seen": null,
+      "policy_event_state": null,
+      "themes": [],
+      "theme_ids": [],
+      "transmission_chain": null,
+      "summary": "",
+      "impact_comment": "",
+      "impacts": [],
+      "related": [],
+      "emergence_stage": null,
+      "emergence_stage_label": "",
+      "emergence_signal_labels": [],
+      "emergence_event_count": 0,
+      "emergence_source_count": 0,
+      "emergence_actor_type_count": 0,
+      "emergence_actor_type_labels": [],
+      "emergence_actor_type_breakdown": [],
+      "emergence_region_count": 0,
+      "emergence_regions": [],
+      "emergence_origin_regions": [],
+      "emergence_first_seen": null,
+      "emergence_window_counts": {},
+      "emergence_timeline": [],
+      "emergence_milestones": [],
+      "emergence_diagnosis": {},
+      "emergence_growth": {}
     }
   ],
   "stock_ranking": [
@@ -37398,12 +37383,45 @@
       "mentions": 7
     },
     {
+      "code": "8035",
+      "name": "東京エレクトロン",
+      "sector": "電気機器",
+      "positive": 2,
+      "negative": 3,
+      "watch": 1,
+      "score": -3,
+      "news": [
+        {
+          "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
+          "direction": "negative",
+          "reason": "「輸出規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "importance": 4
+        },
+        {
+          "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
+          "direction": "watch",
+          "reason": "見出しで名指しされている当事者。まず株価が反応しやすい",
+          "importance": 4
+        },
+        {
+          "title": "米商務長官、他閣僚に責任転嫁 エヌビディア輸出管理",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aNFNKUWs1TGs3QWwwWGpwY0Y3UkgyRFhHT2VkMUhVY0RJTkV6V2RUNmEwdG5IX1JvOFJaMUp1TmFlcHhDczRMUGJPWnd5QzRKOWRLWTJmUGlfY3pDWDdabnhMQm5hTkp6UUlsNFEtRmxVbVJ3dHE3RDRLcGg?oc=5",
+          "direction": "positive",
+          "reason": "「エヌビディア」に反応: 半導体設備投資の増加は装置メーカーの受注に直結しやすい",
+          "importance": 3
+        }
+      ],
+      "mentions": 6
+    },
+    {
       "code": "8058",
       "name": "三菱商事",
       "sector": "卸売",
       "positive": 0,
       "negative": 5,
-      "watch": 1,
+      "watch": 0,
       "score": -20,
       "news": [
         {
@@ -37428,40 +37446,7 @@
           "importance": 4
         }
       ],
-      "mentions": 6
-    },
-    {
-      "code": "8035",
-      "name": "東京エレクトロン",
-      "sector": "電気機器",
-      "positive": 1,
-      "negative": 4,
-      "watch": 1,
-      "score": -10,
-      "news": [
-        {
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
-          "importance": 4
-        },
-        {
-          "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
-          "direction": "negative",
-          "reason": "「輸出規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
-          "importance": 4
-        },
-        {
-          "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
-          "direction": "watch",
-          "reason": "見出しで名指しされている当事者。まず株価が反応しやすい",
-          "importance": 4
-        }
-      ],
-      "mentions": 6
+      "mentions": 5
     },
     {
       "code": "8031",
@@ -37629,105 +37614,6 @@
       "mentions": 5
     },
     {
-      "code": "6954",
-      "name": "ファナック",
-      "sector": "電気機器",
-      "positive": 0,
-      "negative": 5,
-      "watch": 0,
-      "score": -16,
-      "news": [
-        {
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
-          "importance": 4
-        },
-        {
-          "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
-          "direction": "negative",
-          "reason": "「輸出規制」に反応: 中国事業の不透明感が高まりやすい",
-          "importance": 4
-        },
-        {
-          "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
-          "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
-          "importance": 4
-        }
-      ],
-      "mentions": 5
-    },
-    {
-      "code": "6506",
-      "name": "安川電機",
-      "sector": "電気機器",
-      "positive": 0,
-      "negative": 5,
-      "watch": 0,
-      "score": -16,
-      "news": [
-        {
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
-          "importance": 4
-        },
-        {
-          "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
-          "direction": "negative",
-          "reason": "「輸出規制」に反応: 中国事業の不透明感が高まりやすい",
-          "importance": 4
-        },
-        {
-          "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
-          "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
-          "importance": 4
-        }
-      ],
-      "mentions": 5
-    },
-    {
-      "code": "6645",
-      "name": "オムロン",
-      "sector": "電気機器",
-      "positive": 0,
-      "negative": 5,
-      "watch": 0,
-      "score": -16,
-      "news": [
-        {
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
-          "importance": 4
-        },
-        {
-          "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
-          "direction": "negative",
-          "reason": "「輸出規制」に反応: 中国事業の不透明感が高まりやすい",
-          "importance": 4
-        },
-        {
-          "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
-          "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
-          "importance": 4
-        }
-      ],
-      "mentions": 5
-    },
-    {
       "code": "1812",
       "name": "鹿島建設",
       "sector": "建設",
@@ -37761,100 +37647,100 @@
       "mentions": 5
     },
     {
-      "code": "6857",
-      "name": "アドバンテスト",
+      "code": "6954",
+      "name": "ファナック",
       "sector": "電気機器",
-      "positive": 1,
-      "negative": 3,
+      "positive": 0,
+      "negative": 4,
       "watch": 0,
-      "score": -10,
+      "score": -12,
       "news": [
-        {
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
-          "importance": 4
-        },
         {
           "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
           "direction": "negative",
-          "reason": "「輸出規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "reason": "「輸出規制」に反応: 中国事業の不透明感が高まりやすい",
           "importance": 4
         },
         {
           "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
           "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
           "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
           "importance": 4
+        },
+        {
+          "title": "外交部長「歓迎と感謝」表明 日本の新安保3文書、台湾海峡の平和と安定の重要性明記",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1oa0NPaldBYkNveHNMQWsxOEFUcGh0V2pLRXktdXpVamN1bUZVSWJVWHpxNHk4TVJEeU5VOXRlaVpGWDVVSV9sS0VqQmwtTWtVcmp6X0VCV1lSLTBaSVFN?oc=5",
+          "direction": "negative",
+          "reason": "「台湾」に反応: 中国売上比率が高く、地政学リスクの高まりは業績不透明感につながりやすい",
+          "importance": 2
         }
       ],
       "mentions": 4
     },
     {
-      "code": "6920",
-      "name": "レーザーテック",
+      "code": "6506",
+      "name": "安川電機",
       "sector": "電気機器",
-      "positive": 1,
-      "negative": 3,
+      "positive": 0,
+      "negative": 4,
       "watch": 0,
-      "score": -10,
+      "score": -12,
       "news": [
-        {
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
-          "importance": 4
-        },
         {
           "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
           "direction": "negative",
-          "reason": "「輸出規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "reason": "「輸出規制」に反応: 中国事業の不透明感が高まりやすい",
           "importance": 4
         },
         {
           "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
           "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
           "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
           "importance": 4
+        },
+        {
+          "title": "外交部長「歓迎と感謝」表明 日本の新安保3文書、台湾海峡の平和と安定の重要性明記",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1oa0NPaldBYkNveHNMQWsxOEFUcGh0V2pLRXktdXpVamN1bUZVSWJVWHpxNHk4TVJEeU5VOXRlaVpGWDVVSV9sS0VqQmwtTWtVcmp6X0VCV1lSLTBaSVFN?oc=5",
+          "direction": "negative",
+          "reason": "「台湾」に反応: 中国売上比率が高く、地政学リスクの高まりは業績不透明感につながりやすい",
+          "importance": 2
         }
       ],
       "mentions": 4
     },
     {
-      "code": "6146",
-      "name": "ディスコ",
-      "sector": "機械",
-      "positive": 1,
-      "negative": 3,
+      "code": "6645",
+      "name": "オムロン",
+      "sector": "電気機器",
+      "positive": 0,
+      "negative": 4,
       "watch": 0,
-      "score": -10,
+      "score": -12,
       "news": [
-        {
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
-          "importance": 4
-        },
         {
           "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
           "direction": "negative",
-          "reason": "「輸出規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "reason": "「輸出規制」に反応: 中国事業の不透明感が高まりやすい",
           "importance": 4
         },
         {
           "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
           "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
           "direction": "negative",
-          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "reason": "「半導体 規制」に反応: 中国事業の不透明感が高まりやすい",
           "importance": 4
+        },
+        {
+          "title": "外交部長「歓迎と感謝」表明 日本の新安保3文書、台湾海峡の平和と安定の重要性明記",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1oa0NPaldBYkNveHNMQWsxOEFUcGh0V2pLRXktdXpVamN1bUZVSWJVWHpxNHk4TVJEeU5VOXRlaVpGWDVVSV9sS0VqQmwtTWtVcmp6X0VCV1lSLTBaSVFN?oc=5",
+          "direction": "negative",
+          "reason": "「台湾」に反応: 中国売上比率が高く、地政学リスクの高まりは業績不透明感につながりやすい",
+          "importance": 2
         }
       ],
       "mentions": 4
@@ -37954,6 +37840,105 @@
           "direction": "positive",
           "reason": "「首相」に反応: 財政出動・公共投資の拡大観測が材料になりやすい",
           "importance": 2
+        }
+      ],
+      "mentions": 4
+    },
+    {
+      "code": "6857",
+      "name": "アドバンテスト",
+      "sector": "電気機器",
+      "positive": 2,
+      "negative": 2,
+      "watch": 0,
+      "score": -3,
+      "news": [
+        {
+          "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
+          "direction": "negative",
+          "reason": "「輸出規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "importance": 4
+        },
+        {
+          "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
+          "direction": "negative",
+          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "importance": 4
+        },
+        {
+          "title": "米商務長官、他閣僚に責任転嫁 エヌビディア輸出管理",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aNFNKUWs1TGs3QWwwWGpwY0Y3UkgyRFhHT2VkMUhVY0RJTkV6V2RUNmEwdG5IX1JvOFJaMUp1TmFlcHhDczRMUGJPWnd5QzRKOWRLWTJmUGlfY3pDWDdabnhMQm5hTkp6UUlsNFEtRmxVbVJ3dHE3RDRLcGg?oc=5",
+          "direction": "positive",
+          "reason": "「エヌビディア」に反応: 半導体設備投資の増加は装置メーカーの受注に直結しやすい",
+          "importance": 3
+        }
+      ],
+      "mentions": 4
+    },
+    {
+      "code": "6920",
+      "name": "レーザーテック",
+      "sector": "電気機器",
+      "positive": 2,
+      "negative": 2,
+      "watch": 0,
+      "score": -3,
+      "news": [
+        {
+          "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
+          "direction": "negative",
+          "reason": "「輸出規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "importance": 4
+        },
+        {
+          "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
+          "direction": "negative",
+          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "importance": 4
+        },
+        {
+          "title": "米商務長官、他閣僚に責任転嫁 エヌビディア輸出管理",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aNFNKUWs1TGs3QWwwWGpwY0Y3UkgyRFhHT2VkMUhVY0RJTkV6V2RUNmEwdG5IX1JvOFJaMUp1TmFlcHhDczRMUGJPWnd5QzRKOWRLWTJmUGlfY3pDWDdabnhMQm5hTkp6UUlsNFEtRmxVbVJ3dHE3RDRLcGg?oc=5",
+          "direction": "positive",
+          "reason": "「エヌビディア」に反応: 半導体設備投資の増加は装置メーカーの受注に直結しやすい",
+          "importance": 3
+        }
+      ],
+      "mentions": 4
+    },
+    {
+      "code": "6146",
+      "name": "ディスコ",
+      "sector": "機械",
+      "positive": 2,
+      "negative": 2,
+      "watch": 0,
+      "score": -3,
+      "news": [
+        {
+          "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
+          "direction": "negative",
+          "reason": "「輸出規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "importance": 4
+        },
+        {
+          "title": "東京エレクトロン反落 米半導体輸出規制巡り警戒（25日の株式市場）",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
+          "direction": "negative",
+          "reason": "「半導体 規制」に反応: 中国向け売上比率が高く、規制強化は受注減・出荷制限のリスク要因になりやすい",
+          "importance": 4
+        },
+        {
+          "title": "米商務長官、他閣僚に責任転嫁 エヌビディア輸出管理",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aNFNKUWs1TGs3QWwwWGpwY0Y3UkgyRFhHT2VkMUhVY0RJTkV6V2RUNmEwdG5IX1JvOFJaMUp1TmFlcHhDczRMUGJPWnd5QzRKOWRLWTJmUGlfY3pDWDdabnhMQm5hTkp6UUlsNFEtRmxVbVJ3dHE3RDRLcGg?oc=5",
+          "direction": "positive",
+          "reason": "「エヌビディア」に反応: 半導体設備投資の増加は装置メーカーの受注に直結しやすい",
+          "importance": 3
         }
       ],
       "mentions": 4
@@ -43002,18 +42987,10 @@
       "category_label": "通商・規制",
       "category_emoji": "⚖️",
       "member_ids": [
-        "352cac554707",
         "a66a9b279ce5",
         "8b47b0f16c9f"
       ],
       "members": [
-        {
-          "id": "352cac554707",
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "importance": 4,
-          "source": "innovaTopia"
-        },
         {
           "id": "a66a9b279ce5",
           "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
@@ -43034,42 +43011,42 @@
           "code": "6857",
           "name": "アドバンテスト",
           "positive": 0,
-          "negative": 3,
+          "negative": 2,
           "watch": 0
         },
         {
           "code": "6920",
           "name": "レーザーテック",
           "positive": 0,
-          "negative": 3,
+          "negative": 2,
           "watch": 0
         },
         {
           "code": "6146",
           "name": "ディスコ",
           "positive": 0,
-          "negative": 3,
+          "negative": 2,
           "watch": 0
         },
         {
           "code": "7735",
           "name": "SCREENホールディングス",
           "positive": 0,
-          "negative": 3,
+          "negative": 2,
           "watch": 0
         },
         {
           "code": "6954",
           "name": "ファナック",
           "positive": 0,
-          "negative": 3,
+          "negative": 2,
           "watch": 0
         },
         {
           "code": "6506",
           "name": "安川電機",
           "positive": 0,
-          "negative": 3,
+          "negative": 2,
           "watch": 0
         }
       ],
@@ -44284,6 +44261,1304 @@
         "source_count": 46,
         "required_sources": 2,
         "signal_count": 5,
+        "required_signals": 3,
+        "missing": []
+      },
+      "emergence_growth": {
+        "window_days": 14,
+        "recent_new_actor_types": 0,
+        "total_actor_types": 5
+      }
+    },
+    {
+      "connection_type": "theme",
+      "connection_label": "同じテーマ",
+      "theme_id": "semi_demand",
+      "label": "半導体・AI投資の拡大",
+      "category": "tech",
+      "category_label": "半導体・AI",
+      "category_emoji": "🤖",
+      "member_ids": [
+        "7b80ad838278",
+        "ed0f61cbf392"
+      ],
+      "members": [
+        {
+          "id": "7b80ad838278",
+          "title": "米商務長官、他閣僚に責任転嫁 エヌビディア輸出管理",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aNFNKUWs1TGs3QWwwWGpwY0Y3UkgyRFhHT2VkMUhVY0RJTkV6V2RUNmEwdG5IX1JvOFJaMUp1TmFlcHhDczRMUGJPWnd5QzRKOWRLWTJmUGlfY3pDWDdabnhMQm5hTkp6UUlsNFEtRmxVbVJ3dHE3RDRLcGg?oc=5",
+          "importance": 3,
+          "source": "山陽新聞"
+        },
+        {
+          "id": "ed0f61cbf392",
+          "title": "米国株式市場、ダウ・ナスダック上昇も半導体製造装置株に売り(ウエルスアドバイザー)",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSG1JcUVuSEVReEpiRzMzcWdJWmFXYm9uVFFxaHpmRmp1RVVPNHUzV3RDaE53MUk0bVBEXzB4MnNld3pnVWZ2RDlpMGdJZlI1R2pOY2p3Q3lidk5UWHlHTFlhdXRIbTRDNzhfdS1RVUdCakYzSEZKTWZxX1JMdlFyLWVKakQtRms?oc=5",
+          "importance": 2,
+          "source": "Yahoo!ファイナンス"
+        }
+      ],
+      "stocks": [
+        {
+          "code": "8035",
+          "name": "東京エレクトロン",
+          "positive": 2,
+          "negative": 0,
+          "watch": 0
+        },
+        {
+          "code": "6857",
+          "name": "アドバンテスト",
+          "positive": 2,
+          "negative": 0,
+          "watch": 0
+        },
+        {
+          "code": "6920",
+          "name": "レーザーテック",
+          "positive": 2,
+          "negative": 0,
+          "watch": 0
+        },
+        {
+          "code": "6146",
+          "name": "ディスコ",
+          "positive": 2,
+          "negative": 0,
+          "watch": 0
+        },
+        {
+          "code": "7735",
+          "name": "SCREENホールディングス",
+          "positive": 1,
+          "negative": 0,
+          "watch": 0
+        },
+        {
+          "code": "3436",
+          "name": "SUMCO",
+          "positive": 1,
+          "negative": 0,
+          "watch": 0
+        }
+      ],
+      "max_importance": 3,
+      "emergence_stage": "watch",
+      "emergence_stage_label": "👀 要監視テーマ",
+      "emergence_signal_labels": [
+        "企業の設備投資",
+        "関連企業の直接発表",
+        "政策の検討・審議段階",
+        "政府・省庁の一次情報",
+        "複数媒体での同時報道",
+        "研究開発の進展"
+      ],
+      "emergence_event_count": 98,
+      "emergence_source_count": 41,
+      "emergence_actor_type_count": 5,
+      "emergence_actor_type_labels": [
+        "関連企業",
+        "海外政府・当局",
+        "日本政府・省庁",
+        "複数メディア",
+        "研究機関・大学"
+      ],
+      "emergence_actor_type_breakdown": [
+        {
+          "label": "関連企業",
+          "count": 19
+        },
+        {
+          "label": "海外政府・当局",
+          "count": 25
+        },
+        {
+          "label": "日本政府・省庁",
+          "count": 7
+        },
+        {
+          "label": "複数メディア",
+          "count": 28
+        },
+        {
+          "label": "研究機関・大学",
+          "count": 2
+        }
+      ],
+      "emergence_region_count": 5,
+      "emergence_regions": [
+        "中国",
+        "台湾",
+        "日本",
+        "米国",
+        "韓国"
+      ],
+      "emergence_origin_regions": [
+        "日本",
+        "米国",
+        "韓国"
+      ],
+      "emergence_first_seen": "2026-09-20",
+      "emergence_window_counts": {
+        "7": 11,
+        "30": 35,
+        "90": 98
+      },
+      "emergence_timeline": [
+        {
+          "date": "2026-09-29",
+          "source": "digitaltoday.co.kr",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-10-02",
+          "source": "TBS NEWS DIG",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表",
+            "政策の検討・審議段階"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-05",
+          "source": "Business Insider Japan",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-10-05",
+          "source": "Business Insider Japan",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-10-06",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-06",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-09",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-09",
+          "source": "日経ビジネス電子版",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-10",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "研究機関・大学"
+          ],
+          "regions": [
+            "中国"
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "source": "Moomoo",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "中国"
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "source": "Moomoo",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "中国"
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "source": "マイナビニュース",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "source": "マイナビニュース",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "source": "みんかぶ FX/為替",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "source": "財務省",
+          "signal_labels": [
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-15",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "source": "PR TIMES",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-15",
+          "source": "総務省",
+          "signal_labels": [
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-15",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-19",
+          "source": "財務省",
+          "signal_labels": [
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-22",
+          "source": "XenoSpectrum",
+          "signal_labels": [
+            "研究開発の進展"
+          ],
+          "actor_type_labels": [
+            "研究機関・大学"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-23",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-25",
+          "source": "財経新聞",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-10-26",
+          "source": "財経新聞",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-10-27",
+          "source": "https://kabu-ir.com/",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-10-28",
+          "source": "Yahoo!ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-29",
+          "source": "株探",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-29",
+          "source": "Yahoo!ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-29",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-10-31",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "中国"
+          ]
+        },
+        {
+          "date": "2026-11-02",
+          "source": "Yahoo!ファイナンス",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-03",
+          "source": "Yahoo!ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-03",
+          "source": "ログミーFinance",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-05",
+          "source": "Yahoo!ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-06",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": [
+            "日本"
+          ]
+        },
+        {
+          "date": "2026-11-07",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-09",
+          "source": "XenoSpectrum",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "中国",
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-11",
+          "source": "디지털투데이",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-11",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-11",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-12",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-13",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "中国",
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "source": "Forbes JAPAN",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-17",
+          "source": "みんかぶ FX/為替",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-11-18",
+          "source": "みんかぶ FX/為替",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-18",
+          "source": "外為どっとコム",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-19",
+          "source": "電波新聞デジタル",
+          "signal_labels": [
+            "研究開発の進展"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-11-20",
+          "source": "日本経済新聞",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-21",
+          "source": "ニコニコニュース",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-23",
+          "source": "Infoseek",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-23",
+          "source": "風傳媒日本語版",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": [
+            "中国",
+            "台湾"
+          ]
+        },
+        {
+          "date": "2026-11-24",
+          "source": "財経新聞",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-24",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-24",
+          "source": "財経新聞",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-24",
+          "source": "Yahoo!ニュース",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-26",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "中国",
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-26",
+          "source": "日本経済新聞",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-26",
+          "source": "日本経済新聞",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-27",
+          "source": "Reuters",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-11-27",
+          "source": "エコノミックニュース",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-27",
+          "source": "デジタル庁",
+          "signal_labels": [
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-11-30",
+          "source": "Traders Union",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-12-01",
+          "source": "ビジネス+IT",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "日本",
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "source": "Chosunbiz",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-12-03",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "中国",
+            "台湾",
+            "韓国"
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "source": "デジタル庁",
+          "signal_labels": [
+            "政策の検討・審議段階",
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-04",
+          "source": "日本経済新聞",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-12-05",
+          "source": "日本経済新聞",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-08",
+          "source": "みんかぶ FX/為替",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "source": "朝日新聞",
+          "signal_labels": [
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-09",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "source": "조선일보",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "韓国"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "source": "グロービス学び放題",
+          "signal_labels": [
+            "政策の検討・審議段階"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "日本"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "source": "Infoseek",
+          "signal_labels": [
+            "研究開発の進展"
+          ],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "source": "総務省",
+          "signal_labels": [
+            "政策の検討・審議段階",
+            "政府・省庁の一次情報",
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁",
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-16",
+          "source": "IPA(新着情報)",
+          "signal_labels": [
+            "政府・省庁の一次情報"
+          ],
+          "actor_type_labels": [
+            "日本政府・省庁"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-18",
+          "source": "au Webポータル",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-18",
+          "source": "財経新聞",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "source": "産経ニュース",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-18",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "source": "Reuters",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "source": "NOVAIST",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "中国",
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "source": "電波新聞デジタル",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        },
+        {
+          "date": "2026-12-21",
+          "source": "ダイヤモンド・オンライン",
+          "signal_labels": [
+            "企業の設備投資",
+            "関連企業の直接発表"
+          ],
+          "actor_type_labels": [
+            "関連企業"
+          ],
+          "regions": []
+        },
+        {
+          "date": "2026-12-21",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "韓国"
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "source": "조선일보",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "韓国"
+          ]
+        },
+        {
+          "date": "2026-12-22",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [],
+          "actor_type_labels": [
+            "海外政府・当局"
+          ],
+          "regions": [
+            "韓国"
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "source": "株探",
+          "signal_labels": [
+            "複数媒体での同時報道"
+          ],
+          "actor_type_labels": [
+            "複数メディア"
+          ],
+          "regions": [
+            "米国"
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "source": "ニュースイッチ by 日刊工業新聞社",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": [
+            "中国"
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "source": "BigGo ファイナンス",
+          "signal_labels": [
+            "企業の設備投資"
+          ],
+          "actor_type_labels": [],
+          "regions": []
+        }
+      ],
+      "emergence_milestones": [
+        {
+          "date": "2026-09-24",
+          "actor_type_label": "複数メディア"
+        },
+        {
+          "date": "2026-10-02",
+          "actor_type_label": "関連企業"
+        },
+        {
+          "date": "2026-10-10",
+          "actor_type_label": "研究機関・大学"
+        },
+        {
+          "date": "2026-10-15",
+          "actor_type_label": "日本政府・省庁"
+        },
+        {
+          "date": "2026-10-23",
+          "actor_type_label": "海外政府・当局"
+        }
+      ],
+      "emergence_diagnosis": {
+        "target_stage": "watch",
+        "target_stage_label": "👀 要監視テーマ",
+        "source_count": 41,
+        "required_sources": 2,
+        "signal_count": 6,
         "required_signals": 3,
         "missing": []
       },
@@ -46363,114 +47638,19 @@
       "connection_type": "company",
       "connection_label": "同じ企業",
       "theme_id": null,
-      "label": "三菱商事に関するニュース",
-      "category": "",
-      "category_label": "同じ企業",
-      "category_emoji": "🏢",
-      "member_ids": [
-        "b074d3a5ea3c",
-        "ddbe6fdd60ad",
-        "08b772e77132",
-        "85f0c75c28f0",
-        "bfe30d25b62b",
-        "2c0d7c43dd93"
-      ],
-      "members": [
-        {
-          "id": "b074d3a5ea3c",
-          "title": "ロシアがウクライナに大規模攻撃準備か 年末年始の停戦前にゼレンスキー大統領が警告",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBjM1ZPcjhUTXRYZmJHXzZPTUMzSHZlLWRaSUpLQ0J2TmZKYnRyYTBla2NIR05sSUV0TllIbnZ4TVRPN2FYLXhuNHhTMy1BN2FMajV4YlBDVFFpQkFqOVo5LThmUFpSaGhoWndvN1J2eHJzX3JuYjFMUTZ3?oc=5",
-          "importance": 4,
-          "source": "テレ朝NEWS"
-        },
-        {
-          "id": "ddbe6fdd60ad",
-          "title": "ウクライナ、クリスマス停戦が終了 直後に首都キーウにミサイル攻撃",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5OOFhMbVZTU0hnWmtZYlpTQjNFTl85TzBmTVM5YU1LQTRRRzBFMkVfMWZqU1h0MDBYcHNlMEpTYlN5TFBqcmE3SmZVaHZIazJ2dkhJWDFhVGxDWmVYRzR4OG56eUJTeU0?oc=5",
-          "importance": 4,
-          "source": "朝日新聞"
-        },
-        {
-          "id": "08b772e77132",
-          "title": "クリスマス停戦終了で攻撃再開 ウクライナに弾道弾、ロシアに無人機",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04aWR5MENwQUpkQlk4dWNyOVZGVDR4dG82ZmszbG1ISFBMSDZqSEFadVEteTdjUjJtLTNKTmZuRklvRVBvczlBQ0NvMFY3M2VtQTBreFh3ZmtSWDNKYU5VUE1JbVd1WjdFWDlxNQ?oc=5",
-          "importance": 4,
-          "source": "日本経済新聞"
-        },
-        {
-          "id": "85f0c75c28f0",
-          "title": "ロシア、ミサイルとドローンでウクライナを攻撃 クリスマス停戦終了で",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1xRlhWOTVJZzFjYWVlLVNCVXhlYzV4UmV2THQxNG8zQy1sYjRKX1M0dFdNQ2JGTVNoVjJmQzdmcXIxMUxrOXVhQXVXVG9SUkFtd2lV?oc=5",
-          "importance": 4,
-          "source": "CNN.co.jp"
-        },
-        {
-          "id": "bfe30d25b62b",
-          "title": "ロシアとウクライナのクリスマス停戦、おおむね維持と両大統領　ウクライナと支援各国は延長求める",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1hRG1GcmpKaXFlVVFSaC1OR3dwcWNPSzdDaEw1SmUtTjd1VHBicWc1QVpxWWY3cE9lTzdJMGJtS0w5RmtoNFpZV0RMeGlydUp3RGNuWlRFWm1XdTBGQ2k0atIBZkFVX3lxTE9TRzhIY2ZnQ1NoaldxX3MzUTNLTXBTNXRzaDNwbUtTcGQ5dVJoZXhhNUtMcHlFYXFkckxBemxiVk1qMXRTNlVkMXh0SVVqaTM3MG0yZGJ4ZndVb1ZyWEZjZW9LZ0dGUQ?oc=5",
-          "importance": 4,
-          "source": "BBC"
-        },
-        {
-          "id": "2c0d7c43dd93",
-          "title": "閣議の概要／ゼイディー・イラク首相の訪日について",
-          "url": "https://www.kantei.go.jp/jp/tyoukanpress/202612/25_a.html",
-          "importance": 2,
-          "source": "首相官邸"
-        }
-      ],
-      "stocks": [
-        {
-          "code": "8058",
-          "name": "三菱商事",
-          "positive": 0,
-          "negative": 5,
-          "watch": 1
-        }
-      ],
-      "max_importance": 4,
-      "emergence_stage": null,
-      "emergence_stage_label": "",
-      "emergence_signal_labels": [],
-      "emergence_event_count": 0,
-      "emergence_source_count": 0,
-      "emergence_actor_type_count": 0,
-      "emergence_actor_type_labels": [],
-      "emergence_actor_type_breakdown": [],
-      "emergence_region_count": 0,
-      "emergence_regions": [],
-      "emergence_origin_regions": [],
-      "emergence_first_seen": null,
-      "emergence_window_counts": {},
-      "emergence_timeline": [],
-      "emergence_milestones": [],
-      "emergence_diagnosis": {},
-      "emergence_growth": {}
-    },
-    {
-      "connection_type": "company",
-      "connection_label": "同じ企業",
-      "theme_id": null,
       "label": "東京エレクトロンに関するニュース",
       "category": "",
       "category_label": "同じ企業",
       "category_emoji": "🏢",
       "member_ids": [
-        "352cac554707",
         "a66a9b279ce5",
         "8b47b0f16c9f",
+        "7b80ad838278",
         "3d1d34b95519",
         "058c59ff5045",
         "ed0f61cbf392"
       ],
       "members": [
-        {
-          "id": "352cac554707",
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "importance": 4,
-          "source": "innovaTopia"
-        },
         {
           "id": "a66a9b279ce5",
           "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
@@ -46484,6 +47664,13 @@
           "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kRE5jbEQ2WDMtWHZDSW03WnFaWUZvbGpqbjR3YnNQQzlrb2U5eEdCY3pRQ2R5Z2hQcElaRGpHaGczcTZBQUZZckVMOXNyR2RlUS1IV0prd0twdDdaRVlZM0FLMkRtTXZPbVQ1Tg?oc=5",
           "importance": 4,
           "source": "日本経済新聞"
+        },
+        {
+          "id": "7b80ad838278",
+          "title": "米商務長官、他閣僚に責任転嫁 エヌビディア輸出管理",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aNFNKUWs1TGs3QWwwWGpwY0Y3UkgyRFhHT2VkMUhVY0RJTkV6V2RUNmEwdG5IX1JvOFJaMUp1TmFlcHhDczRMUGJPWnd5QzRKOWRLWTJmUGlfY3pDWDdabnhMQm5hTkp6UUlsNFEtRmxVbVJ3dHE3RDRLcGg?oc=5",
+          "importance": 3,
+          "source": "山陽新聞"
         },
         {
           "id": "3d1d34b95519",
@@ -46511,12 +47698,92 @@
         {
           "code": "8035",
           "name": "東京エレクトロン",
-          "positive": 1,
-          "negative": 4,
+          "positive": 2,
+          "negative": 3,
           "watch": 1
         }
       ],
       "max_importance": 4,
+      "emergence_stage": null,
+      "emergence_stage_label": "",
+      "emergence_signal_labels": [],
+      "emergence_event_count": 0,
+      "emergence_source_count": 0,
+      "emergence_actor_type_count": 0,
+      "emergence_actor_type_labels": [],
+      "emergence_actor_type_breakdown": [],
+      "emergence_region_count": 0,
+      "emergence_regions": [],
+      "emergence_origin_regions": [],
+      "emergence_first_seen": null,
+      "emergence_window_counts": {},
+      "emergence_timeline": [],
+      "emergence_milestones": [],
+      "emergence_diagnosis": {},
+      "emergence_growth": {}
+    },
+    {
+      "connection_type": "company",
+      "connection_label": "同じ企業",
+      "theme_id": null,
+      "label": "鹿島建設に関するニュース",
+      "category": "",
+      "category_label": "同じ企業",
+      "category_emoji": "🏢",
+      "member_ids": [
+        "34fcd5988906",
+        "e747180db2b8",
+        "638e8bcac6ec",
+        "2c0d7c43dd93",
+        "683a94be61bb"
+      ],
+      "members": [
+        {
+          "id": "34fcd5988906",
+          "title": "「財務諸表等の用語、様式及び作成方法に関する規則等の一部を改正する内閣府令」等の公布及びパブリックコメントの結果について公表しました。",
+          "url": "https://www.fsa.go.jp/news/r8/sonota/20261225.html",
+          "importance": 3,
+          "source": "金融庁"
+        },
+        {
+          "id": "e747180db2b8",
+          "title": "清水は過去最高益、鹿島・大成・大林も利益予想を上方修正…ゼネコン4社の業績が上振れたのはなぜ？",
+          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4ySVlFdXFkZm5FdllXSGhNRTl2YVNxaElSdm9JcjNwQVVhVGYzN3BDTnhhd1hDZk1EUFVPdngzTDgtX0J4MEt3cHM5bzc?oc=5",
+          "importance": 2,
+          "source": "ダイヤモンド・オンライン"
+        },
+        {
+          "id": "638e8bcac6ec",
+          "title": "その他,令和８年度第２次補正予算（案）について公表しました。",
+          "url": "https://www.fsa.go.jp/common/budget/yosan/8youkyuu-5.html",
+          "importance": 2,
+          "source": "金融庁"
+        },
+        {
+          "id": "2c0d7c43dd93",
+          "title": "閣議の概要／ゼイディー・イラク首相の訪日について",
+          "url": "https://www.kantei.go.jp/jp/tyoukanpress/202612/25_a.html",
+          "importance": 2,
+          "source": "首相官邸"
+        },
+        {
+          "id": "683a94be61bb",
+          "title": "令和8年度補正予算（第2号）に伴う対応等",
+          "url": "https://www.soumu.go.jp/menu_news/s-news/01zaisei02_02000432.html",
+          "importance": 2,
+          "source": "総務省"
+        }
+      ],
+      "stocks": [
+        {
+          "code": "1812",
+          "name": "鹿島建設",
+          "positive": 5,
+          "negative": 0,
+          "watch": 0
+        }
+      ],
+      "max_importance": 3,
       "emergence_stage": null,
       "emergence_stage_label": "",
       "emergence_signal_labels": [],
@@ -46548,10 +47815,10 @@
         "ddbe6fdd60ad",
         "08b772e77132",
         "85f0c75c28f0",
-        "352cac554707",
         "a66a9b279ce5",
         "8b47b0f16c9f",
         "bfe30d25b62b",
+        "7b80ad838278",
         "3d1d34b95519",
         "058c59ff5045",
         "ed0f61cbf392",
@@ -46587,13 +47854,6 @@
           "source": "CNN.co.jp"
         },
         {
-          "id": "352cac554707",
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "importance": 4,
-          "source": "innovaTopia"
-        },
-        {
           "id": "a66a9b279ce5",
           "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
@@ -46613,6 +47873,13 @@
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1hRG1GcmpKaXFlVVFSaC1OR3dwcWNPSzdDaEw1SmUtTjd1VHBicWc1QVpxWWY3cE9lTzdJMGJtS0w5RmtoNFpZV0RMeGlydUp3RGNuWlRFWm1XdTBGQ2k0atIBZkFVX3lxTE9TRzhIY2ZnQ1NoaldxX3MzUTNLTXBTNXRzaDNwbUtTcGQ5dVJoZXhhNUtMcHlFYXFkckxBemxiVk1qMXRTNlVkMXh0SVVqaTM3MG0yZGJ4ZndVb1ZyWEZjZW9LZ0dGUQ?oc=5",
           "importance": 4,
           "source": "BBC"
+        },
+        {
+          "id": "7b80ad838278",
+          "title": "米商務長官、他閣僚に責任転嫁 エヌビディア輸出管理",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aNFNKUWs1TGs3QWwwWGpwY0Y3UkgyRFhHT2VkMUhVY0RJTkV6V2RUNmEwdG5IX1JvOFJaMUp1TmFlcHhDczRMUGJPWnd5QzRKOWRLWTJmUGlfY3pDWDdabnhMQm5hTkp6UUlsNFEtRmxVbVJ3dHE3RDRLcGg?oc=5",
+          "importance": 3,
+          "source": "山陽新聞"
         },
         {
           "id": "3d1d34b95519",
@@ -46661,29 +47928,29 @@
         {
           "code": "8035",
           "name": "東京エレクトロン",
-          "positive": 1,
-          "negative": 4,
+          "positive": 2,
+          "negative": 3,
           "watch": 1
+        },
+        {
+          "code": "6857",
+          "name": "アドバンテスト",
+          "positive": 2,
+          "negative": 2,
+          "watch": 0
+        },
+        {
+          "code": "6920",
+          "name": "レーザーテック",
+          "positive": 2,
+          "negative": 2,
+          "watch": 0
         },
         {
           "code": "6954",
           "name": "ファナック",
           "positive": 0,
-          "negative": 5,
-          "watch": 0
-        },
-        {
-          "code": "6506",
-          "name": "安川電機",
-          "positive": 0,
-          "negative": 5,
-          "watch": 0
-        },
-        {
-          "code": "6645",
-          "name": "オムロン",
-          "positive": 0,
-          "negative": 5,
+          "negative": 4,
           "watch": 0
         }
       ],
@@ -46720,8 +47987,7 @@
         "08b772e77132",
         "85f0c75c28f0",
         "bfe30d25b62b",
-        "374cae0f7942",
-        "2c0d7c43dd93"
+        "374cae0f7942"
       ],
       "members": [
         {
@@ -46765,13 +48031,6 @@
           "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE02WHd3OW1nYUtDTkFWWGpTT1N6c2lHZGtfU1pWSTJWQW5PRHpyUWNqdk1aSjlORGVyM0p2M1N5OS0zeHUxRFZZeW8zTzRfM3FuUWdVcFVRSnA0eVdFNTc2dk0yaHZ3NkFIcTY0X1Nnbw?oc=5",
           "importance": 3,
           "source": "山陽新聞"
-        },
-        {
-          "id": "2c0d7c43dd93",
-          "title": "閣議の概要／ゼイディー・イラク首相の訪日について",
-          "url": "https://www.kantei.go.jp/jp/tyoukanpress/202612/25_a.html",
-          "importance": 2,
-          "source": "首相官邸"
         }
       ],
       "stocks": [
@@ -46780,7 +48039,7 @@
           "name": "三菱商事",
           "positive": 0,
           "negative": 5,
-          "watch": 1
+          "watch": 0
         },
         {
           "code": "8031",
@@ -46940,19 +48199,12 @@
       "category_label": "同じ業界",
       "category_emoji": "🏭",
       "member_ids": [
-        "352cac554707",
         "a66a9b279ce5",
         "8b47b0f16c9f",
+        "7b80ad838278",
         "ed0f61cbf392"
       ],
       "members": [
-        {
-          "id": "352cac554707",
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "importance": 4,
-          "source": "innovaTopia"
-        },
         {
           "id": "a66a9b279ce5",
           "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
@@ -46968,6 +48220,13 @@
           "source": "日本経済新聞"
         },
         {
+          "id": "7b80ad838278",
+          "title": "米商務長官、他閣僚に責任転嫁 エヌビディア輸出管理",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aNFNKUWs1TGs3QWwwWGpwY0Y3UkgyRFhHT2VkMUhVY0RJTkV6V2RUNmEwdG5IX1JvOFJaMUp1TmFlcHhDczRMUGJPWnd5QzRKOWRLWTJmUGlfY3pDWDdabnhMQm5hTkp6UUlsNFEtRmxVbVJ3dHE3RDRLcGg?oc=5",
+          "importance": 3,
+          "source": "山陽新聞"
+        },
+        {
           "id": "ed0f61cbf392",
           "title": "米国株式市場、ダウ・ナスダック上昇も半導体製造装置株に売り(ウエルスアドバイザー)",
           "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSG1JcUVuSEVReEpiRzMzcWdJWmFXYm9uVFFxaHpmRmp1RVVPNHUzV3RDaE53MUk0bVBEXzB4MnNld3pnVWZ2RDlpMGdJZlI1R2pOY2p3Q3lidk5UWHlHTFlhdXRIbTRDNzhfdS1RVUdCakYzSEZKTWZxX1JMdlFyLWVKakQtRms?oc=5",
@@ -46979,8 +48238,8 @@
         {
           "code": "6146",
           "name": "ディスコ",
-          "positive": 1,
-          "negative": 3,
+          "positive": 2,
+          "negative": 2,
           "watch": 0
         }
       ],
@@ -47167,10 +48426,10 @@
         "ddbe6fdd60ad",
         "08b772e77132",
         "85f0c75c28f0",
-        "352cac554707",
         "a66a9b279ce5",
         "8b47b0f16c9f",
         "bfe30d25b62b",
+        "7b80ad838278",
         "3d1d34b95519",
         "058c59ff5045",
         "ed0f61cbf392",
@@ -47206,13 +48465,6 @@
           "source": "CNN.co.jp"
         },
         {
-          "id": "352cac554707",
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "importance": 4,
-          "source": "innovaTopia"
-        },
-        {
           "id": "a66a9b279ce5",
           "title": "トランプ米大統領、AIチップの対中輸出規制法に署名の方針 米下院は賛成331で可決（ビジネス＋IT）",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9DZlhMZ3E5bDNCQXlTQl9SODFROE90c1ZWM04tdUZScFpXU2RtbTY2bzViLTN6dHFTLTVIV01HazdLb05mSG5oY1JNbVUyVHQ0bmtKMGU4aWVoQkV5TG8xbmtPX180UldhVDNGdUwxZ3VvcDUwRWhfaHRHTXJCX0E?oc=5",
@@ -47232,6 +48484,13 @@
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1hRG1GcmpKaXFlVVFSaC1OR3dwcWNPSzdDaEw1SmUtTjd1VHBicWc1QVpxWWY3cE9lTzdJMGJtS0w5RmtoNFpZV0RMeGlydUp3RGNuWlRFWm1XdTBGQ2k0atIBZkFVX3lxTE9TRzhIY2ZnQ1NoaldxX3MzUTNLTXBTNXRzaDNwbUtTcGQ5dVJoZXhhNUtMcHlFYXFkckxBemxiVk1qMXRTNlVkMXh0SVVqaTM3MG0yZGJ4ZndVb1ZyWEZjZW9LZ0dGUQ?oc=5",
           "importance": 4,
           "source": "BBC"
+        },
+        {
+          "id": "7b80ad838278",
+          "title": "米商務長官、他閣僚に責任転嫁 エヌビディア輸出管理",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1aNFNKUWs1TGs3QWwwWGpwY0Y3UkgyRFhHT2VkMUhVY0RJTkV6V2RUNmEwdG5IX1JvOFJaMUp1TmFlcHhDczRMUGJPWnd5QzRKOWRLWTJmUGlfY3pDWDdabnhMQm5hTkp6UUlsNFEtRmxVbVJ3dHE3RDRLcGg?oc=5",
+          "importance": 3,
+          "source": "山陽新聞"
         },
         {
           "id": "3d1d34b95519",
@@ -47273,22 +48532,22 @@
         {
           "code": "8035",
           "name": "東京エレクトロン",
-          "positive": 1,
-          "negative": 4,
+          "positive": 2,
+          "negative": 3,
           "watch": 1
         },
         {
           "code": "6857",
           "name": "アドバンテスト",
-          "positive": 1,
-          "negative": 3,
+          "positive": 2,
+          "negative": 2,
           "watch": 0
         },
         {
           "code": "6146",
           "name": "ディスコ",
-          "positive": 1,
-          "negative": 3,
+          "positive": 2,
+          "negative": 2,
           "watch": 0
         },
         {
@@ -47331,7 +48590,6 @@
         "ddbe6fdd60ad",
         "08b772e77132",
         "85f0c75c28f0",
-        "352cac554707",
         "a66a9b279ce5",
         "8b47b0f16c9f",
         "bfe30d25b62b",
@@ -47366,13 +48624,6 @@
           "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1xRlhWOTVJZzFjYWVlLVNCVXhlYzV4UmV2THQxNG8zQy1sYjRKX1M0dFdNQ2JGTVNoVjJmQzdmcXIxMUxrOXVhQXVXVG9SUkFtd2lV?oc=5",
           "importance": 4,
           "source": "CNN.co.jp"
-        },
-        {
-          "id": "352cac554707",
-          "title": "米国の対中半導体輸出規制、大統領が署名の意向 貿易休戦は2027年7月まで延長",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1YYjdDQU40R2N0Ri1HVHpWMEd2TDA0SXg3UHljTWZnNW1ieWpSeVhHNkdTbjNXekEzVnhESmxFYUpTczJYdlBwVi1xcjZ0QzN0Nk5fczJOSTJTdVZpSDhENFhhOG9RUlNQLUtHbmU5Yw?oc=5",
-          "importance": 4,
-          "source": "innovaTopia"
         },
         {
           "id": "a66a9b279ce5",
@@ -47422,21 +48673,21 @@
           "code": "6954",
           "name": "ファナック",
           "positive": 0,
-          "negative": 5,
+          "negative": 4,
           "watch": 0
         },
         {
           "code": "6506",
           "name": "安川電機",
           "positive": 0,
-          "negative": 5,
+          "negative": 4,
           "watch": 0
         },
         {
           "code": "6645",
           "name": "オムロン",
           "positive": 0,
-          "negative": 5,
+          "negative": 4,
           "watch": 0
         }
       ],
@@ -47604,11 +48855,11 @@
       "accumulating": "2026-09-21",
       "ready_for_backtest": "2026-10-20"
     },
-    "last_computed_at": "2026-12-27T02:32:14+09:00"
+    "last_computed_at": "2026-12-27T04:24:13+09:00"
   },
   "counts": {
     "news": 40,
-    "high_importance": 9,
+    "high_importance": 8,
     "stocks": 20
   }
 }
