@@ -1,20 +1,40 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-26T22:44:21+09:00",
+ "generated_at": "2026-12-26T23:06:06+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源54件のうち2件は取得できませんでした。",
- "last_good_at": "2026-12-26T22:44:21+09:00",
+ "status_message": "40件のニュースを取得しました。情報源54件のうち6件は取得できませんでした。",
+ "last_good_at": "2026-12-26T23:06:06+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 54,
-  "failed": 2,
+  "failed": 6,
   "news_total": 35,
-  "news_failed": 0,
+  "news_failed": 4,
   "official_total": 19,
   "official_failed": 2,
   "failed_sources": [
+   {
+    "name": "日銀 金融政策 金利",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "エヌビディア 生成AI 決算",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "SNS規制 未成年 プラットフォーム訴訟",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
    {
     "name": "経済産業省",
     "kind": "official",
@@ -28,8 +48,8 @@
   ]
  },
  "market_status": "ok",
- "llm_status": "applied",
- "duration_sec": 9.5,
- "trigger": "workflow_dispatch",
- "run_number": "1372"
+ "llm_status": "failed",
+ "duration_sec": 9.2,
+ "trigger": "schedule",
+ "run_number": "1373"
 }
