@@ -726,6 +726,38 @@ class RenderTest(unittest.TestCase):
         self.assertNotRegex(render.CSS, r"#desktop-view\{[^}]*(overflow:hidden|height:100vh)")
         self.assertNotRegex(render.CSS, r"(^|[}\s])main\{[^}]*overflow")
 
+    def _hero(self, news):
+        return render.hero_html({"news": news}, datetime.now(JST), "pc", "")
+
+    def _story(self, title, importance, ts, direction="negative"):
+        return {"title": title, "importance": importance, "published_ts": ts, "url": "https://example.com/",
+                "published_at": "2026-12-26 09:00", "source": "S",
+                "impacts": [{"name": "<銘柄>", "code": "1", "direction": direction}]}
+
+    def test_hero_shows_the_newest_of_the_most_important(self):
+        html = self._hero([self._story("新しいが軽い", 1, 300), self._story("重要で古い", 4, 100),
+                           self._story("重要で新しい", 4, 200)])
+        self.assertIn("重要で新しい", html)
+        self.assertNotIn("重要で古い", html)
+        self.assertNotIn("新しいが軽い", html)
+
+    def test_hero_colour_follows_the_direction_and_escapes_names(self):
+        for direction in ("positive", "negative"):
+            html = self._hero([self._story("t", 4, 1, direction)])
+            self.assertIn(f'data-direction="{direction}"', html)
+            self.assertIn("&lt;銘柄&gt;", html)
+        self.assertIn('data-direction=""', self._hero([self._story("t", 4, 1, "watch")]))
+
+    def test_hero_without_news_explains_why(self):
+        self.assertIn("ニュースを取得できませんでした", self._hero([]))
+
+    def test_hero_images_exist(self):
+        # 画像を入れ忘れると、公開ページの最初の画面が欠ける
+        root = Path(render.__file__).resolve().parents[1]
+        for name in re.findall(r'src="(assets/[^"]+)"', self.html):
+            self.assertTrue((root / name).is_file(), name)
+        self.assertEqual(self.html.count('src="assets/hero-'), 2)
+
     def test_footer_is_inside_main_not_a_sibling_of_layout(self):
         # 実測バグ2026-09-21: <footer>が.controls/.layoutと同じ.wrap直下の
         # 兄弟要素になっており、flexレイアウトで.layoutの高さを奪っていた

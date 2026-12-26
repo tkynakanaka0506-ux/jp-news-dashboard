@@ -1331,8 +1331,8 @@ def hero_html(data, now, kind, header, foot=""):
         neg = [i["name"] for i in impacts if i["direction"] == "negative"]
         names, cls, label = (pos, "up", "▲ 追い風") if len(pos) >= len(neg) else (neg, "down", "▼ 逆風")
         direction = {"up": "positive", "down": "negative"}[cls] if names else ""
-        rest = f" ほか{len(names) - 2}銘柄" if len(names) > 2 else ""
-        impact = (f'<span class="hero-impact"><b class="{cls}">{label}</b>{esc("、".join(names[:2]))}{rest}</span>'
+        rest = f"<span> ほか{len(names) - 2}銘柄</span>" if len(names) > 2 else ""
+        impact = (f'<span class="hero-impact"><b class="{cls}">{label}</b>{"、".join(f"<span>{esc(x)}</span>" for x in names[:2])}{rest}</span>'
                   if names else "")
         length = len(story["title"])
         size = "l" if length <= 28 else "m" if length <= 46 else "s"
