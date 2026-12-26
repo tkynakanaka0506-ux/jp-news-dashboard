@@ -42,5 +42,46 @@ class LlmProviderTest(unittest.TestCase):
         self.assertIn("HTTP 404\n", self._log_of(b"<html>"))
 
 
+class EnrichAllItemsTest(unittest.TestCase):
+    """実測バグ: 14件頼んだのに先頭の2件しか返らず、足りないまま「成功」と扱っていた"""
+
+    NEWS = [{"id": f"n{i}", "title": f"見出し{i}"} for i in range(14)]
+
+    def _enrich(self, replies):
+        asked = []
+
+        def call(prompt, _schema):
+            asked.append([n["id"] for n in self.NEWS if f'"{n["id"]}"' in prompt])
+            self.assertIn(f"itemsには{len(asked[-1])}件すべて", prompt)
+            ids = replies[len(asked) - 1](asked[-1])
+            return None if ids is None else {"items": [{"id": i, "summary": "要約"} for i in ids]}
+
+        out = io.StringIO()
+        with mock.patch.object(llm, "call", side_effect=call), contextlib.redirect_stdout(out):
+            result = llm.enrich(self.NEWS, [])
+        return asked, [e["id"] for e in (result or {}).get("items", [])], out.getvalue()
+
+    def test_asks_again_only_for_the_missing_items(self):
+        asked, got, log = self._enrich([lambda ids: ids[:2], lambda ids: ids])
+        self.assertEqual([len(a) for a in asked], [14, 12])
+        self.assertEqual(got, [n["id"] for n in self.NEWS])
+        self.assertIn("14件中14件", log)
+
+    def test_one_call_is_enough_when_all_items_return(self):
+        self.assertEqual(len(self._enrich([lambda ids: ids])[0]), 1)
+
+    def test_stops_at_the_limit_and_reports_the_shortage(self):
+        asked, got, log = self._enrich([lambda ids: ids[:2]] * 9)
+        self.assertEqual((len(asked), len(got)), (llm.MAX_ROUNDS, 6))
+        self.assertIn("14件中6件", log)
+
+    def test_keeps_what_it_has_when_a_later_call_fails(self):
+        self.assertEqual(self._enrich([lambda ids: ids[:2], lambda ids: None])[1], ["n0", "n1"])
+
+    def test_unknown_ids_do_not_cause_endless_requests(self):
+        asked, got, _ = self._enrich([lambda ids: ["unknown"]] * 9)
+        self.assertEqual((len(asked), got), (1, []))
+
+
 if __name__ == "__main__":
     unittest.main()
