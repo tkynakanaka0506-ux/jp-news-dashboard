@@ -229,6 +229,48 @@ def _same_topic(a, b):
     return _similarity(a, b) >= SIMILARITY_THRESHOLD
 
 
+class PriorTopics:
+    """多数の既知見出し(正規化済み)に対して「同じ話題が既にあるか」を
+    繰り返し判定するための索引。
+
+    判定結果は ``any(_same_topic(norm, p) for p in norms)`` と完全に同じ。
+    違うのは計算量だけで、次の2点を先に済ませておく:
+
+      1. 重複の除去。backtest_events.jsonl は「ニュース×銘柄」1行なので、
+         同じ見出しが影響銘柄の数だけ重複して入っている(実測87%が重複)。
+      2. bigram集合の事前計算。従来は比較のたびに過去見出し側の
+         ``_bigrams()`` を作り直していたため、(今回のニュース件数×過去
+         見出し数)回だけ同じ集合を作っていた。
+
+    実測(2026-12-26、過去18,776行=ユニーク2,386件、ニュース14件):
+    1.74秒 → 0.03秒。過去ログは毎回のビルドで増え続けるため、この部分は
+    放置すると実行時間が履歴の長さに比例して伸び続ける。
+    """
+
+    def __init__(self, norms):
+        uniq = sorted(set(norms))
+        self._prefixes = {n[:COMMON_PREFIX_CHARS] for n in uniq if n[:COMMON_PREFIX_CHARS]}
+        self._bigrams = [_bigrams(n) for n in uniq]
+
+    def __len__(self):
+        return len(self._bigrams)
+
+    def matches(self, norm):
+        """norm と同じ話題の見出しが既知の中にあれば True。"""
+        prefix = norm[:COMMON_PREFIX_CHARS]
+        if prefix and prefix in self._prefixes:
+            return True
+        sa = _bigrams(norm)
+        if not sa:
+            return False
+        for sb in self._bigrams:
+            if not sb:
+                continue
+            if len(sa & sb) / len(sa | sb) >= SIMILARITY_THRESHOLD:
+                return True
+        return False
+
+
 def collect(feeds, direct_feeds=None, per_feed_limit=12, max_age_hours=48, max_workers=8):
     """全フィードを取得し、同じ話題を束ねて1リストにする。
 

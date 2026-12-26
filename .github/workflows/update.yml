@@ -22,11 +22,26 @@ on:
 permissions:
   contents: write
 
+# 二重に走ると、後からpushした側が先の実行の状態ファイル(レジストリ・履歴)を
+# 上書きして巻き戻す(実例: 2026-09-26、backtest_events.jsonlの8行が消失)。
+# 常に1本だけ走らせ、後続は待たせる。ただし直列化だけでは防げず、下の
+# checkoutの `ref: main` とセットで初めて効く。
+concurrency:
+  group: update-dashboard
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    # 既定は360分。直列化しているので、1本が固まると後続もすべて止まる。
+    # 通常は約3分(実測の最大は約3.6分)。
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 省略すると「起動した時点のコミット」が使われる。待たされた実行や
+          # Re-runが古い状態ファイルから始まり、先の実行の追記を消してしまう。
+          ref: main
 
       - name: mainが最新パイプライン(newssite)を持っているか確認(再発防止カナリア)
         run: |
@@ -105,7 +120,7 @@ jobs:
           LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
         run: python3 notify_line.py data.json
 
-      - name: 差分があれば強制Push
+      - name: 差分があればPush
         run: |
           git config user.name "dashboard-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -139,6 +154,9 @@ jobs:
           )
           ALL_PERSISTED_FILES=("${GENERATED_FILES[@]}" "${PERSISTENT_STATE_FILES[@]}")
 
+          # このジョブが元にしたmain。下のfetch後と比べ、途中で変わったかを見る。
+          BASE_SHA="$(git rev-parse HEAD)"
+
           STASH_DIR="$(mktemp -d)"
           for f in "${ALL_PERSISTED_FILES[@]}"; do
             mkdir -p "$(dirname "$f")"
@@ -147,8 +165,18 @@ jobs:
             cp "$f" "$STASH_DIR/$f"
           done
 
-          # リモートの最新状態を強制的に取得してリセット
           git fetch origin main
+
+          # 実行中に状態ファイルが更新されていたら(人の手直しなど)、古い内容を
+          # 元にした今回の結果で上書きせず、失敗させて次回の実行に任せる。
+          # コードだけの変更なら問題ないので、そのまま続ける。
+          if ! git diff --quiet "$BASE_SHA" origin/main -- "${PERSISTENT_STATE_FILES[@]}"; then
+            echo "::error::実行中にmainの状態ファイルが更新されたため、上書きせずに中止しました。"
+            git diff --stat "$BASE_SHA" origin/main -- "${PERSISTENT_STATE_FILES[@]}"
+            exit 1
+          fi
+
+          # 最新のmainに、今回の生成結果を1コミットとして積む
           git reset --hard origin/main
 
           # 退避していたファイルを全て戻す
@@ -162,7 +190,9 @@ jobs:
 
           if ! git diff --cached --quiet; then
             git commit -m "Auto update (Force)"
-            git push origin main --force
+            # 最新のmainに積んだだけなのでforceは不要。fetch以降に誰かが
+            # pushしていた場合は拒否され、ジョブが失敗して気づける。
+            git push origin main
           else
             echo "No changes to commit."
           fi

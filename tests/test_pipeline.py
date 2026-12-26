@@ -833,6 +833,19 @@ class CIConfigTest(unittest.TestCase):
         start = text.index("PERSISTENT_STATE_FILES=(")
         return text[start:text.index(")", start)]
 
+    def test_there_is_exactly_one_workflow_definition(self):
+        """実測バグ(2026-12-26発見): リポジトリ直下に update.yml の古い
+        コピーが残っており、内容が .github/workflows/update.yml と大きく
+        食い違っていた(15分おきの旧cron、PERSISTENT_STATE_FILES 一元化
+        より前の個別cp/mv方式)。どこからも参照されていないのに、
+        CIを直そうとした人がそちらを編集してしまう罠だったため削除した。"""
+        root = Path(__file__).resolve().parent.parent
+        self.assertFalse(
+            (root / "update.yml").exists(),
+            "リポジトリ直下に update.yml のコピーがある。"
+            "CI定義は .github/workflows/update.yml の1つだけに保つこと",
+        )
+
     def test_registries_are_listed_in_the_single_persistent_files_array(self):
         block = self._persistent_state_files_block()
         for name in self.PERSISTENT_DATA_FILES:
@@ -1679,6 +1692,118 @@ class VerificationStatusHtmlTest(unittest.TestCase):
         self.assertIn("初検知テーマ：3件", html_a)
         self.assertIn("初検知テーマ：99件", html_b)
         self.assertNotEqual(html_a, html_b)
+
+
+class PriorTopicsTest(unittest.TestCase):
+    """News Novelty(初出/続報/再報道)の過去照合インデックスの回帰テスト。
+
+    実測バグ(2026-12-26): backtest_events.jsonl は「ニュース×銘柄」で
+    1行なので同じ見出しが影響銘柄の数だけ重複して入る(実測18,776行の
+    うちユニークは2,386件=87%が重複)。それを毎回のビルドで総当たり比較し、
+    しかも比較のたびに過去見出し側の_bigrams()を作り直していたため、
+    ニュース14件のビルドで1.74秒(全体の90%)をこの照合だけに使っていた。
+    過去ログは毎回のビルドで増え続けるため、放置すると実行時間が履歴の
+    長さに比例して伸び続ける構造だった。
+    """
+
+    def test_matches_is_identical_to_bruteforce_same_topic(self):
+        """索引経由の判定が、従来の総当たり any(_same_topic(...)) と
+        完全に同じ結果を返すこと(高速化で判定が変わっていないこと)。"""
+        priors = [
+            "日銀が追加利上げを決定政策金利は075へ",
+            "半導体の対中輸出規制を米国が強化",
+            "円安が進行し1ドル160円台",
+            "トヨタが過去最高益を更新",
+            "",
+            "短い",
+        ]
+        prior_norms = [rss._normalize(t) for t in priors]
+        index = rss.PriorTopics(prior_norms)
+        queries = [
+            "日銀が追加利上げを決定市場は上昇",      # 先頭一致で続報
+            "半導体の対中輸出規制を米国が強化すると発表",  # 類似度で続報
+            "日経平均が年初来高値を更新",            # どれとも似ていない
+            "円安が進行し1ドル160円台に",
+            "トヨタ",
+            "",
+            "短い",
+        ]
+        for q in queries:
+            norm = rss._normalize(q)
+            expected = any(rss._same_topic(norm, p) for p in prior_norms)
+            self.assertEqual(index.matches(norm), expected, f"判定が変わった: {q!r}")
+
+    def test_build_news_uses_the_index_instead_of_bruteforce(self):
+        """build_news()が索引を使い、過去見出しのbigramを記事ごとに
+        作り直さないこと。見出しが同じ行(影響銘柄の数だけある)も1回で済む。"""
+        priors = [f"過去の政策ニュース番号{i}の見出し" for i in range(200)] * 8
+        items = [{
+            "id": f"n{i}", "title": f"まったく無関係な話題{i}", "url": f"https://example.com/{i}",
+            "source": "テスト媒体", "published_at": "2026-12-26 09:00", "related": [],
+            "feed_category": "japan", "feed_categories": ["japan"], "feed_weight": 1,
+        } for i in range(10)]
+        calls = []
+        real_bigrams = rss._bigrams
+
+        def counting_bigrams(text):
+            calls.append(text)
+            return real_bigrams(text)
+
+        with mock.patch.object(analyze.backtest_mod, "load_prior_titles", return_value=priors), \
+                mock.patch.object(rss, "_bigrams", counting_bigrams):
+            news = analyze.build_news(raw_items=items, use_llm=False, persist_lifecycle=False)
+        self.assertEqual(len(news), len(items))
+        # 索引の構築200回 + 記事ごとに1回。総当たりなら 200×10×2 = 4,000回になる
+        self.assertLessEqual(len(calls), 200 + len(items) + 10)
+
+    def test_similarity_threshold_boundary(self):
+        """類似度0.42ちょうどは同じ話題、わずかに下は別の話題であること。
+        従来判定(_same_topic)と索引の両方で同じ境界を守る。"""
+        def pair(shared):
+            # 重複しない文字だけを使い、bigramの一致数を shared に固定する
+            chars = [chr(0x4E00 + i) for i in range(80)]
+            common = "".join(chars[:shared + 1])
+            return "".join(chars[40:55]) + common, "".join(chars[60:74]) + common
+
+        # 一致21/全体50 = 0.42、一致20/全体49 = 0.408
+        for shared, expected in ((21, True), (20, False)):
+            a, b = pair(shared)
+            with self.subTest(shared=shared):
+                self.assertEqual(rss._same_topic(a, b), expected)
+                self.assertEqual(rss.PriorTopics([b]).matches(a), expected)
+
+    def test_duplicate_priors_are_collapsed(self):
+        """重複した過去見出しは索引の中で1件にまとめられること。"""
+        norm = rss._normalize("日銀が追加利上げを決定")
+        index = rss.PriorTopics([norm] * 50)
+        self.assertEqual(len(index), 1)
+
+    def test_bigrams_are_not_recomputed_per_comparison(self):
+        """過去見出し側のbigramが「比較のたび」ではなく「索引の構築時に
+        1回だけ」計算されること。計算量が (ニュース件数 × 過去見出し数)
+        に戻る退行を機械的に検出する。"""
+        prior_norms = [rss._normalize(f"政策ニュース番号{i}の見出しです") for i in range(200)]
+        queries = [rss._normalize(f"まったく無関係な話題{i}") for i in range(20)]
+
+        calls = []
+        real_bigrams = rss._bigrams
+
+        def counting_bigrams(text):
+            calls.append(text)
+            return real_bigrams(text)
+
+        with mock.patch.object(rss, "_bigrams", counting_bigrams):
+            index = rss.PriorTopics(prior_norms)
+            for q in queries:
+                index.matches(q)
+
+        # 索引構築で200回 + 問い合わせごとに1回(20回) = 220回程度で済む。
+        # 総当たりに戻ると 200 × 20 = 4,000回以上になる。
+        self.assertLessEqual(
+            len(calls), len(prior_norms) + len(queries) + 10,
+            f"_bigrams の呼び出しが {len(calls)} 回。比較のたびに作り直していないか確認",
+        )
+
 
 
 if __name__ == "__main__":
