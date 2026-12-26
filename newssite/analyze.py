@@ -69,7 +69,7 @@ def market_snapshot(data_json_path):
 NOVELTY_LABEL = {"high": "新規", "medium": "続報", "low": "再報道"}
 
 
-def _news_novelty(item, prior_norms):
+def _news_novelty(item, prior_topics):
     """[PRESENTATION LAYER] 「初出/続報/再報道」の3段階。
 
     政策として重要でも、既に何度も報じられているニュースは新しい投資材料
@@ -81,11 +81,13 @@ def _news_novelty(item, prior_norms):
       - 過去日の記録(backtest_events.jsonl)に似た見出しが既にあるか
         (=違う日にも同じ話題が出ている「続報」らしさ)
 
-    prior_norms は事前に rss._normalize() 済みの文字列を渡すこと
+    prior_topics は rss.PriorTopics(正規化済み見出しの索引)を渡すこと
     (_same_topic は正規化済み同士の比較を前提にしているため)。
+    過去ログは毎回のビルドで増え続けるので、ここは毎回の総当たりではなく
+    索引側で重複除去とbigram事前計算を済ませてある(rss.PriorTopics参照)。
     """
     norm = rss_mod._normalize(item["title"])
-    seen_before = any(rss_mod._same_topic(norm, prior) for prior in prior_norms)
+    seen_before = prior_topics.matches(norm)
     related_count = len(item.get("related", []))
 
     if seen_before:
@@ -115,7 +117,9 @@ def build_news(feeds=None, rules=None, master=None, use_llm=True, limit=MAX_NEWS
 
     today = datetime.now(JST).strftime("%Y-%m-%d")
     prior_titles = backtest_mod.load_prior_titles(today)
-    prior_norms = [rss_mod._normalize(t) for t in prior_titles]
+    # 同じ見出しが影響銘柄の数だけ重複して入っているので、正規化は
+    # ユニークな見出しに対してだけ行う(実測18,776行→2,386件)。
+    prior_topics = rss_mod.PriorTopics(rss_mod._normalize(t) for t in set(prior_titles))
     lifecycle_registry = policy_lifecycle._load_registry() if persist_lifecycle else {"active": {}, "_seq": {}}
 
     news = []
@@ -137,7 +141,7 @@ def build_news(feeds=None, rules=None, master=None, use_llm=True, limit=MAX_NEWS
         impacts = impact_mod.affected_stocks(item, themes, rules, master, max_items=8)
         category = impact_mod.pick_category(item, themes, rules)
         maturity_score, maturity_label = impact_mod.score_policy_maturity(title, rules)
-        novelty, novelty_reason = _news_novelty(item, prior_norms)
+        novelty, novelty_reason = _news_novelty(item, prior_topics)
         # [FACTUAL LAYER] 同じ政策の続報に安定したIDを割り当てるだけで、
         # score/direction/primary_themeの再計算はしない(policy_lifecycle.py参照)。
         policy_event_id = policy_event_is_update = policy_event_first_seen = policy_event_state = None

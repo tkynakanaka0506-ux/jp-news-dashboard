@@ -152,7 +152,9 @@ python3 -m unittest discover -s tests -v
 
 ## 自動更新
 
-`.github/workflows/update.yml` が実行します（JSTの市場時間帯は15分おき、それ以外は2時間おき）。
+`.github/workflows/update.yml` が実行します（意図している頻度は、JSTの市場時間帯 8:07〜15:37 が30分おき、それ以外が2時間おき）。
+
+ただし GitHub Actions の `schedule` は公式にも遅延・ドロップされうると明記されており、このリポジトリでは実際に大きく影響を受けています（実測は `CLAUDE.md` の「取得スケジュール」を参照）。
 
 1. `mvn package` → `java -jar target/dashboard-updater.jar`（指数・為替・TDnet等を `data.json` へ）
 2. `news_analyzer.py`（旧ダッシュボード用のニュース分析）

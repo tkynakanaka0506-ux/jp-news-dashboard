@@ -22,6 +22,15 @@ on:
 permissions:
   contents: write
 
+# 同じワークフローが二重に走ると、どちらも「fetch → reset → 退避ファイルを
+# 戻す → force push」をするため、後からpushした側が先の実行の状態ファイル
+# (レジストリ・履歴)を巻き戻してしまう。schedule と watchdog の
+# workflow_dispatch が近い時刻に重なると実際に起こりうるので、常に1本だけ
+# 走るように直列化する(走行中の実行は止めず、後続を待たせる)。
+concurrency:
+  group: update-dashboard
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -162,7 +171,11 @@ jobs:
 
           if ! git diff --cached --quiet; then
             git commit -m "Auto update (Force)"
-            git push origin main --force
+            # --force ではなく --force-with-lease。直前の git fetch 以降に
+            # 誰か(人の修正コミット・別実行)がmainへpushしていた場合、
+            # --force だとそれを黙って消すが、--force-with-lease なら
+            # push が失敗してジョブが赤くなるので気づける。
+            git push origin main --force-with-lease
           else
             echo "No changes to commit."
           fi
