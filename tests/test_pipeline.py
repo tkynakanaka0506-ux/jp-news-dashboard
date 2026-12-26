@@ -719,18 +719,12 @@ class RenderTest(unittest.TestCase):
         self.assertEqual(render.stars(2), "★★☆☆☆")
         self.assertEqual(render.stars(0), "★☆☆☆☆")
 
-    def test_desktop_layout_grid_stretches_to_fill_available_height(self):
-        # 実測バグ2026-09-21: デスクトップapp-shell化の際、.layoutの既存
-        # align-items:startがグリッド行を中身の高さ(全ニュース件数ぶん)に
-        # 伸ばしてしまい、main(ニュース一覧)のheight:100%が効かず独立
-        # スクロールにならなかった。align-items:stretch単体でも不十分で、
-        # grid-template-rows:minmax(0,1fr)を明示しないと直らないことが
-        # ブラウザ実測で判明したため、両方が961px以上のオーバーライドに
-        # 揃って残っていることを固定する。
-        self.assertRegex(
-            self.html,
-            r"@media\(min-width:961px\)\{[\s\S]*?\.layout\{[^}]*align-items:stretch[^}]*grid-template-rows:minmax\(0,1fr\)",
-        )
+    def test_desktop_scrolls_as_one_page(self):
+        # 最初の画面(回廊)から一覧まで続けて読めるよう、ページ全体を1本で
+        # スクロールさせる。一覧だけが独立スクロールする以前の形に戻すと、
+        # 最初の画面が高さを占めたまま一覧が狭い枠に押し込まれる。
+        self.assertNotRegex(render.CSS, r"#desktop-view\{[^}]*(overflow:hidden|height:100vh)")
+        self.assertNotRegex(render.CSS, r"(^|[}\s])main\{[^}]*overflow")
 
     def test_footer_is_inside_main_not_a_sibling_of_layout(self):
         # 実測バグ2026-09-21: <footer>が.controls/.layoutと同じ.wrap直下の
