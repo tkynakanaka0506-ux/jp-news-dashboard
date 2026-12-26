@@ -18,7 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import news_analyzer  # noqa: E402
 
-GROUP_A_KEY = "news_items, us_news_items"
+NEWS_KEY = "タスク1: news_items"
+US_KEY = "タスク3: us_news_items"
 GROUP_B_KEY = "movers_items, tech_risk_items, theme_items"
 
 
@@ -88,32 +89,46 @@ class GroqSizeTest(unittest.TestCase):
 
     def test_prompts_do_not_carry_long_urls_or_padding(self):
         self._run(lambda prompt: {})
-        for key in (GROUP_A_KEY, GROUP_B_KEY):
+        for key in (NEWS_KEY, US_KEY, GROUP_B_KEY):
             prompt = self._prompt(key)
             self.assertNotIn("news.google.com", prompt)
             self.assertNotIn('\n    "', prompt)  # 字下げの余白
-            # 直す前はA=約20,000字、B=約13,000字
-            self.assertLess(len(prompt), 11500, key)
+            # 直す前はA=約20,000字、B=約13,000字。9,566字でも上限8000に対し8199で失敗した
+            self.assertLess(len(prompt), 8000, key)
 
     def test_all_candidates_are_still_sent(self):
         """小さくするために候補を黙って減らしていないこと。"""
         self._run(lambda prompt: {})
-        self.assertEqual(self._prompt(GROUP_A_KEY).count("件目"), 30 + 18)
+        self.assertEqual(self._prompt(NEWS_KEY).count("件目"), 30)
+        self.assertEqual(self._prompt(US_KEY).count("件目"), 18)
         self.assertEqual(self._prompt(GROUP_B_KEY).count("件目"), 18)
 
     def test_short_marks_are_restored_to_real_urls(self):
         def reply(prompt):
-            if GROUP_A_KEY not in prompt:
-                return {}
-            return {
-                "news_items": [{"title": "a", "url": "N8", "source": "s", "time": "t"},
-                               {"title": "b", "url": "N999", "source": "s", "time": "t"}],
-                "us_news_items": [{"ticker": "", "company": "c", "category": "upgrade", "headline": "h", "url": "U1"}],
-            }
+            if NEWS_KEY in prompt:
+                return {"news_items": [{"title": "a", "url": "N8", "source": "s", "time": "t"},
+                                       {"title": "b", "url": "N999", "source": "s", "time": "t"}]}
+            if US_KEY in prompt:
+                return {"us_news_items": [
+                    {"ticker": "", "company": "c", "category": "upgrade", "headline": "h", "url": "U1"}]}
+            return {}
         root, _ = self._run(reply)
         # N8は2番目の検索の2件目。候補に無いN999は、偽のリンクにせず捨てる
         self.assertEqual([n["url"] for n in root["overnight_news"]], [_rss("中東情勢 原油", limit=6)[1]["url"]])
         self.assertEqual(root["us_good_news"][0]["url"], _rss("US stocks earnings beat today", limit=6)[0]["url"])
+
+    def test_one_failed_request_does_not_lose_the_other(self):
+        """国内と米国株を分けて頼むので、片方が失敗しても、もう片方は残る。"""
+        def reply(prompt):
+            if NEWS_KEY in prompt:
+                raise _http_error(413)
+            if US_KEY in prompt:
+                return {"us_news_items": [
+                    {"ticker": "", "company": "c", "category": "upgrade", "headline": "h", "url": "U1"}]}
+            return {}
+        root, _ = self._run(reply)
+        self.assertEqual(root["data_status"]["overnight_news"]["state"], "unavailable")
+        self.assertEqual(root["data_status"]["us_good_news"]["state"], "updated")
 
     def test_unmatched_urls_are_reported_as_unavailable_not_empty(self):
         def reply(prompt):
@@ -147,7 +162,7 @@ class GroqSizeTest(unittest.TestCase):
         def reply(prompt):
             raise _http_error(429, headers={"Retry-After": "50"})
         self._run(reply)
-        self.assertLessEqual(sum(self.sleeps), 90)
+        self.assertLessEqual(sum(self.sleeps), 130)
 
 
 if __name__ == "__main__":
