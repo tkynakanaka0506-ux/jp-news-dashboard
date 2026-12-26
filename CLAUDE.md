@@ -74,6 +74,9 @@ newssite/
   verification_status.py 萌芽テーマ検証の進み具合の表示
   render.py            HTML生成（JSもこの中。最初の画面の動きはHERO_JS）
   style.css            CSS（render.pyが読み込んでページに埋め込む）
+  motion.js            ページ全体の動き（render.pyが埋め込む。外部の部品は使わない）。
+                        指数や騰落率の数字は動かさない（途中の値を本当の値と
+                        見間違えるため）。数え上げるのは件数だけ
   sample.py            ネット接続なしの表示確認用データ（build_news()に委譲、判定ロジックを複製しない）
   data/stocks.json     銘柄マスタ
   data/rules.json      ニュース→影響銘柄のルール
@@ -91,6 +94,7 @@ tests/                 test_pipeline.py 他、機能ごとに分割
 | 集めるニュースの種類 | `newssite/config.py` の `FEEDS` |
 | 見た目（配色・レイアウト） | `newssite/style.css` |
 | 最初の画面の動き（速さ・順番） | `newssite/render.py` の `HERO_TIMELINE_JS` |
+| スクロールや操作への動き（速さ） | `newssite/motion.js` の `T` |
 | ページ構成・文言 | `newssite/render.py` の `build_html` |
 | AIへの指示文 | `newssite/llm.py` の `PROMPT_HEADER` |
 
