@@ -55,7 +55,7 @@ from datetime import datetime, timezone, timedelta
 
 UA = "Mozilla/5.0 (compatible; jp-news-dashboard-bot/1.0)"
 GEMINI_MODEL = "gemini-2.5-flash-lite"
-GROQ_MODEL = "llama-3.3-70b-versatile"
+from newssite.llm import GROQ_MODEL  # モデル名の置き場所は1か所にする
 
 # 無料枠のレート制限(429 Too Many Requests)対策:
 # 呼び出し間隔を最低○秒空け、429時はバックオフしてリトライする。
