@@ -17,7 +17,9 @@ from .config import UA
 from .rss import ssl_context
 
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+# llama-3.3-70b-versatileは2026-08-16に提供終了(https://console.groq.com/docs/deprecations)。
+# 旧ダッシュボードのnews_analyzer.pyもこの値を使う。
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 
 MAX_RETRIES = 3
 RETRY_BASE_SEC = 6
@@ -25,6 +27,15 @@ RETRY_BASE_SEC = 6
 
 def log(msg):
     print(f"[llm] {msg}", flush=True)
+
+
+def error_reason(e):
+    """HTTPエラーの本文にある理由を短く返す(モデルの提供終了かキーの無効かを、ログだけで見分けるため)。"""
+    try:
+        message = json.loads(e.read().decode("utf-8"))["error"]["message"]
+        return ": " + " ".join(str(message).split())[:200]
+    except Exception:
+        return ""
 
 
 def available():
@@ -101,7 +112,7 @@ def call(prompt, schema):
                     log(f"{name}: HTTP 429 のため {wait} 秒待って再試行します({attempt}/{MAX_RETRIES})")
                     time.sleep(wait)
                     continue
-                log(f"{name} 呼び出し失敗: HTTP {e.code}")
+                log(f"{name} 呼び出し失敗: HTTP {e.code}{error_reason(e)}")
                 break
             except Exception as e:
                 log(f"{name} 呼び出し失敗: {e}")
