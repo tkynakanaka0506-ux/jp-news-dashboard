@@ -15,7 +15,7 @@ python3 dev.py serve --watch   # プレビュー＋保存のたび自動再生�
 python3 dev.py sample          # サンプルデータで生成（ネット接続不要）
 python3 dev.py build           # 実ニュースを取得して生成（--llm でAI補強）
 python3 dev.py check           # stocks.json / rules.json の整合性チェック
-python3 dev.py test            # テスト（tests/ 配下9ファイル・141件）
+python3 dev.py test            # テスト（tests/ 配下すべて）
 python3 dev.py monitor         # 萌芽シグナルの監視レポート（本番実データ、読み取り専用）
 ```
 
@@ -69,7 +69,7 @@ newssite/
   sample.py            ネット接続なしの表示確認用データ（build_news()に委譲、判定ロジックを複製しない）
   data/stocks.json     銘柄マスタ
   data/rules.json      ニュース→影響銘柄のルール
-tests/                 test_pipeline.py 他、機能ごとに分割（9ファイル・88件）
+tests/                 test_pipeline.py 他、機能ごとに分割
 ```
 
 ## 編集する場所
@@ -94,7 +94,12 @@ GitHub Actions (`update.yml`) が定期実行され、以下の順でチェッ�
 1. `python3 -m py_compile` で対象.pyファイル全部の構文チェック
 2. `python3 -m unittest discover -s tests`（回帰テスト、失敗したらジョブごと失敗しpush省略）
 3. `build_news_site.py` 本体実行
-4. 差分があれば強制Push
+4. 差分があればPush(通常のpush。forceは使わない)
+
+実行は常に1本ずつで、`ref: main`により**開始時点の最新のmain**から始まる。
+実行中に状態ファイル(`PERSISTENT_STATE_FILES`)がmain側で変わった場合は、
+上書きせずジョブを失敗させる。どれか1つでも外すと履歴が無言で巻き戻る
+(`tests/test_update_workflow.py`が実際にgitを動かして検査している)。
 
 ### 取得スケジュール(実際の挙動・2026-09-21実測)
 
@@ -159,7 +164,7 @@ launchctl unload ~/Library/LaunchAgents/com.takuya.news-watchdog.plist  # 停止
 - **生成物を手で編集しない**: `index.html` / `news.json` / `preview.html` は自動生成物。
   直すのは生成元のコード。
 - **日をまたいで状態を持つファイルはCIでも永続化する**: `.github/workflows/
-  update.yml`の「差分があれば強制Push」ステップは、`PERSISTENT_STATE_FILES`
+  update.yml`の「差分があればPush」ステップは、`PERSISTENT_STATE_FILES`
   (状態)と`GENERATED_FILES`(生成物)の配列2つを1箇所で定義し、
   `git reset --hard`の前後で退避・復元・`git add`をループで一括処理する形に
   一元化してある。**新しいレジストリ/履歴ファイルを追加するときは、

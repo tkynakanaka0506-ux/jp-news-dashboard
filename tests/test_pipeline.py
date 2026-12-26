@@ -833,34 +833,6 @@ class CIConfigTest(unittest.TestCase):
         start = text.index("PERSISTENT_STATE_FILES=(")
         return text[start:text.index(")", start)]
 
-    def test_workflow_serializes_runs_so_concurrent_pushes_cannot_rewind_state(self):
-        """実測リスク(2026-12-26): 自動更新ジョブは「fetch → reset --hard →
-        退避した状態ファイルを戻す → force push」をするため、2本が同時に
-        走ると後からpushした側が先の実行で積んだレジストリ・履歴を
-        巻き戻す。schedule と watchdog の workflow_dispatch が近接すると
-        実際に起こりうるので、concurrency で常に1本だけ走るよう直列化
-        してある。"""
-        text = self._workflow_text()
-        self.assertIn(
-            "concurrency:", text,
-            "同時実行を直列化する concurrency 設定が消えている。"
-            "二重実行で状態ファイルが巻き戻る事故が再発する",
-        )
-        self.assertIn("cancel-in-progress: false", text,
-                      "走行中の実行を打ち切ると、書きかけの状態ファイルを残したまま終わりうる")
-
-    def test_workflow_pushes_with_lease_so_foreign_commits_are_not_silently_erased(self):
-        """実測リスク(2026-12-26): `git push --force` は直前のfetch以降に
-        mainへ入った他者のコミット(人の修正・別実行)を黙って消す。
-        --force-with-lease なら、その場合はpushが失敗してCIが赤くなるので
-        気づける。"""
-        text = self._workflow_text()
-        self.assertIn("--force-with-lease", text)
-        self.assertNotRegex(
-            text, r"git push [^\n]*--force(?!-with-lease)",
-            "裸の --force が復活している。他者のコミットを黙って消す形に戻っている",
-        )
-
     def test_there_is_exactly_one_workflow_definition(self):
         """実測バグ(2026-12-26発見): リポジトリ直下に update.yml の古い
         コピーが残っており、内容が .github/workflows/update.yml と大きく
@@ -1760,6 +1732,45 @@ class PriorTopicsTest(unittest.TestCase):
             norm = rss._normalize(q)
             expected = any(rss._same_topic(norm, p) for p in prior_norms)
             self.assertEqual(index.matches(norm), expected, f"判定が変わった: {q!r}")
+
+    def test_build_news_uses_the_index_instead_of_bruteforce(self):
+        """build_news()が索引を使い、過去見出しのbigramを記事ごとに
+        作り直さないこと。見出しが同じ行(影響銘柄の数だけある)も1回で済む。"""
+        priors = [f"過去の政策ニュース番号{i}の見出し" for i in range(200)] * 8
+        items = [{
+            "id": f"n{i}", "title": f"まったく無関係な話題{i}", "url": f"https://example.com/{i}",
+            "source": "テスト媒体", "published_at": "2026-12-26 09:00", "related": [],
+            "feed_category": "japan", "feed_categories": ["japan"], "feed_weight": 1,
+        } for i in range(10)]
+        calls = []
+        real_bigrams = rss._bigrams
+
+        def counting_bigrams(text):
+            calls.append(text)
+            return real_bigrams(text)
+
+        with mock.patch.object(analyze.backtest_mod, "load_prior_titles", return_value=priors), \
+                mock.patch.object(rss, "_bigrams", counting_bigrams):
+            news = analyze.build_news(raw_items=items, use_llm=False, persist_lifecycle=False)
+        self.assertEqual(len(news), len(items))
+        # 索引の構築200回 + 記事ごとに1回。総当たりなら 200×10×2 = 4,000回になる
+        self.assertLessEqual(len(calls), 200 + len(items) + 10)
+
+    def test_similarity_threshold_boundary(self):
+        """類似度0.42ちょうどは同じ話題、わずかに下は別の話題であること。
+        従来判定(_same_topic)と索引の両方で同じ境界を守る。"""
+        def pair(shared):
+            # 重複しない文字だけを使い、bigramの一致数を shared に固定する
+            chars = [chr(0x4E00 + i) for i in range(80)]
+            common = "".join(chars[:shared + 1])
+            return "".join(chars[40:55]) + common, "".join(chars[60:74]) + common
+
+        # 一致21/全体50 = 0.42、一致20/全体49 = 0.408
+        for shared, expected in ((21, True), (20, False)):
+            a, b = pair(shared)
+            with self.subTest(shared=shared):
+                self.assertEqual(rss._same_topic(a, b), expected)
+                self.assertEqual(rss.PriorTopics([b]).matches(a), expected)
 
     def test_duplicate_priors_are_collapsed(self):
         """重複した過去見出しは索引の中で1件にまとめられること。"""
