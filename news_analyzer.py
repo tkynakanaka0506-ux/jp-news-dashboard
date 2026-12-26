@@ -14,8 +14,8 @@ TDnet開示・テクニカル指標)は Main.java が担当し、このスクリ
 
 設計方針(役割分担・並行実行):
   - ニュースの"取得"自体は Google News RSS(無料・APIキー不要)で行う。
-  - 5つのタスクを2グループに分け、Gemini(グループA)とGroq(グループB)それぞれに
-    1回ずつのリクエストで依頼する(以前は5タスクを1回のGeminiリクエストに統合していたが、
+  - 5つのタスクを2グループに分け、Gemini(グループA。国内と米国株の2回)とGroq(グループB。1回)に
+    依頼する(以前は5タスクを1回のGeminiリクエストに統合していたが、
     Gemini無料枠のレート制限(429)が2026年8月以降ほぼ常時発生するようになり、統合しても
     改善しなかったため、プロバイダごと分散させて片方が落ちても残りは更新されるようにした)。
       グループA(Gemini): news_items, us_news_items
@@ -68,7 +68,7 @@ GROQ_MAX_RETRIES = 3
 GROQ_RETRY_BASE_SEC = 5
 # 429の待ち時間の合計上限(1回の実行あたり)。Actionsのこのstepは4分で打ち切られ、
 # 打ち切られるとdata.jsonへ何も書き戻せないため、待ちすぎずに取得不可として終える。
-GROQ_MAX_TOTAL_WAIT_SEC = 90
+GROQ_MAX_TOTAL_WAIT_SEC = 130
 _groq_waited_sec = 0.0
 
 _last_call_ts = {"gemini": 0.0, "groq": 0.0}
@@ -894,13 +894,17 @@ def _assess_fx_impact(root, technical):
     return results
 
 # グループA(Gemini担当): 地政学ニュース + 米国株好材料ニュース
-GROUP_A_SCHEMA = {
+# 1回にまとめるとGroqの1分あたりの上限(8000)を超えてHTTP 413になる
+# (実測2026-12-27: 要求8199)。国内ニュースと米国株の2回に分けて頼む。
+NEWS_SCHEMA = {
     "type": "OBJECT",
-    "properties": {
-        "news_items": {"type": "ARRAY", "items": NEWS_ITEM_SCHEMA},
-        "us_news_items": {"type": "ARRAY", "items": US_NEWS_ITEM_SCHEMA},
-    },
-    "required": ["news_items", "us_news_items"],
+    "properties": {"news_items": {"type": "ARRAY", "items": NEWS_ITEM_SCHEMA}},
+    "required": ["news_items"],
+}
+US_NEWS_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {"us_news_items": {"type": "ARRAY", "items": US_NEWS_ITEM_SCHEMA}},
+    "required": ["us_news_items"],
 }
 
 # グループB(Groq担当): 値動き話題株 + 織り込み済みリスク + テーマタグ
@@ -918,14 +922,11 @@ GROUP_B_SCHEMA = {
 # ---------------- プロンプト構築 ----------------
 
 GROUP_A_INSTRUCTIONS = """あなたは日本株デイトレード情報ダッシュボードの分析担当です。
-以下に独立した2つのタスク(タスク1・タスク3)を示します。すべてのタスクを行い、
-1つのJSONオブジェクトとして出力してください。出力オブジェクトは必ず次の
-2つのキーをすべて持つこと: news_items, us_news_items
+以下のタスクを行い、結果の配列を、タスク名に書かれたキー(news_items または
+us_news_items)に入れた1つのJSONオブジェクトとして出力してください。
 
-- 各キーには、それぞれ対応するタスクの結果(配列)を入れること。
-- あるタスクの候補データが「(候補なし)」と書かれている場合、または該当する
-  結果が無い場合は、そのキーを空配列 [] にすること(無理に何かを埋めない)。
-- 各タスクはそれぞれ独立しており、他のタスクの結果と混同しないこと。
+- 候補データが「(候補なし)」と書かれている場合、または該当する結果が無い場合は、
+  空配列 [] にすること(無理に何かを埋めない)。
 - 候補のurlは短い記号(N1、U1など)に置き換えてある。出力のurlには、選んだ候補の記号を
   そのまま入れること。
 
@@ -1205,12 +1206,12 @@ def main():
     # ---- グループA(Gemini担当・失敗時はGroqへフォールバック): news_items, us_news_items ----
     news_for_llm, news_urls = shorten_urls(news_candidates, "N")
     us_for_llm, us_urls = shorten_urls(us_candidates, "U")
-    group_a_prompt = (
-        GROUP_A_INSTRUCTIONS
-        + build_task_block(NEWS_RULES, news_for_llm)
-        + build_task_block(US_NEWS_RULES, us_for_llm)
-    )
-    result_a = call_with_fallback("グループA(ニュース系)", "gemini", gemini_key, groq_key, group_a_prompt, GROUP_A_SCHEMA)
+    result_news = call_with_fallback(
+        "グループA(国内ニュース)", "gemini", gemini_key, groq_key,
+        GROUP_A_INSTRUCTIONS + build_task_block(NEWS_RULES, news_for_llm), NEWS_SCHEMA)
+    result_us = call_with_fallback(
+        "グループA(米国株)", "gemini", gemini_key, groq_key,
+        GROUP_A_INSTRUCTIONS + build_task_block(US_NEWS_RULES, us_for_llm), US_NEWS_SCHEMA)
 
     # ---- グループB(Groq担当・失敗時はGeminiへフォールバック): movers_items, tech_risk_items, theme_items ----
     # movers_itemsの出力にurlは無いので、候補のurlは渡さない(渡すと約2,000トークン増える)
@@ -1224,12 +1225,11 @@ def main():
     result_b = call_with_fallback("グループB(値動き・テーマ系)", "groq", gemini_key, groq_key, group_b_prompt, GROUP_B_SCHEMA)
 
     # ---- 1) 地政学・市場材料ニュース / 3) 米国株好材料ニュース ----
-    if result_a is None:
+    if result_news is None:
         mark_unavailable(root, news_field, "ニュース分析APIで取得できませんでした。")
-        mark_unavailable(root, "us_good_news", "ニュース分析APIで取得できませんでした。")
     else:
         try:
-            returned = restore_urls(result_a.get("news_items", []), news_urls)
+            returned = restore_urls(result_news.get("news_items", []), news_urls)
             items = [it for it in returned if it.get("title") and it.get("url")]
             for it in items:
                 if not it.get("money_flow_type"):
@@ -1251,8 +1251,11 @@ def main():
             mark_unavailable(root, news_field, "ニュース分析結果を反映できませんでした。")
             log(f"ニュース分析結果の反映に失敗しました: {e}")
 
+    if result_us is None:
+        mark_unavailable(root, "us_good_news", "ニュース分析APIで取得できませんでした。")
+    else:
         try:
-            returned = restore_urls(result_a.get("us_news_items", []), us_urls)
+            returned = restore_urls(result_us.get("us_news_items", []), us_urls)
             items = [it for it in returned if it.get("headline") and it.get("category")]
             # ノイズを削ぎ落とす: baked_in_verdict が判定不能の場合は理由が無ければ外す
             for it in items:
