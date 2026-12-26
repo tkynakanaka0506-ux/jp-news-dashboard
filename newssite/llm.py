@@ -71,15 +71,24 @@ def call_gemini(api_key, prompt, schema):
     return json.loads(payload["candidates"][0]["content"]["parts"][0]["text"])
 
 
-def strict_schema(schema):
-    """Gemini用の書式を、Groqのstrict指定の書式に直す(型名は小文字、全項目を必須、余分な項目は禁止)。"""
+def strict_schema(schema, nullable=False):
+    """Gemini用の書式を、Groqのstrict指定の書式に直す(型名は小文字、全項目を必須、余分な項目は禁止)。
+
+    nullable=Trueなら、元の書式で必須でない項目にnull(該当なし)を許す。
+    分からない値をAIに無理に埋めさせないため。
+    """
     out = {**schema, "type": schema["type"].lower()}
     if "properties" in schema:
-        out["properties"] = {k: strict_schema(v) for k, v in schema["properties"].items()}
+        out["properties"] = {k: strict_schema(v, nullable) for k, v in schema["properties"].items()}
+        for k, v in out["properties"].items():
+            if nullable and k not in schema.get("required", []):
+                v["type"] = [v["type"], "null"]
+                if "enum" in v:
+                    v["enum"] = [*v["enum"], None]
         out["required"] = list(schema["properties"])
         out["additionalProperties"] = False
     if "items" in schema:
-        out["items"] = strict_schema(schema["items"])
+        out["items"] = strict_schema(schema["items"], nullable)
     return out
 
 
