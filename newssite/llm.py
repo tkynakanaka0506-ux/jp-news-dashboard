@@ -29,13 +29,17 @@ def log(msg):
     print(f"[llm] {msg}", flush=True)
 
 
-def error_reason(e):
-    """HTTPエラーの本文にある理由を短く返す(モデルの提供終了かキーの無効かを、ログだけで見分けるため)。"""
+def error_detail(e):
+    """HTTPエラーの本文から(種類, 理由)を返す。モデルの提供終了・キーの無効・返事の形式崩れをログで見分けるため。"""
     try:
-        message = json.loads(e.read().decode("utf-8"))["error"]["message"]
-        return ": " + " ".join(str(message).split())[:200]
+        error = json.loads(e.read().decode("utf-8"))["error"]
+        reason = ": " + " ".join(str(error["message"]).split())[:200]
+        broken = error.get("failed_generation")
+        if isinstance(broken, str):
+            reason += f" (崩れた返事は{len(broken)}文字、末尾: {' '.join(broken[-60:].split())!r})"
+        return error.get("code"), reason
     except Exception:
-        return ""
+        return None, ""
 
 
 def available():
@@ -67,17 +71,30 @@ def call_gemini(api_key, prompt, schema):
     return json.loads(payload["candidates"][0]["content"]["parts"][0]["text"])
 
 
+def strict_schema(schema):
+    """Gemini用の書式を、Groqのstrict指定の書式に直す(型名は小文字、全項目を必須、余分な項目は禁止)。"""
+    out = {**schema, "type": schema["type"].lower()}
+    if "properties" in schema:
+        out["properties"] = {k: strict_schema(v) for k, v in schema["properties"].items()}
+        out["required"] = list(schema["properties"])
+        out["additionalProperties"] = False
+    if "items" in schema:
+        out["items"] = strict_schema(schema["items"])
+    return out
+
+
 def call_groq(api_key, prompt, schema):
-    hint = (
-        "\n\n出力は必ず次のJSONスキーマ(キー名)に従うJSONオブジェクトのみとし、"
-        "説明文やコードブロック記法(```)は付けないこと:\n"
-        + json.dumps(schema, ensure_ascii=False)
-    )
+    # json_objectの指定では、AIが形式を崩すと返事ごと捨てられてHTTP 400になる。
+    # strictなら書式どおりの返事だけが作られる(https://console.groq.com/docs/structured-outputs)
     body = {
         "model": GROQ_MODEL,
-        "messages": [{"role": "user", "content": prompt + hint}],
+        "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.2,
-        "response_format": {"type": "json_object"},
+        "reasoning_effort": "low",
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {"name": "news_notes", "strict": True, "schema": strict_schema(schema)},
+        },
     }
     payload = _post(
         "https://api.groq.com/openai/v1/chat/completions",
@@ -112,7 +129,10 @@ def call(prompt, schema):
                     log(f"{name}: HTTP 429 のため {wait} 秒待って再試行します({attempt}/{MAX_RETRIES})")
                     time.sleep(wait)
                     continue
-                log(f"{name} 呼び出し失敗: HTTP {e.code}{error_reason(e)}")
+                code, reason = error_detail(e)
+                log(f"{name} 呼び出し失敗: HTTP {e.code}{reason}")
+                if code == "json_validate_failed" and attempt < MAX_RETRIES:
+                    continue                                  # 形式の崩れは、頼み直せば通ることがある
                 break
             except Exception as e:
                 log(f"{name} 呼び出し失敗: {e}")
