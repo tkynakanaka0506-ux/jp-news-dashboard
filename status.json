@@ -1,0 +1,35 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-26T15:30:36+09:00",
+ "status": "updated",
+ "level": "ok",
+ "status_message": "40件のニュースを取得しました。情報源54件のうち2件は取得できませんでした。",
+ "last_good_at": "2026-12-26T15:30:36+09:00",
+ "consecutive_failures": 0,
+ "news_count": 40,
+ "fetch_health": {
+  "total": 54,
+  "failed": 2,
+  "news_total": 35,
+  "news_failed": 0,
+  "official_total": 19,
+  "official_failed": 2,
+  "failed_sources": [
+   {
+    "name": "経済産業省",
+    "kind": "official",
+    "error": "HTTP 403"
+   },
+   {
+    "name": "消費者庁",
+    "kind": "official",
+    "error": "内容を読み取れません"
+   }
+  ]
+ },
+ "market_status": "ok",
+ "llm_status": "failed",
+ "duration_sec": 4.2,
+ "trigger": "workflow_dispatch",
+ "run_number": "1368"
+}
