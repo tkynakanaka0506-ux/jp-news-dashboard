@@ -38,7 +38,7 @@ jobs:
     # なってもニュースを公開できるよう、各stepの上限の合計より長くする。
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           # 省略すると「起動した時点のコミット」が使われる。待たされた実行や
           # Re-runが古い状態ファイルから始まり、先の実行の追記を消してしまう。
@@ -73,7 +73,7 @@ jobs:
           fi
 
       - name: Python セットアップ(HTML生成用・ネットワーク不要)
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.x'
 
@@ -90,7 +90,7 @@ jobs:
         id: java_setup
         continue-on-error: true
         timeout-minutes: 2
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'

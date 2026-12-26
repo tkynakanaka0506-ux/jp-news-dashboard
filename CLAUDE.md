@@ -135,19 +135,18 @@ GitHub Actions (`update.yml`) が定期実行され、以下の順でチェッ�
 - 想定トリガー数に対し、実際に発火したのは**約35%のみ**(残り約65%は
   GitHub側で未発火。実行された分は全て成功しており、コード側の問題ではない)
 
-**再発防止(2026-09-21導入): ユーザー自身のMac上のlaunchdで補う。**
-`watchdog_check.sh`を`com.takuya.news-watchdog`(launchd、30分おき)から実行し、
-本番サイト(`news.json`の`generated_iso`)が180分以上更新されていなければ
-`gh workflow run update.yml`で手動発火して補う。ワークフローYAML側の設定を
-いくら変えてもGitHub側の未発火自体は解決しないため、外部からの補完トリガーが
-唯一の実効的な対策(`jp-stock-dashboard`が既に同じ考え方でlaunchdに依存している
-のと同じパターン)。ログは`~/Library/Logs/jp-news-watchdog.log`。
+**再発防止: 利用者のWindowsの見張り役で補う(Macは2026-12-26に廃止。戻さない)。**
+`jp-stock-dashboard`の`windows/setup.ps1`が、タスク`\StockDashboard\NewsWatchdog`を登録する。
+30分おきに本番の`news.json`の`generated_iso`を見て、予定より遅れていれば`update.yml`を手動起動する
+(基準は同リポジトリの`news_watchdog.mjs`)。ワークフローYAMLのcronを変えてもGitHub側の
+未発火は解決しない。パソコンの電源が切れている間は補えない。
 
-```bash
-launchctl list | grep news-watchdog          # 稼働確認(PID "-" は正常、次回起動待ち)
-tail -f ~/Library/Logs/jp-news-watchdog.log  # 動作ログ
-launchctl unload ~/Library/LaunchAgents/com.takuya.news-watchdog.plist  # 停止したい場合
+```powershell
+Get-ScheduledTask -TaskPath '\StockDashboard\'                                        # 登録の確認
+Get-Content "$env:LOCALAPPDATA\stock-dashboard\logs\jp-news-watchdog.log" -Tail 20    # 動作の記録
 ```
+
+`watchdog_check.sh`は廃止したMac用。経緯の記録として残しているだけで、使わない。
 
 **このリポジトリでは、上記の自動テストゲートだけが「壊れたコードを本番に出さない」
 唯一の防波堤。** そのため：

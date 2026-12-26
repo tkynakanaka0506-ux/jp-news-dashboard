@@ -26,6 +26,7 @@
     実発火回数)という、実行時にしか分からない情報だけに絞る。
 """
 import json
+import os
 import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -36,11 +37,18 @@ REPO_ROOT = DATA_DIR.parent.parent
 NEWS_URL = "https://tkynakanaka0506-ux.github.io/jp-news-dashboard/news.json"
 STATUS_URL = "https://tkynakanaka0506-ux.github.io/jp-news-dashboard/status.json"
 REPO = "tkynakanaka0506-ux/jp-news-dashboard"
-WATCHDOG_LOG_PATH = Path.home() / "Library" / "Logs" / "jp-news-watchdog.log"
 
-# watchdog_check.shのSTALE_THRESHOLD_MINと同じ値。2つの言語(bash/Python)
-# にまたがるため関数としては共有できないが、意味としては同じ閾値を指す
-# ことをコメントで明記しておく(値がズレたら両方直すこと)。
+
+def watchdog_log_path(env=os.environ):
+    """見張り役の記録の場所。Windows(現在)と、廃止したMacとで異なる。"""
+    if env.get("LOCALAPPDATA"):
+        return Path(env["LOCALAPPDATA"]) / "stock-dashboard" / "logs" / "jp-news-watchdog.log"
+    return Path.home() / "Library" / "Logs" / "jp-news-watchdog.log"
+
+
+WATCHDOG_LOG_PATH = watchdog_log_path()
+
+# 夜間も含め、これを超えたら見張り役も補えていないとみなす時間。
 STALE_THRESHOLD_MIN = 180
 
 # update.ymlのschedule:定義の転記(推測ではなく設定ファイルの値をそのまま
@@ -183,7 +191,8 @@ def watchdog_status(path=WATCHDOG_LOG_PATH):
     now = datetime.now()
     dispatch_24h = dispatch_7d = 0
     for line in lines:
-        if "workflow_dispatch成功" not in line:
+        # 前者は廃止したMac版、後者はWindows版(news_watchdog.mjs)の書き方
+        if "workflow_dispatch成功" not in line and "更新を起動しました" not in line:
             continue
         ts_str = line[:19]
         try:
@@ -332,7 +341,7 @@ def print_report(report=None):
             f"手動発火 直近24h={wd['dispatch_count_24h']}件・直近7d={wd['dispatch_count_7d']}件"
         )
     else:
-        print("ローカルwatchdog: ログが見つかりません(com.takuya.news-watchdogが未起動の可能性)")
+        print("ローカルwatchdog: ログが見つかりません(Windowsのタスク NewsWatchdog が未登録の可能性)")
 
     print("\n--- 永続化ファイルの更新鮮度 ---")
     for name, info in report["persistent_files"].items():
