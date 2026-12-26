@@ -152,6 +152,29 @@ def _parse_rdf_date(value):
         return None
 
 
+# XML 1.0で使えない文字(タブ・改行は使えるので含めない)
+_XML_INVALID_CHARS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
+_CDATA = re.compile(r"(<!\[CDATA\[.*?\]\]>)", re.S)
+_BARE_AMP = re.compile(r"&(?!(?:#[0-9]+|#x[0-9A-Fa-f]+|[A-Za-z_][\w.-]*);)")
+
+
+def _repair_xml(text, source_label):
+    """XMLで使えない制御文字を除き、実体参照でない裸の & を &amp; に直す。
+
+    CDATAの中の & は正しい書き方なので触らない。何を直したかはログに残す。
+    """
+    found = _XML_INVALID_CHARS.findall(text)
+    parts = _CDATA.split(_XML_INVALID_CHARS.sub("", text))
+    amps = 0
+    for i in range(0, len(parts), 2):  # 奇数番目はCDATA
+        parts[i], n = _BARE_AMP.subn("&amp;", parts[i])
+        amps += n
+    kinds = ",".join(sorted({f"U+{ord(c):04X}" for c in found}))
+    log(f"不正なXMLを補正 source={source_label!r}: "
+        f"制御文字{len(found)}件{f'({kinds})' if kinds else ''}、裸の&{amps}件")
+    return "".join(parts)
+
+
 def fetch_direct(url, source_label, category="japan", base_weight=2, limit=15, timeout=20, errors=None):
     """省庁など一次情報のRSS/RDFフィードをURL指定で直接取得する。
 
@@ -173,7 +196,16 @@ def fetch_direct(url, source_label, category="japan", base_weight=2, limit=15, t
             text = raw.decode(enc, errors="replace")
             # 宣言されたエンコーディングのまま re-encode すると矛盾するので UTF-8 に書き換える
             text = re.sub(r'encoding=["\'][\w-]+["\']', 'encoding="UTF-8"', text, count=1)
-            root = ET.fromstring(text.encode("utf-8"))
+            try:
+                root = ET.fromstring(text.encode("utf-8"))
+            except ET.ParseError:
+                if not m:
+                    # 宣言が無ければXMLの既定はUTF-8。Shift_JISとみなすと文字化けする
+                    try:
+                        text = raw.decode("utf-8")
+                    except UnicodeDecodeError:
+                        pass
+                root = ET.fromstring(_repair_xml(text, source_label).encode("utf-8"))
         if root.tag.rsplit("}", 1)[-1] not in ("rss", "RDF", "feed"):
             raise FeedFormatError(f"RSSではない応答(<{root.tag}>)")
     except Exception as e:

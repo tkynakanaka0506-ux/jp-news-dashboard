@@ -66,6 +66,10 @@ GEMINI_RETRY_BASE_SEC = 8
 GROQ_MIN_INTERVAL_SEC = 2
 GROQ_MAX_RETRIES = 3
 GROQ_RETRY_BASE_SEC = 5
+# 429の待ち時間の合計上限(1回の実行あたり)。Actionsのこのstepは4分で打ち切られ、
+# 打ち切られるとdata.jsonへ何も書き戻せないため、待ちすぎずに取得不可として終える。
+GROQ_MAX_TOTAL_WAIT_SEC = 90
+_groq_waited_sec = 0.0
 
 _last_call_ts = {"gemini": 0.0, "groq": 0.0}
 JST = timezone(timedelta(hours=9))
@@ -179,6 +183,30 @@ def call_gemini(api_key, prompt, schema):
     raise last_err
 
 
+def _groq_retry_wait(err, attempt):
+    """429の後に待つ秒数を返す。待っても合計上限を超えるなら None(あきらめる)。"""
+    global _groq_waited_sec
+    try:
+        wait = max(0.0, float(err.headers.get("Retry-After")))
+    except (AttributeError, TypeError, ValueError):
+        wait = float(GROQ_RETRY_BASE_SEC * attempt)
+    if _groq_waited_sec + wait > GROQ_MAX_TOTAL_WAIT_SEC:
+        log(f"[Groq] HTTP 429: {wait:.0f}秒の待機が必要ですが、待ち時間の上限を超えるため再試行しません。")
+        return None
+    _groq_waited_sec += wait
+    return wait
+
+
+def _log_groq_too_large(err, prompt):
+    """413の原因を後から確かめられるよう、依頼の大きさと上限の数字だけを残す(本文の組織IDは出さない)。"""
+    try:
+        detail = err.read().decode("utf-8", "replace")
+    except Exception:
+        detail = ""
+    numbers = re.findall(r"(?:Limit|Requested)\s+\d+", detail)
+    log(f"[Groq] HTTP 413: 依頼文{len(prompt)}文字。{'、'.join(numbers) or '上限の数字は返されませんでした'}")
+
+
 def call_groq(api_key, prompt, schema):
     """Groq(OpenAI互換API)を使い、JSONオブジェクトを1回のchat completionsで取得する。
     Groqの構造化出力(response_format=json_object)には「JSON」という語をプロンプトに
@@ -188,7 +216,7 @@ def call_groq(api_key, prompt, schema):
     schema_hint = (
         "\n\n出力は必ず次のJSONスキーマ(キー名)に従うJSONオブジェクトのみとし、"
         "説明文やコードブロック記法(```)は一切付けないこと:\n"
-        + json.dumps(schema, ensure_ascii=False)
+        + json.dumps(schema, ensure_ascii=False, separators=(",", ":"))
     )
     body = {
         "model": GROQ_MODEL,
@@ -196,6 +224,7 @@ def call_groq(api_key, prompt, schema):
             {"role": "user", "content": prompt + schema_hint},
         ],
         "temperature": 0.2,
+        "reasoning_effort": "low",  # newssite/llm.pyと同じ。考える過程も1分あたりの上限を消費する
         "response_format": {"type": "json_object"},
     }
     req = urllib.request.Request(
@@ -221,9 +250,13 @@ def call_groq(api_key, prompt, schema):
         except urllib.error.HTTPError as e:
             _last_call_ts["groq"] = time.time()
             last_err = e
+            if e.code == 413:
+                _log_groq_too_large(e, prompt)  # 同じ大きさで送り直しても通らないので再試行しない
             if e.code == 429 and attempt < GROQ_MAX_RETRIES:
-                wait = GROQ_RETRY_BASE_SEC * attempt
-                log(f"[Groq] HTTP 429(レート制限)のため{wait}秒待機してリトライします({attempt}/{GROQ_MAX_RETRIES})")
+                wait = _groq_retry_wait(e, attempt)
+                if wait is None:
+                    raise
+                log(f"[Groq] HTTP 429(レート制限)のため{wait:.0f}秒待機してリトライします({attempt}/{GROQ_MAX_RETRIES})")
                 time.sleep(wait)
                 continue
             raise
@@ -853,6 +886,8 @@ GROUP_A_INSTRUCTIONS = """あなたは日本株デイトレード情報ダッシ
 - あるタスクの候補データが「(候補なし)」と書かれている場合、または該当する
   結果が無い場合は、そのキーを空配列 [] にすること(無理に何かを埋めない)。
 - 各タスクはそれぞれ独立しており、他のタスクの結果と混同しないこと。
+- 候補のurlは短い記号(N1、U1など)に置き換えてある。出力のurlには、選んだ候補の記号を
+  そのまま入れること。
 
 """
 
@@ -988,7 +1023,24 @@ theme_items にタグ付けしてください。
 def build_task_block(rules, candidates):
     if not candidates:
         return rules + "(候補なし。このタスクは空配列を返すこと)\n\n"
-    return rules + json.dumps(candidates, ensure_ascii=False, indent=2) + "\n\n"
+    return rules + json.dumps(candidates, ensure_ascii=False, separators=(",", ":")) + "\n\n"
+
+
+def shorten_urls(candidates, prefix):
+    """候補のURLを短い記号に置き換える。GoogleニュースのURLは1本で約110トークンあり、
+    そのまま渡すと依頼文の約半分がURLになってGroqがHTTP 413を返す。
+    戻り値は(AIに渡す候補, 記号→元のURL)。元の候補は変更しない。"""
+    urls = {f"{prefix}{i}": c.get("url", "") for i, c in enumerate(candidates, 1)}
+    return [{**c, "url": ref} for c, ref in zip(candidates, urls)], urls
+
+
+def restore_urls(items, urls):
+    """AIが返した記号を元のURLへ戻す。候補に無い値は、偽のリンクにせず空にする。"""
+    for it in items:
+        it["url"] = urls.get(str(it.get("url") or "").strip(), "")
+    if items and not any(it["url"] for it in items):
+        raise ValueError("AIの返事のurlが、どの候補とも一致しませんでした")
+    return items
 
 
 # ---------------- メイン処理 ----------------
@@ -1111,17 +1163,21 @@ def main():
         theme_candidates.append(entry)
 
     # ---- グループA(Gemini担当・失敗時はGroqへフォールバック): news_items, us_news_items ----
+    news_for_llm, news_urls = shorten_urls(news_candidates, "N")
+    us_for_llm, us_urls = shorten_urls(us_candidates, "U")
     group_a_prompt = (
         GROUP_A_INSTRUCTIONS
-        + build_task_block(NEWS_RULES, news_candidates)
-        + build_task_block(US_NEWS_RULES, us_candidates)
+        + build_task_block(NEWS_RULES, news_for_llm)
+        + build_task_block(US_NEWS_RULES, us_for_llm)
     )
     result_a = call_with_fallback("グループA(ニュース系)", "gemini", gemini_key, groq_key, group_a_prompt, GROUP_A_SCHEMA)
 
     # ---- グループB(Groq担当・失敗時はGeminiへフォールバック): movers_items, tech_risk_items, theme_items ----
+    # movers_itemsの出力にurlは無いので、候補のurlは渡さない(渡すと約2,000トークン増える)
+    movers_for_llm = [{k: v for k, v in c.items() if k != "url"} for c in mover_candidates]
     group_b_prompt = (
         GROUP_B_INSTRUCTIONS
-        + build_task_block(MOVERS_RULES, mover_candidates)
+        + build_task_block(MOVERS_RULES, movers_for_llm)
         + build_task_block(TECH_RISK_RULES, tech_candidates)
         + build_task_block(THEME_RULES, theme_candidates)
     )
@@ -1133,7 +1189,8 @@ def main():
         mark_unavailable(root, "us_good_news", "ニュース分析APIで取得できませんでした。")
     else:
         try:
-            items = [it for it in result_a.get("news_items", []) if it.get("title") and it.get("url")]
+            returned = restore_urls(result_a.get("news_items", []), news_urls)
+            items = [it for it in returned if it.get("title") and it.get("url")]
             for it in items:
                 if not it.get("money_flow_type"):
                     it.pop("money_flow_type", None)
@@ -1155,7 +1212,8 @@ def main():
             log(f"ニュース分析結果の反映に失敗しました: {e}")
 
         try:
-            items = [it for it in result_a.get("us_news_items", []) if it.get("headline") and it.get("category")]
+            returned = restore_urls(result_a.get("us_news_items", []), us_urls)
+            items = [it for it in returned if it.get("headline") and it.get("category")]
             # ノイズを削ぎ落とす: baked_in_verdict が判定不能の場合は理由が無ければ外す
             for it in items:
                 if it.get("baked_in_verdict") in (None, "", "判定不能") or not it.get("baked_in_reason"):
