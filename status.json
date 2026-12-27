@@ -1,20 +1,55 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T04:39:26+09:00",
+ "generated_at": "2026-12-28T06:31:28+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "22件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
- "last_good_at": "2026-12-28T04:39:26+09:00",
+ "status_message": "12件のニュースを取得しました。情報源55件のうち8件は取得できませんでした。",
+ "last_good_at": "2026-12-28T06:31:28+09:00",
  "consecutive_failures": 0,
- "news_count": 22,
+ "news_count": 12,
  "fetch_health": {
   "total": 55,
-  "failed": 1,
+  "failed": 8,
   "news_total": 36,
-  "news_failed": 0,
+  "news_failed": 7,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
+   {
+    "name": "長期金利 国債利回り",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "レアアース 希土類 輸出規制 中国",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "ウクライナ ロシア 停戦",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "台湾 中国 安全保障",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "上方修正 業績予想 決算",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "訪日客 インバウンド 消費",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
    {
     "name": "経済産業省",
     "kind": "official",
@@ -24,7 +59,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 8.3,
- "trigger": "schedule",
- "run_number": "1391"
+ "duration_sec": 7.1,
+ "trigger": "workflow_dispatch",
+ "run_number": "1392"
 }
