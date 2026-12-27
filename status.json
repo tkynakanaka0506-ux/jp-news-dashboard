@@ -1,60 +1,20 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T03:31:33+09:00",
- "status": "partial",
- "level": "warn",
- "status_message": "情報源55件のうち9件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2026-12-28T03:31:33+09:00",
+ "generated_at": "2026-12-28T04:39:26+09:00",
+ "status": "updated",
+ "level": "ok",
+ "status_message": "22件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
+ "last_good_at": "2026-12-28T04:39:26+09:00",
  "consecutive_failures": 0,
- "news_count": 18,
+ "news_count": 22,
  "fetch_health": {
   "total": 55,
-  "failed": 9,
+  "failed": 1,
   "news_total": 36,
-  "news_failed": 8,
+  "news_failed": 0,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
-   {
-    "name": "長期金利 国債利回り",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "輸出規制 経済安全保障 半導体",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "エヌビディア 生成AI 決算",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "日本株 東証 株式市場",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "造船 海事 政策 支援 投資",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "米国株 ダウ ナスダック",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "英国政府 産業戦略 投資",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
    {
     "name": "経済産業省",
     "kind": "official",
@@ -64,7 +24,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 9.4,
- "trigger": "workflow_dispatch",
- "run_number": "1390"
+ "duration_sec": 8.3,
+ "trigger": "schedule",
+ "run_number": "1391"
 }
