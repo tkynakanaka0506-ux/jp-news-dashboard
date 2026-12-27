@@ -1,0 +1,34 @@
+name: Timer
+
+# 外部タイマー(cron-job.org)から30分おきに合図を受け、必要なときだけ更新を起動する。
+# 設定のしかたは docs/TIMER.md。合図が来なくても、update.ymlのscheduleはこれまでどおり動く。
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: timer
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WORKFLOW_API: repos/${{ github.repository }}/actions/workflows/update.yml
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: 更新が必要かを判断
+        id: plan
+        run: |
+          latest="$(gh api "$WORKFLOW_API/runs?per_page=1" --jq '.workflow_runs[0].status')"
+          python3 -m newssite.timer "$latest" >> "$GITHUB_OUTPUT"
+      - name: 更新を起動
+        if: steps.plan.outputs.run == 'true'
+        run: gh api -X POST "$WORKFLOW_API/dispatches" -f ref=main -f "inputs[mode]=${{ steps.plan.outputs.mode }}"

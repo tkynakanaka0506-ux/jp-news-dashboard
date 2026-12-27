@@ -68,6 +68,7 @@ newssite/
   statefile.py         状態ファイルの読み書き。「無い」と「壊れている」を区別し、
                         壊れていれば例外で止める（空とみなして上書きしない）。
                         書き込みは一時ファイル経由。状態ファイルは必ずこれを使う
+  timer.py             外部タイマーの合図を受け、更新が必要かを決める（timer.ymlが使う）
   ops_status.py        取得結果から更新の成否を判定（updated/partial/no_news/
                         unavailable と ok/warn/bad）し、status.jsonの中身を作る
   infra_monitor.py     稼働状況のレポート（dev.py monitorが呼ぶ）
@@ -135,7 +136,11 @@ GitHub Actions (`update.yml`) が定期実行され、以下の順でチェッ�
 - 想定トリガー数に対し、実際に発火したのは**約35%のみ**(残り約65%は
   GitHub側で未発火。実行された分は全て成功しており、コード側の問題ではない)
 
-**再発防止: 利用者のWindowsの見張り役で補う(Macは2026-12-26に廃止。戻さない)。**
+**再発防止1: 外部タイマーで補う(パソコンの電源に関係なく動く)。** cron-job.orgが30分おきに
+`timer.yml`へ合図を送り、`newssite/timer.py`が必要と判断したときだけ`update.yml`を起動する。
+設定のしかたは`docs/TIMER.md`。
+
+**再発防止2: 利用者のWindowsの見張り役で補う(Macは2026-12-26に廃止。戻さない)。**
 `jp-stock-dashboard`の`windows/setup.ps1`が、タスク`\StockDashboard\NewsWatchdog`を登録する。
 30分おきに本番の`news.json`の`generated_iso`を見て、予定より遅れていれば`update.yml`を手動起動する
 (基準は同リポジトリの`news_watchdog.mjs`)。ワークフローYAMLのcronを変えてもGitHub側の
