@@ -1,65 +1,20 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T22:31:30+09:00",
- "status": "partial",
- "level": "warn",
- "status_message": "情報源55件のうち10件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2026-12-27T22:31:30+09:00",
+ "generated_at": "2026-12-27T23:27:35+09:00",
+ "status": "updated",
+ "level": "ok",
+ "status_message": "34件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
+ "last_good_at": "2026-12-27T23:27:35+09:00",
  "consecutive_failures": 0,
- "news_count": 33,
+ "news_count": 34,
  "fetch_health": {
   "total": 55,
-  "failed": 10,
+  "failed": 1,
   "news_total": 36,
-  "news_failed": 9,
+  "news_failed": 0,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
-   {
-    "name": "長期金利 国債利回り",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "関税 貿易摩擦 通商",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "輸出規制 経済安全保障 半導体",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "原油価格 OPEC 資源価格",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "半導体 AI 投資 増産",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "経済対策 補正予算 政府",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "訪日客 インバウンド 消費",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "米商務省 輸出規制",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
    {
     "name": "経済産業省",
     "kind": "official",
@@ -69,7 +24,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 7.1,
- "trigger": "workflow_dispatch",
- "run_number": "1387"
+ "duration_sec": 10.3,
+ "trigger": "schedule",
+ "run_number": "1388"
 }
