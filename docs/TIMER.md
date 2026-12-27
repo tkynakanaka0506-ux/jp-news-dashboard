@@ -48,9 +48,9 @@ Headersに次の3つを足す。
 | 結果 | 原因 |
 | --- | --- |
 | 401 | 鍵の写し間違い、期限切れ、`Bearer `の抜け |
-| 403 | `Actions`が Read and write になっていない |
-| 404 | URLの間違い、または鍵の対象リポジトリの間違い |
-| 422 | Request bodyの間違い |
+| 403 | 鍵の`Actions`が Read and write になっていない、または鍵の対象に`jp-news-dashboard`が入っていない。<https://github.com/settings/personal-access-tokens> で直す(鍵の文字は変わらないので、貼り直しは不要) |
+| 404 | Request methodが`GET`のまま、またはURLの間違い |
+| 400・422 | Request bodyの間違い |
 
 ## やめるとき
 
