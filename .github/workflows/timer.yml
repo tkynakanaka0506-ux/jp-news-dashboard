@@ -3,11 +3,15 @@ name: Timer
 # 外部タイマー(cron-job.org)から30分おきに合図を受け、必要なときだけ更新を起動する。
 # 設定のしかたは docs/TIMER.md。合図が来なくても、update.ymlのscheduleはこれまでどおり動く。
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test_notice:
+        description: 株の停止のお知らせを試しに1件送る
+        type: boolean
+        default: false
 
 permissions:
   contents: read
-  actions: write
 
 concurrency:
   group: timer
@@ -15,6 +19,9 @@ concurrency:
 
 jobs:
   check:
+    permissions:
+      contents: read
+      actions: write
     runs-on: ubuntu-latest
     timeout-minutes: 3
     env:
@@ -32,3 +39,44 @@ jobs:
       - name: 更新を起動
         if: steps.plan.outputs.run == 'true'
         run: gh api -X POST "$WORKFLOW_API/dispatches" -f ref=main -f "inputs[mode]=${{ steps.plan.outputs.mode }}"
+
+  # 株ダッシュボード(jp-stock-dashboard)が止まっていたら、Issueを作ってメールで知らせる
+  stock:
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUES_API: repos/${{ github.repository }}/issues
+      TITLE: 株ダッシュボードの更新が止まっています
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: 株の更新が届いているかを確認
+        id: watch
+        env:
+          TEST_NOTICE: ${{ inputs.test_notice }}
+        run: |
+          notice="$(gh api "$ISSUES_API?state=open&per_page=100" --jq "[.[] | select(.user.login == \"github-actions[bot]\" and .title == \"$TITLE\")][0] // empty | \"\(.number) \(.created_at)\"")"
+          echo "number=${notice%% *}" >> "$GITHUB_OUTPUT"
+          python3 -m newssite.stock_watch "${notice#* }" "$TEST_NOTICE" >> "$GITHUB_OUTPUT"
+      - name: お知らせを作る
+        if: steps.watch.outputs.action == 'open'
+        env:
+          OWNER: ${{ github.repository_owner }}
+          NOTE: ${{ inputs.test_notice && '**これは、メールが届くかを確かめるテストです。何もしなくて大丈夫です。**' || '今日の株価の更新が、正午を過ぎても届いていません。' }}
+          UPDATED: ${{ steps.watch.outputs.updated }}
+        run: |
+          body="$(printf '%s\n\n最後の更新: %s\n\n**確かめること**\n1. Windowsのパソコンの電源を入れ、サインインする(スリープも解除する)\n2. そのまま待つ。動いていなかった更新は自動で始まる\n\nすぐに動かすときは、コマンドプロンプトで次の1行を実行する。\n\n```\nschtasks /Run /TN "\\StockDashboard\\Daily"\n```\n\n更新が届くと、このお知らせは自動で閉じる。' "$NOTE" "$UPDATED")"
+          gh api -X POST "$ISSUES_API" -f title="$TITLE" -f body="$body" -f "assignees[]=$OWNER" --jq .html_url
+      - name: お知らせを閉じる
+        if: steps.watch.outputs.action == 'close'
+        env:
+          NUMBER: ${{ steps.watch.outputs.number }}
+          UPDATED: ${{ steps.watch.outputs.updated }}
+        run: |
+          gh api -X POST "$ISSUES_API/$NUMBER/comments" -f body="株価の更新が届きました($UPDATED)。" --jq .html_url
+          gh api -X PATCH "$ISSUES_API/$NUMBER" -f state=closed --jq .state
