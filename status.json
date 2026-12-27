@@ -1,20 +1,30 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T18:23:29+09:00",
+ "generated_at": "2026-12-27T20:31:30+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
- "last_good_at": "2026-12-27T18:23:29+09:00",
+ "status_message": "38件のニュースを取得しました。情報源55件のうち3件は取得できませんでした。",
+ "last_good_at": "2026-12-27T20:31:30+09:00",
  "consecutive_failures": 0,
- "news_count": 40,
+ "news_count": 38,
  "fetch_health": {
   "total": 55,
-  "failed": 1,
+  "failed": 3,
   "news_total": 36,
-  "news_failed": 0,
+  "news_failed": 2,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
+   {
+    "name": "円相場 為替 ドル円",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "造船 海事 政策 支援 投資",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
    {
     "name": "経済産業省",
     "kind": "official",
@@ -24,7 +34,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 11.0,
- "trigger": "schedule",
- "run_number": "1385"
+ "duration_sec": 10.3,
+ "trigger": "workflow_dispatch",
+ "run_number": "1386"
 }
