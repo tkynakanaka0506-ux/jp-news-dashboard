@@ -1,52 +1,62 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T06:31:28+09:00",
- "status": "updated",
- "level": "ok",
- "status_message": "12件のニュースを取得しました。情報源55件のうち8件は取得できませんでした。",
- "last_good_at": "2026-12-28T06:31:28+09:00",
+ "generated_at": "2026-12-28T08:01:30+09:00",
+ "status": "partial",
+ "level": "warn",
+ "status_message": "情報源55件のうち10件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2026-12-28T08:01:30+09:00",
  "consecutive_failures": 0,
- "news_count": 12,
+ "news_count": 14,
  "fetch_health": {
   "total": 55,
-  "failed": 8,
+  "failed": 10,
   "news_total": 36,
-  "news_failed": 7,
+  "news_failed": 9,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "長期金利 国債利回り",
+    "name": "日銀 金融政策 金利",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "レアアース 希土類 輸出規制 中国",
+    "name": "円相場 為替 ドル円",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "ウクライナ ロシア 停戦",
+    "name": "関税 貿易摩擦 通商",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "台湾 中国 安全保障",
+    "name": "輸出規制 経済安全保障 半導体",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
+    "name": "経済対策 補正予算 政府",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "上方修正 業績予想 決算",
+    "name": "経済産業省 発表",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "訪日客 インバウンド 消費",
+    "name": "米エネルギー省 補助金 半導体",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中国政府 産業政策 輸出管理",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "大学 研究開発 実用化 技術",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -59,7 +69,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 7.1,
+ "duration_sec": 9.6,
  "trigger": "workflow_dispatch",
- "run_number": "1392"
+ "run_number": "1393"
 }
