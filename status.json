@@ -1,45 +1,20 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T09:31:28+09:00",
+ "generated_at": "2026-12-28T09:57:16+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "21件のニュースを取得しました。情報源55件のうち6件は取得できませんでした。",
- "last_good_at": "2026-12-28T09:31:28+09:00",
+ "status_message": "28件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
+ "last_good_at": "2026-12-28T09:57:16+09:00",
  "consecutive_failures": 0,
- "news_count": 21,
+ "news_count": 28,
  "fetch_health": {
   "total": 55,
-  "failed": 6,
+  "failed": 1,
   "news_total": 36,
-  "news_failed": 5,
+  "news_failed": 0,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
-   {
-    "name": "日銀 金融政策 金利",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "日経平均 急騰 急落",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "上方修正 業績予想 決算",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "韓国政府 半導体 支援策",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
    {
     "name": "経済産業省",
     "kind": "official",
@@ -49,7 +24,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 10.6,
- "trigger": "workflow_dispatch",
- "run_number": "1396"
+ "duration_sec": 9.7,
+ "trigger": "schedule",
+ "run_number": "1397"
 }
