@@ -1,62 +1,47 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T11:01:34+09:00",
- "status": "partial",
- "level": "warn",
- "status_message": "情報源55件のうち10件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2026-12-28T11:01:34+09:00",
+ "generated_at": "2026-12-28T11:31:45+09:00",
+ "status": "updated",
+ "level": "ok",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち7件は取得できませんでした。",
+ "last_good_at": "2026-12-28T11:31:45+09:00",
  "consecutive_failures": 0,
- "news_count": 30,
+ "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 10,
+  "failed": 7,
   "news_total": 36,
-  "news_failed": 9,
+  "news_failed": 6,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "日銀 金融政策 金利",
+    "name": "長期金利 国債利回り",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "円相場 為替 ドル円",
+    "name": "関税 貿易摩擦 通商",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "輸出規制 経済安全保障 半導体",
+    "name": "エヌビディア 生成AI 決算",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "レアアース 希土類 輸出規制 中国",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "SNS規制 未成年 プラットフォーム訴訟",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "日本株 東証 株式市場",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "経済対策 補正予算 政府",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "米国株 ダウ ナスダック",
+    "name": "米商務省 輸出規制",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
     "name": "米国防総省 調達 契約",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中国政府 産業政策 輸出管理",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -69,7 +54,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 28.9,
+ "duration_sec": 26.8,
  "trigger": "workflow_dispatch",
- "run_number": "1399"
+ "run_number": "1400"
 }
