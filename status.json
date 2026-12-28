@@ -1,22 +1,22 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T14:31:31+09:00",
- "status": "updated",
- "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち6件は取得できませんでした。",
- "last_good_at": "2026-12-28T14:31:31+09:00",
+ "generated_at": "2026-12-28T15:01:54+09:00",
+ "status": "partial",
+ "level": "warn",
+ "status_message": "情報源55件のうち11件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2026-12-28T15:01:54+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 6,
+  "failed": 11,
   "news_total": 36,
-  "news_failed": 5,
+  "news_failed": 10,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "長期金利 国債利回り",
+    "name": "日銀 金融政策 金利",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -26,7 +26,22 @@
     "error": "HTTP 429"
    },
    {
-    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
+    "name": "輸出規制 経済安全保障 半導体",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "レアアース 希土類 輸出規制 中国",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "データセンター投資 GPU調達 AI インフラ",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "上方修正 業績予想 決算",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -36,7 +51,17 @@
     "error": "HTTP 429"
    },
    {
-    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
+    "name": "訪日客 インバウンド 消費",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米商務省 輸出規制",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "大学 研究開発 実用化 技術",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -49,7 +74,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 26.9,
+ "duration_sec": 14.1,
  "trigger": "workflow_dispatch",
- "run_number": "1406"
+ "run_number": "1407"
 }
