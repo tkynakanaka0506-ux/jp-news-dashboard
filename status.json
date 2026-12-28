@@ -1,25 +1,20 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T00:31:11+09:00",
+ "generated_at": "2026-12-29T02:31:09+09:00",
  "status": "partial",
  "level": "warn",
- "status_message": "情報源55件のうち14件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2026-12-29T00:31:11+09:00",
+ "status_message": "情報源55件のうち9件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2026-12-29T02:31:09+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 14,
+  "failed": 9,
   "news_total": 36,
-  "news_failed": 13,
+  "news_failed": 8,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
-   {
-    "name": "日銀 金融政策 金利",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
    {
     "name": "関税 貿易摩擦 通商",
     "kind": "news",
@@ -31,17 +26,7 @@
     "error": "HTTP 429"
    },
    {
-    "name": "レアアース 希土類 輸出規制 中国",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "電力需要 データセンター 原発",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "エヌビディア 生成AI 決算",
+    "name": "ウクライナ ロシア 停戦",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -56,22 +41,12 @@
     "error": "HTTP 429"
    },
    {
+    "name": "経済対策 補正予算 政府",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
     "name": "経済産業省 発表",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "米商務省 輸出規制",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "米エネルギー省 補助金 半導体",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "中国政府 産業政策 輸出管理",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -89,7 +64,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 10.3,
+ "duration_sec": 10.1,
  "trigger": "workflow_dispatch",
- "run_number": "1413"
+ "run_number": "1414"
 }
