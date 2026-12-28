@@ -1,12 +1,12 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T08:33:42+09:00",
+ "generated_at": "2026-12-28T09:03:29+09:00",
  "status": "partial",
  "level": "bad",
  "status_message": "情報源55件のうち37件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
  "last_good_at": "2026-12-28T08:01:30+09:00",
- "consecutive_failures": 1,
- "news_count": 2,
+ "consecutive_failures": 2,
+ "news_count": 3,
  "fetch_health": {
   "total": 55,
   "failed": 37,
@@ -204,7 +204,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 40.3,
+ "duration_sec": 38.0,
  "trigger": "workflow_dispatch",
- "run_number": "1394"
+ "run_number": "1395"
 }

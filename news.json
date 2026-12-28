@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28 08:33",
-  "generated_iso": "2026-12-28T08:33:42+09:00",
+  "generated_at": "2026-12-28 09:03",
+  "generated_iso": "2026-12-28T09:03:29+09:00",
   "status": "partial",
   "level": "bad",
   "fetch_health": {
@@ -262,14 +262,14 @@
     },
     {
       "label": "日経先物",
-      "value": "60,435.00",
-      "change_pct": -0.49,
+      "value": "60,270.00",
+      "change_pct": -0.77,
       "asof": "12/28終値"
     },
     {
       "label": "ドル円",
-      "value": "161.92円",
-      "change_pct": 0.07,
+      "value": "161.91円",
+      "change_pct": 0.06,
       "asof": "12/28終値"
     },
     {
@@ -319,8 +319,90 @@
       "themes": [],
       "theme_ids": [],
       "transmission_chain": null,
-      "summary": "新潟県阿賀町での高病原性鳥インフルエンザに関する移動制限が解除された。",
-      "impact_comment": "鳥インフルエンザの移動制限解除は畜産業や関連食品企業の供給リスクが低減する可能性があるが、対象銘柄が限定的である。",
+      "summary": "農林水産省が新潟県阿賀町での高病原性鳥インフルエンザ（国内5例目）に係る移動制限解除を発表した。",
+      "impact_comment": "家畜・食肉関連の供給リスクが緩和される可能性があるため、食品関連銘柄への関心がやや高まることが想定される。",
+      "impacts": [
+        {
+          "code": "2502",
+          "name": "アサヒグループホールディングス",
+          "sector": "食品",
+          "direction": "watch",
+          "direction_label": "注目",
+          "strength": "中",
+          "reason": "食品メーカーは家畜供給リスクの変化を意識しやすい",
+          "theme": "AI判定",
+          "origin": "llm"
+        },
+        {
+          "code": "2503",
+          "name": "キリンホールディングス",
+          "sector": "食品",
+          "direction": "watch",
+          "direction_label": "注目",
+          "strength": "中",
+          "reason": "同様に食品業界全体で供給リスクの緩和が注目される",
+          "theme": "AI判定",
+          "origin": "llm"
+        },
+        {
+          "code": "2914",
+          "name": "日本たばこ産業",
+          "sector": "食品",
+          "direction": "watch",
+          "direction_label": "注目",
+          "strength": "中",
+          "reason": "食料関連のディフェンシブ銘柄として影響が意識される可能性",
+          "theme": "AI判定",
+          "origin": "llm"
+        }
+      ],
+      "related": [],
+      "emergence_stage": null,
+      "emergence_stage_label": "",
+      "emergence_signal_labels": [],
+      "emergence_event_count": 0,
+      "emergence_source_count": 0,
+      "emergence_actor_type_count": 0,
+      "emergence_actor_type_labels": [],
+      "emergence_actor_type_breakdown": [],
+      "emergence_region_count": 0,
+      "emergence_regions": [],
+      "emergence_origin_regions": [],
+      "emergence_first_seen": null,
+      "emergence_window_counts": {},
+      "emergence_timeline": [],
+      "emergence_milestones": [],
+      "emergence_diagnosis": {},
+      "emergence_growth": {}
+    },
+    {
+      "id": "c3f2859b7483",
+      "title": "採用情報（期間業務職員（保険局）募集情報）",
+      "url": "https://www.mhlw.go.jp/stf/kouseiroudoushou/saiyou/hijoukin/hj-hokenkyoku02.html",
+      "source": "厚生労働省",
+      "source_tier": "primary",
+      "source_tier_label": "一次情報",
+      "published_at": "2026-12-28 09:00",
+      "published_ts": 1798416000.0,
+      "category": "japan",
+      "category_label": "日本経済・政治",
+      "category_emoji": "🗾",
+      "importance": 1,
+      "importance_reason": "一般的な市況ニュース",
+      "future_signal": false,
+      "policy_maturity": null,
+      "policy_maturity_label": null,
+      "news_novelty": "high",
+      "news_novelty_label": "新規",
+      "policy_event_id": null,
+      "policy_event_is_update": null,
+      "policy_event_first_seen": null,
+      "policy_event_state": null,
+      "themes": [],
+      "theme_ids": [],
+      "transmission_chain": null,
+      "summary": "厚生労働省が期間業務職員（保険局）の募集情報を掲載した。",
+      "impact_comment": "官公庁の採用情報は公共部門への関心を高める可能性があるが、直接的な企業業績への影響は限定的と考えられる。",
       "impacts": [],
       "related": [],
       "emergence_stage": null,
@@ -367,8 +449,8 @@
       "themes": [],
       "theme_ids": [],
       "transmission_chain": null,
-      "summary": "大臣官房会計課が非常勤職員を採用する情報を公表した。",
-      "impact_comment": "官庁の人員採用情報は政府関連サービスの需給感に影響する可能性があるが、直接的な企業業績への影響は限定的と考えられる。",
+      "summary": "総務省が大臣官房会計課の非常勤職員採用情報を公表した。",
+      "impact_comment": "行政職員の採用は財務・会計関連の政策実務に関わるが、株式市場全体への直接的なインパクトは小さいと見られる。",
       "impacts": [],
       "related": [],
       "emergence_stage": null,
@@ -390,7 +472,65 @@
       "emergence_growth": {}
     }
   ],
-  "stock_ranking": [],
+  "stock_ranking": [
+    {
+      "code": "2502",
+      "name": "アサヒグループホールディングス",
+      "sector": "食品",
+      "positive": 0,
+      "negative": 0,
+      "watch": 1,
+      "score": 0,
+      "news": [
+        {
+          "title": "新潟県阿賀町で発生した高病原性鳥インフルエンザ（国内5例目）に係る移動制限の解除について",
+          "url": "https://www.maff.go.jp/j/press/syouan/douei/261227.html",
+          "direction": "watch",
+          "reason": "食品メーカーは家畜供給リスクの変化を意識しやすい",
+          "importance": 2
+        }
+      ],
+      "mentions": 1
+    },
+    {
+      "code": "2503",
+      "name": "キリンホールディングス",
+      "sector": "食品",
+      "positive": 0,
+      "negative": 0,
+      "watch": 1,
+      "score": 0,
+      "news": [
+        {
+          "title": "新潟県阿賀町で発生した高病原性鳥インフルエンザ（国内5例目）に係る移動制限の解除について",
+          "url": "https://www.maff.go.jp/j/press/syouan/douei/261227.html",
+          "direction": "watch",
+          "reason": "同様に食品業界全体で供給リスクの緩和が注目される",
+          "importance": 2
+        }
+      ],
+      "mentions": 1
+    },
+    {
+      "code": "2914",
+      "name": "日本たばこ産業",
+      "sector": "食品",
+      "positive": 0,
+      "negative": 0,
+      "watch": 1,
+      "score": 0,
+      "news": [
+        {
+          "title": "新潟県阿賀町で発生した高病原性鳥インフルエンザ（国内5例目）に係る移動制限の解除について",
+          "url": "https://www.maff.go.jp/j/press/syouan/douei/261227.html",
+          "direction": "watch",
+          "reason": "食料関連のディフェンシブ銘柄として影響が意識される可能性",
+          "importance": 2
+        }
+      ],
+      "mentions": 1
+    }
+  ],
   "clusters": [],
   "verification_status": {
     "phase": "ready_for_backtest",
@@ -411,11 +551,11 @@
       "accumulating": "2026-09-21",
       "ready_for_backtest": "2026-10-20"
     },
-    "last_computed_at": "2026-12-28T08:34:23+09:00"
+    "last_computed_at": "2026-12-28T09:04:07+09:00"
   },
   "counts": {
-    "news": 2,
+    "news": 3,
     "high_importance": 0,
-    "stocks": 0
+    "stocks": 3
   }
 }
