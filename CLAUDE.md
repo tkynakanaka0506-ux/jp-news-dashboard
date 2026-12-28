@@ -69,7 +69,7 @@ newssite/
                         壊れていれば例外で止める（空とみなして上書きしない）。
                         書き込みは一時ファイル経由。状態ファイルは必ずこれを使う
   timer.py             外部タイマーの合図を受け、更新が必要かを決める（timer.ymlが使う）
-  stock_watch.py       株ダッシュボードが平日の正午まで更新されなければ、timer.ymlがIssueを作って
+  stock_watch.py       株ダッシュボードが平日の夜9時まで更新されなければ、timer.ymlがIssueを作って
                         メールで知らせる（更新が戻ると自動で閉じる）
   ops_status.py        取得結果から更新の成否を判定（updated/partial/no_news/
                         unavailable と ok/warn/bad）し、status.jsonの中身を作る

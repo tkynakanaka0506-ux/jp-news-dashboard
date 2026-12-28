@@ -3,7 +3,8 @@
 """株ダッシュボードの更新が止まっていないかを見る(.github/workflows/timer.ymlが使う)。
 
 株の更新は利用者のWindowsが行うため、電源が切れていると何も知らせずに止まる。
-平日の正午を過ぎてもその日の更新が届かなければIssueを作り、GitHubからメールで知らせる。
+平日の夜9時を過ぎてもその日の更新が届かなければIssueを作り、GitHubからメールで知らせる。
+(正午だと、夜にパソコンをつける日は毎回届いてしまうため、2026-12-28に利用者の希望で変更)
 知らせるのは1回だけ。更新が戻ったら閉じる。
 
   python3 -m newssite.stock_watch <開いているお知らせの作成時刻> <test>  →  action=open/close/none を出力
@@ -14,6 +15,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 JST = timezone(timedelta(hours=9))
+NOTICE_HOUR = 21
 PAGE_URL = "https://tkynakanaka0506-ux.github.io/jp-stock-dashboard/"
 
 
@@ -31,9 +33,9 @@ def decide(now, updated, notice_created=None):
     if notice_created:
         return "close" if updated > notice_created else "none"
     day_off = now.weekday() >= 5 or (now.month, now.day) in {(12, 31), (1, 1), (1, 2), (1, 3)}
-    if day_off or now.hour < 12 or updated.date() >= now.date():
-        return "none"
-    return "open"
+    # 深夜に届いた前の日の分を、今日の分と数えない(今日の更新は朝7時から)
+    arrived = updated >= now.replace(hour=7, minute=0, second=0, microsecond=0)
+    return "none" if day_off or now.hour < NOTICE_HOUR or arrived else "open"
 
 
 def main():

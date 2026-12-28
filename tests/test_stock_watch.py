@@ -17,14 +17,18 @@ def at(text):
 
 
 class StockWatchTest(unittest.TestCase):
-    def test_tells_when_nothing_arrived_by_noon_on_a_weekday(self):
+    def test_tells_when_nothing_arrived_by_nine_pm_on_a_weekday(self):
         old = at("2026-12-25T15:50:00")
-        self.assertEqual(decide(at("2026-12-28T12:00:30"), old), "open")
-        self.assertEqual(decide(at("2026-12-28T11:30:00"), old), "none")
-        self.assertEqual(decide(at("2026-12-28T12:00:30"), at("2026-12-28T09:10:00")), "none")
+        self.assertEqual(decide(at("2026-12-28T21:00:30"), old), "open")
+        self.assertEqual(decide(at("2026-12-28T12:00:30"), old), "none")
+        self.assertEqual(decide(at("2026-12-28T20:30:00"), old), "none")
+        self.assertEqual(decide(at("2026-12-28T21:00:30"), at("2026-12-28T09:10:00")), "none")
+
+    def test_yesterdays_data_arriving_after_midnight_is_not_todays(self):
+        self.assertEqual(decide(at("2026-12-29T21:00:30"), at("2026-12-29T00:40:00")), "open")
 
     def test_stays_quiet_on_weekends_and_new_year(self):
-        for now in ("2026-12-27T13:00:00", "2026-12-31T13:00:00", "2027-01-01T13:00:00"):
+        for now in ("2026-12-27T21:30:00", "2026-12-31T21:30:00", "2027-01-01T21:30:00"):
             self.assertEqual(decide(at(now), at("2026-12-16T21:16:59")), "none", now)
 
     def test_one_notice_until_the_update_returns(self):
