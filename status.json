@@ -1,199 +1,44 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T09:03:29+09:00",
- "status": "partial",
- "level": "bad",
- "status_message": "情報源55件のうち37件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2026-12-28T08:01:30+09:00",
- "consecutive_failures": 2,
- "news_count": 3,
+ "generated_at": "2026-12-28T09:31:28+09:00",
+ "status": "updated",
+ "level": "ok",
+ "status_message": "21件のニュースを取得しました。情報源55件のうち6件は取得できませんでした。",
+ "last_good_at": "2026-12-28T09:31:28+09:00",
+ "consecutive_failures": 0,
+ "news_count": 21,
  "fetch_health": {
   "total": 55,
-  "failed": 37,
+  "failed": 6,
   "news_total": 36,
-  "news_failed": 36,
+  "news_failed": 5,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
     "name": "日銀 金融政策 金利",
     "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "FRB FOMC 利上げ 利下げ",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "長期金利 国債利回り",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "円相場 為替 ドル円",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "為替介入 円安 円高",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "関税 貿易摩擦 通商",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "輸出規制 経済安全保障 半導体",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "レアアース 希土類 輸出規制 中国",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "中東情勢 原油 イスラエル イラン",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "ウクライナ ロシア 停戦",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "台湾 中国 安全保障",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "原油価格 OPEC 資源価格",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "電力需要 データセンター 原発",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "半導体 AI 投資 増産",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "エヌビディア 生成AI 決算",
-    "kind": "news",
-    "error": "HTTP 503"
+    "error": "HTTP 429"
    },
    {
     "name": "Meta Microsoft Amazon Google 設備投資 Capex",
     "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "データセンター投資 GPU調達 AI インフラ",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "SNS規制 未成年 プラットフォーム訴訟",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "日本株 東証 株式市場",
-    "kind": "news",
-    "error": "HTTP 503"
+    "error": "HTTP 429"
    },
    {
     "name": "日経平均 急騰 急落",
     "kind": "news",
-    "error": "HTTP 503"
+    "error": "HTTP 429"
    },
    {
     "name": "上方修正 業績予想 決算",
     "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "自社株買い 増配 TOB 買収",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "経済対策 補正予算 政府",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "造船 海事 政策 支援 投資",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "経済産業省 発表",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "訪日客 インバウンド 消費",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "米国株 ダウ ナスダック",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "米商務省 輸出規制",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "米エネルギー省 補助金 半導体",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "米国防総省 調達 契約",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "欧州委員会 規制 産業政策",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "英国政府 産業戦略 投資",
-    "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "中国政府 産業政策 輸出管理",
-    "kind": "news",
-    "error": "HTTP 503"
+    "error": "HTTP 429"
    },
    {
     "name": "韓国政府 半導体 支援策",
     "kind": "news",
-    "error": "HTTP 503"
-   },
-   {
-    "name": "大学 研究開発 実用化 技術",
-    "kind": "news",
-    "error": "HTTP 503"
+    "error": "HTTP 429"
    },
    {
     "name": "経済産業省",
@@ -204,7 +49,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 38.0,
+ "duration_sec": 10.6,
  "trigger": "workflow_dispatch",
- "run_number": "1395"
+ "run_number": "1396"
 }
