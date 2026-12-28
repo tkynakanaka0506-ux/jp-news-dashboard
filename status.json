@@ -1,27 +1,82 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T22:30:56+09:00",
- "status": "updated",
- "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち3件は取得できませんでした。",
- "last_good_at": "2026-12-28T22:30:56+09:00",
+ "generated_at": "2026-12-29T00:31:11+09:00",
+ "status": "partial",
+ "level": "warn",
+ "status_message": "情報源55件のうち14件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2026-12-29T00:31:11+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 3,
+  "failed": 14,
   "news_total": 36,
-  "news_failed": 2,
+  "news_failed": 13,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
+   {
+    "name": "日銀 金融政策 金利",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "関税 貿易摩擦 通商",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
    {
     "name": "輸出規制 経済安全保障 半導体",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "欧州委員会 規制 産業政策",
+    "name": "レアアース 希土類 輸出規制 中国",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "電力需要 データセンター 原発",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "エヌビディア 生成AI 決算",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "上方修正 業績予想 決算",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "経済産業省 発表",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米商務省 輸出規制",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米エネルギー省 補助金 半導体",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中国政府 産業政策 輸出管理",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "韓国政府 半導体 支援策",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -34,7 +89,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 10.8,
+ "duration_sec": 10.3,
  "trigger": "workflow_dispatch",
- "run_number": "1412"
+ "run_number": "1413"
 }
