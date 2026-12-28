@@ -67,7 +67,7 @@ jobs:
         if: steps.watch.outputs.action == 'open'
         env:
           OWNER: ${{ github.repository_owner }}
-          NOTE: ${{ inputs.test_notice && '**これは、メールが届くかを確かめるテストです。何もしなくて大丈夫です。**' || '今日の株価の更新が、正午を過ぎても届いていません。' }}
+          NOTE: ${{ inputs.test_notice && '**これは、メールが届くかを確かめるテストです。何もしなくて大丈夫です。**' || '今日の株価の更新が、夜9時を過ぎても届いていません。今からパソコンをつければ、今日の分を補えます。' }}
           UPDATED: ${{ steps.watch.outputs.updated }}
         run: |
           body="$(printf '%s\n\n最後の更新: %s\n\n**確かめること**\n1. Windowsのパソコンの電源を入れ、サインインする(スリープも解除する)\n2. そのまま待つ。動いていなかった更新は自動で始まる\n\nすぐに動かすときは、コマンドプロンプトで次の1行を実行する。\n\n```\nschtasks /Run /TN "\\StockDashboard\\Daily"\n```\n\n更新が届くと、このお知らせは自動で閉じる。' "$NOTE" "$UPDATED")"
