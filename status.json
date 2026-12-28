@@ -1,60 +1,20 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T02:31:09+09:00",
- "status": "partial",
- "level": "warn",
- "status_message": "情報源55件のうち9件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2026-12-29T02:31:09+09:00",
+ "generated_at": "2026-12-29T02:40:48+09:00",
+ "status": "updated",
+ "level": "ok",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
+ "last_good_at": "2026-12-29T02:40:48+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 9,
+  "failed": 1,
   "news_total": 36,
-  "news_failed": 8,
+  "news_failed": 0,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
-   {
-    "name": "関税 貿易摩擦 通商",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "輸出規制 経済安全保障 半導体",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "ウクライナ ロシア 停戦",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "上方修正 業績予想 決算",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "経済対策 補正予算 政府",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "経済産業省 発表",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "韓国政府 半導体 支援策",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
    {
     "name": "経済産業省",
     "kind": "official",
@@ -64,7 +24,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 10.1,
- "trigger": "workflow_dispatch",
- "run_number": "1414"
+ "duration_sec": 27.7,
+ "trigger": "schedule",
+ "run_number": "1415"
 }
