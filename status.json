@@ -1,42 +1,42 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T15:31:42+09:00",
+ "generated_at": "2026-12-28T17:31:05+09:00",
  "status": "partial",
  "level": "warn",
- "status_message": "情報源55件のうち10件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2026-12-28T15:31:42+09:00",
+ "status_message": "情報源55件のうち13件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2026-12-28T17:31:05+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 10,
+  "failed": 13,
   "news_total": 36,
-  "news_failed": 9,
+  "news_failed": 12,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "日銀 金融政策 金利",
+    "name": "円相場 為替 ドル円",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "FRB FOMC 利上げ 利下げ",
+    "name": "輸出規制 経済安全保障 半導体",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "長期金利 国債利回り",
+    "name": "中東情勢 原油 イスラエル イラン",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "レアアース 希土類 輸出規制 中国",
+    "name": "ウクライナ ロシア 停戦",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "台湾 中国 安全保障",
+    "name": "日経平均 急騰 急落",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -46,17 +46,32 @@
     "error": "HTTP 429"
    },
    {
-    "name": "経済産業省 発表",
+    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "米商務省 輸出規制",
+    "name": "訪日客 インバウンド 消費",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
     "name": "米エネルギー省 補助金 半導体",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米国防総省 調達 契約",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "欧州委員会 規制 産業政策",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中国政府 産業政策 輸出管理",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -69,7 +84,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 8.7,
+ "duration_sec": 11.3,
  "trigger": "workflow_dispatch",
- "run_number": "1408"
+ "run_number": "1409"
 }
