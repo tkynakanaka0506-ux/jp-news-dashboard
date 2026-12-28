@@ -1,47 +1,32 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T11:31:45+09:00",
+ "generated_at": "2026-12-28T11:47:03+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち7件は取得できませんでした。",
- "last_good_at": "2026-12-28T11:31:45+09:00",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち4件は取得できませんでした。",
+ "last_good_at": "2026-12-28T11:47:03+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 7,
+  "failed": 4,
   "news_total": 36,
-  "news_failed": 6,
+  "news_failed": 3,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "長期金利 国債利回り",
+    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "関税 貿易摩擦 通商",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "エヌビディア 生成AI 決算",
+    "name": "データセンター投資 GPU調達 AI インフラ",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
     "name": "米商務省 輸出規制",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "米国防総省 調達 契約",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "中国政府 産業政策 輸出管理",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -53,8 +38,8 @@
   ]
  },
  "market_status": "ok",
- "llm_status": "applied",
- "duration_sec": 26.8,
- "trigger": "workflow_dispatch",
- "run_number": "1400"
+ "llm_status": "failed",
+ "duration_sec": 22.6,
+ "trigger": "schedule",
+ "run_number": "1401"
 }
