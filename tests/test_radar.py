@@ -174,6 +174,11 @@ class PublishTest(unittest.TestCase):
         self.assertIn("をもとに", page)
         self.assertNotRegex(page, r"innerHTML|insertAdjacentHTML|document\.write")
 
+    def test_page_does_not_show_impossible_ratio_as_fact(self):
+        # 実例(2026-12-28): 書類の比率が314.55%。提出者の記入がおかしい値を、そのまま大きく出していた
+        page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
+        self.assertIn("d.ratio>100||d.before>100", page)
+
     def test_workflow_does_not_force_push_or_publish_from_a_pr(self):
         yml = (ROOT / ".github/workflows/radar.yml").read_text(encoding="utf-8")
         self.assertNotRegex(yml, r"push[^\n]*(--force|-f\b)")

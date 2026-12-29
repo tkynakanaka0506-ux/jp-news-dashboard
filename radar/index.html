@@ -105,7 +105,8 @@ function body(i,box){
  const d=i.detail||{};
  if(i.cat==='holders'){
   box.append(el('p','sub',i.filer));
-  if(d.ratio!=null){
+  if(d.ratio>100||d.before>100)box.append(el('p','sub','比率が100%を超える値で書かれています。書類で確かめてください。'));
+  else if(d.ratio!=null){
    const r=el('p','ratio',pct(d.ratio));
    if(d.before!=null){const x=d.ratio-d.before;r.append(' ',el('small','',`前回 ${pct(d.before)}（${x>0?'+':x<0?'−':'±'}${Math.abs(x).toFixed(2)}）`))}
    const bar=el('div','bar'),fill=el('i');fill.style.width=Math.min(d.ratio,100)+'%';bar.append(fill);
@@ -117,7 +118,7 @@ function body(i,box){
   if(d.reason)box.append(el('p','sub',d.reason));
  }else if(i.cat==='results'){
   const rows=[['売上など',d.sales],['営業利益',d.operating],['純利益',d.profit]].filter(r=>r[1]);
-  box.append(el('p','sub',`${i.title.split('－')[0].split('-')[0].trim()}${i.period?`（${+i.period.slice(0,4)}年${+i.period.slice(5,7)}月まで${d.basis?'・'+d.basis:''}）`:''}`));
+  box.append(el('p','sub',`${i.title.split('－')[0].split('-')[0].trim()}${i.period?`（${+i.period.slice(0,4)}年${+i.period.slice(5,7)}月${i.title.includes('半期')?'期の前半':'まで'}${d.basis?'・'+d.basis:''}）`:''}`));
   if(rows.length){const t=el('table');for(const[n,v]of rows){const r=el('tr');const h=el('th','',n);h.scope='row';r.append(h,el('td','',yen(v[0])),el('td','',change(v)));t.append(r)}box.append(t)}
  }else box.append(el('p','sub',i.title.replace(/\(法24条.*?\)/,'')));
  if(i.state==='wait')box.append(el('p','sub','中身を読み取り中です'));
