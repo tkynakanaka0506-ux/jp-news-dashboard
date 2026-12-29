@@ -24,3 +24,17 @@ v/bin/python design/corridor_composite.py design/out assets sp
 照明シートは、照明9系統を白黒で3x3に並べた1枚。ページ側（`newssite/render.py` の `HERO_JS`）が
 系統ごとに倍率を掛けて足し合わせる。倍率がすべて1なら完成状態の画像と一致する。
 明るさの記録方法（6倍・2.8乗）と仕上げの式（`tone`）は、作る側と表示する側で同じにすること。
+
+# 開示レーダーの計器
+
+`radar/core.webp`（金属とガラスの本体）と `radar/core-lights.webp`（灯りが金属に回った分だけの型。
+色は `radar/index.html` の CSS で付ける）の作り方。上と同じ準備をしてから使う。
+
+```bash
+mkdir -p design/out
+v/bin/python design/radar_core.py design/out 960 90
+v/bin/python design/radar_core_web.py design/out radar
+```
+
+寸法の1は、画面の円（SVGの±200）の100にあたる。輪は1.72、点は0.78〜1.33の位置に重なるので、
+形を変えたら `radar/index.html` の `ring(172,…)` と点の半径も合わせる。
