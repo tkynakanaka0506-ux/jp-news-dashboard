@@ -79,14 +79,22 @@ h1{margin:0;font-size:27px;font-weight:900;line-height:1.25;letter-spacing:.04em
 .back{animation-direction:reverse}
 .rest .spin{animation-play-state:paused}
 @keyframes spin{to{transform:rotate(1turn)}}
-.arc{stroke-width:11;stroke:var(--c);filter:drop-shadow(0 0 5px var(--c));transition:stroke-dashoffset var(--slow) var(--ease)}
-.blip{fill:var(--c)}
+.arc{stroke-width:11;stroke:var(--c);filter:drop-shadow(0 0 5px var(--c));transition:stroke-dasharray var(--slow) var(--ease),transform var(--slow) var(--ease)}
+/* 点は「回転→外へ」の順に置くので、動かすと渦を描いて並び替わる */
+.blip{fill:var(--c);transition:transform var(--slow) var(--ease) var(--d,0s),opacity var(--base)}
+.aim{stroke:#fff;stroke-width:1.6;opacity:0;transition:opacity var(--fast),transform var(--fast) var(--ease)}
+.dial.hit{cursor:pointer}.hit .aim{opacity:1}
+/* カーソルの向きに輪だけがわずかに寄って奥行きを出す。数字と点は動かさない */
+.dial .spin:not(.sweep){translate:calc(var(--px,0)*7px) calc(var(--py,0)*7px);transition:translate .5s var(--ease)}
+.dial .back{translate:calc(var(--px,0)*-5px) calc(var(--py,0)*-5px)!important}
 .hub{display:grid;place-content:center;text-align:center}
 .hub>div{width:116px;height:116px;border-radius:50%;display:grid;place-content:center;background:#050f1e;border:1px solid var(--edge);box-shadow:0 0 24px rgba(56,217,255,.35)}
-.hub b{font:400 38px/1 var(--mono);text-shadow:0 0 16px var(--cyan)}
+.hub b{font:400 38px/1 var(--mono);text-shadow:0 0 16px var(--c)}
+.hub[data-c] span{color:var(--c)}.hub{pointer-events:none}
 .hub span{font-size:14px;color:var(--dim)}
 .cbot{display:block;text-align:center}
-.cbot em{display:block;font:400 14px/1.5 "Zen Kaku Gothic New",sans-serif}
+.hit+.cbot em{color:var(--ink);font-weight:700}
+.cbot em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 14px/1.5 "Zen Kaku Gothic New",sans-serif}
 
 /* 光る目盛りの棒。中身をscaleXで伸ばすだけなので軽い */
 .seg{position:relative;display:block;height:10px;background:rgba(110,190,230,.16);
@@ -173,7 +181,7 @@ nav{display:none}
   <div class="core hud">
     <div class="ctop"><b>RADAR CORE</b><span class="status" id="status">SYNCING</span></div>
     <div class="dial" id="dial" aria-hidden="true"></div>
-    <p class="cbot"><span id="stamp" aria-live="polite">読み込んでいます…</span><em>点は直近の提出日の書類。外側ほど新しい</em></p>
+    <p class="cbot"><span id="stamp" aria-live="polite">読み込んでいます…</span><em id="aim">点は直近の提出日の書類。外側ほど新しい</em></p>
   </div>
 </div>
 <nav id="tabs" aria-label="分類"></nav>
@@ -225,10 +233,10 @@ const VIEWS={
 
 // 動きは「出てくるとき」だけ。出たあとの会社名・数字・文は動かさない
 function rise(nodes,start=0){if(calm.matches)return;nodes.slice(0,12).forEach((n,k)=>n.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,delay:start+k*45,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
-function count(node,to){ // 数え上げるのは件数だけ。金額・比率・株数は、途中の値を本当の値と見間違えるので動かさない
+function count(node,to,ms=900){ // 数え上げるのは件数だけ。金額・比率・株数は、途中の値を本当の値と見間違えるので動かさない
  if(calm.matches||document.hidden){node.textContent=to.toLocaleString('ja-JP');return}
- const from=+(node.dataset.n||0),t0=performance.now();node.dataset.n=to;
- const step=t=>{if(+node.dataset.n!==to)return;const p=Math.min(1,(t-t0)/900),e=1-(1-p)**3;node.textContent=Math.round(from+(to-from)*e).toLocaleString('ja-JP');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+ const from=+node.textContent.replace(/,/g,''),t0=performance.now();node.dataset.n=to;
+ const step=t=>{if(+node.dataset.n!==to)return;const p=Math.min(1,(t-t0)/ms),e=1-(1-p)**3;node.textContent=Math.round(from+(to-from)*e).toLocaleString('ja-JP');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function seg(value){const b=el('span','seg'),i=el('i');i.style.setProperty('--v',Math.max(0,Math.min(value,100))/100);b.append(i);b.setAttribute('aria-hidden','true');return b}
 function meter(value,mark){const box=el('div','gaugebar');box.append(seg(value));
  if(mark!=null){const m=el('b');m.style.left=`calc(${Math.min(mark,100)}% - 1px)`;box.append(m)}
@@ -329,7 +337,7 @@ function draw(only,move){
 function grow(box,wait){if(calm.matches)return;box.classList.add('pre');void box.offsetWidth;setTimeout(()=>box.classList.remove('pre'),wait)}
 function tab(c,move){for(const[k]of CATS){$(k).classList.toggle('on',k===c);$('tab-'+k).setAttribute('aria-pressed',k===c)}if(move&&data){rise([...$(c+'-list').children]);grow($(c+'-list'),60)}}
 const phone=matchMedia('(max-width:719px)');
-function go(c){tab(c,phone.matches);history.replaceState(null,'','#'+c);
+function go(c){tab(c,phone.matches);if(phone.matches)focus(c);history.replaceState(null,'','#'+c);
  const top=$(c).getBoundingClientRect().top;if(phone.matches?top<0:true)$(c).scrollIntoView({behavior:calm.matches||phone.matches?'auto':'smooth'})}
 function choose(c,what,label,options){const s=el('select');s.id=`${c}-${what}`;s.setAttribute('aria-label',label);s.append(...options.map(v=>new Option(v[0])));s.onchange=()=>{delete shown[c];draw(c,true)};return s}
 for(const[c,name,short,note]of CATS){
@@ -358,25 +366,54 @@ const NS='http://www.w3.org/2000/svg';
 function svg(cls,parts,t){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-200 -200 400 400');s.setAttribute('class',cls);if(t)s.style.setProperty('--t',t);
  for(const[tag,a]of parts){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);s.append(e)}return s}
 const ring=(r,stroke,width,dash)=>['circle',{r,stroke,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})}];
+let dots=[],mode=null,near=null;
 function core(){
- const box=$('dial'),total=data.items.length,deg=n=>n*Math.PI/180,gap=4;
- const arcs=[],dots=[];let at=-90;
- for(const[c]of CATS){
-  const all=data.items.filter(i=>i.cat===c),size=total?all.length/total*360:0,len=Math.max(0,size-gap),r=158,L=2*Math.PI*r*len/360,a=deg(at+gap/2),b=deg(at+gap/2+len);
-  if(len>0)arcs.push(['path',{class:'arc','data-c':c,'data-len':L,d:`M${r*Math.cos(a)} ${r*Math.sin(a)}A${r} ${r} 0 ${len>180?1:0} 1 ${r*Math.cos(b)} ${r*Math.sin(b)}`,'stroke-dasharray':`${L} 1200`,'stroke-dashoffset':first&&!calm.matches?L:0}]);
-  // 直近の提出日の書類を点にする。半径は提出時刻(9時=内側、18時=外側)、角度は重ならないように散らすだけで意味はない
-  const last=all.length?all[0].at.slice(0,10):'',today=all.filter(i=>i.at.startsWith(last)).slice(0,90);
-  today.forEach((i,k)=>{const h=+i.at.slice(11,13)+i.at.slice(14,16)/60,q=70+Math.max(0,Math.min(1,(h-9)/9))*62,w=deg(at+gap/2+len*(.04+.92*((k*.618034+.5)%1)));dots.push(['circle',{class:'blip','data-c':c,r:2.6,cx:q*Math.cos(w),cy:q*Math.sin(w)}])});
-  at+=size}
+ const box=$('dial');
  if(!box.firstChild){
   const sweep=el('div','sweep spin');sweep.style.setProperty('--t','7s');
   const hub=el('div','hub'),mid=el('div');mid.append(el('b','','0'),el('span','','件'));hub.append(mid);
   box.append(svg('',[ring(196,'rgba(56,217,255,.35)',1),ring(140,'rgba(56,217,255,.4)',1),ring(105,'rgba(56,217,255,.22)',1),ring(72,'rgba(56,217,255,.22)',1),['path',{d:'M-140 0H140M0-140V140',stroke:'rgba(56,217,255,.16)'}]]),
    svg('spin',[ring(188,'rgba(56,217,255,.6)',9,'1.5 8.34'),ring(178,'#38d9ff',2,'90 283')],'80s'),
    svg('spin back',[ring(147,'rgba(56,217,255,.55)',2,'46 108'),ring(147,'#c9f6ff',4,'6 456')],'46s'),sweep,svg('fixed',[]),hub)}
- const now=svg('fixed',[...arcs,...dots]);box.querySelector('.fixed').replaceWith(now);
- count(box.querySelector('.hub b'),total);
- if(first)setTimeout(()=>now.querySelectorAll('.arc').forEach(a=>a.setAttribute('stroke-dashoffset',0)),260)}
+ dots=[];
+ for(const[c]of CATS){ // 直近の提出日の書類を点にする。半径は提出時刻(9時=内側、18時=外側)
+  const all=data.items.filter(i=>i.cat===c),last=all.length?all[0].at.slice(0,10):'';
+  all.filter(i=>i.at.startsWith(last)).slice(0,90).forEach((i,k)=>{const h=+i.at.slice(11,13)+i.at.slice(14,16)/60;dots.push({i,c,q:78+Math.max(0,Math.min(1,(h-9)/9))*55,u:.04+.92*((k*.618034+.5)%1),d:k%12*.02})})}
+ const now=svg('fixed',[...CATS.map(([c])=>['circle',{class:'arc','data-c':c,r:158,pathLength:360,'stroke-dasharray':'0 360',style:'transform:rotate(-90deg)'}]),
+  ...dots.map(o=>['circle',{class:'blip','data-c':o.c,r:2.6,style:`--d:${o.d}s;transform:rotate(-330deg) translateX(40px) scale(0)`}]),['circle',{class:'aim',r:8}]]);
+ box.querySelector('.fixed').replaceWith(now);dots.forEach((o,k)=>o.e=now.querySelectorAll('.blip')[k]);
+ void now.getBoundingClientRect();aim(null);
+ if(first&&!calm.matches)setTimeout(place,260);else place()}
+// 輪と点を並べる。分類を選ぶと、その分類だけが円いっぱいに広がる。角度は点が重ならないように散らすだけで意味はない
+function place(){
+ const box=$('dial'),size={},from={},gap=4;let at=-90;
+ for(const[c]of CATS){const n=data.items.filter(i=>i.cat===c).length;size[c]=mode?(c===mode?360:0):data.items.length?n/data.items.length*360:0;from[c]=at+gap/2;at+=size[c]}
+ for(const a of box.querySelectorAll('.arc')){const c=a.dataset.c;a.setAttribute('stroke-dasharray',`${Math.max(0,size[c]-gap)} 360`);a.style.transform=`rotate(${from[c]}deg)`}
+ for(const o of dots){const on=size[o.c]>0;o.w=from[o.c]+Math.max(0,size[o.c]-gap)*o.u;o.on=on;o.e.style.transform=`rotate(${o.w}deg) translateX(${o.q}px) scale(${on?mode?1.5:1:0})`;o.e.style.opacity=on?1:0}
+ const hub=box.querySelector('.hub'),n=mode?data.items.filter(i=>i.cat===mode).length:data.items.length;
+ if(mode)hub.dataset.c=mode;else delete hub.dataset.c;count(hub.querySelector('b'),n,first?900:450);}
+function focus(c){if(!data||c===mode)return;mode=c;aim(null);place()}
+// 計器に触れている間、レーダーをその分類だけの表示に組み替える。通り過ぎただけでは変えない
+let wait;const later=c=>{clearTimeout(wait);wait=setTimeout(()=>focus(c),c?90:220)};
+for(const[c]of CATS){const g=$('g-'+c),mouse=(c)=>e=>{if(e.pointerType==='mouse')later(c)};
+ g.addEventListener('pointerenter',mouse(c));g.addEventListener('pointerleave',mouse(null));
+ g.addEventListener('focusin',e=>{if(!phone.matches&&e.target.matches(':focus-visible'))later(c)});g.addEventListener('focusout',()=>{if(!phone.matches)later(null)})}
+// カーソルに一番近い点の会社名を下に出す。押すと一覧のその書類を開く
+const NOTE=$('aim').textContent;
+function aim(o){if(o===near)return;near=o;$('dial').classList.toggle('hit',!!o);
+ $('aim').textContent=o?`${o.i.at.slice(11,16)} ${o.i.company||'（対象の会社を読み取れていません）'}`:NOTE;
+ if(o){const t=document.querySelector('.aim'),w=o.w*Math.PI/180;t.style.transform=`translate(${o.q*Math.cos(w)}px,${o.q*Math.sin(w)}px)`;t.style.stroke=`var(--${o.c})`}}
+$('dial').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
+ const b=$('dial').getBoundingClientRect(),x=((e.clientX-b.left)/b.width-.5)*400,y=((e.clientY-b.top)/b.height-.5)*400;let best=null,d=20;
+ for(const o of dots){if(!o.on)continue;const w=o.w*Math.PI/180,k=Math.hypot(x-o.q*Math.cos(w),y-o.q*Math.sin(w));if(k<d){d=k;best=o}}aim(best);
+ if(!calm.matches){$('dial').style.setProperty('--px',(x/200).toFixed(2));$('dial').style.setProperty('--py',(y/200).toFixed(2))}});
+$('dial').addEventListener('pointerleave',()=>{aim(null);$('dial').style.setProperty('--px',0);$('dial').style.setProperty('--py',0)});
+$('dial').addEventListener('click',()=>near?jump(near.i):focus(null));
+function jump(i){
+ const c=i.cat,view=VIEWS[c].show,show=$(c+'-show'),keep=view[show.selectedIndex][1];
+ if(keep&&!keep(i))show.selectedIndex=view.findIndex(v=>v[0]==='すべて');if($(c+'-sort'))$(c+'-sort').selectedIndex=0;
+ $('q').value='';shown[c]=Math.max(FIRST,data.items.filter(x=>x.cat===c).indexOf(i)+5);opened.add(i.id);draw();tab(c);history.replaceState(null,'','#'+c);
+ const row=$('d-'+i.id).parentNode;row.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'});row.firstChild.focus({preventScroll:true})}
 // 見えていないときは回転を止める
 let seen=true;const pause=()=>$('cockpit').classList.toggle('rest',!seen||document.hidden);
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;pause()}).observe($('dial'));document.addEventListener('visibilitychange',pause);

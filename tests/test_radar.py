@@ -315,11 +315,20 @@ class PublishTest(unittest.TestCase):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
         # 数え上げるのは件数だけ。金額や比率の途中の値を、本当の値と見間違えさせない
         calls = re.findall(r"(?<!function )\bcount\(([^;]+?)\);", page)
-        self.assertEqual(sorted(calls), ["box.querySelector('.hub b'),total", "num,all.length", "v,hit"])
+        self.assertEqual(sorted(calls), ["hub.querySelector('b'),n,first?900:450", "num,all.length", "v,hit"])
         self.assertIn("prefers-reduced-motion:reduce", page[:page.index("</style>")])
         self.assertIn("calm.matches", page[page.index("function rise("):page.index("function count(")])
         self.assertIn("new IntersectionObserver", page)  # 見えていないときは回転を止める
         self.assertNotRegex(page, r"<script[^>]+src=")  # 外部の部品を読み込まない
+
+    def test_dial_regroups_and_opens_the_real_document(self):
+        page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
+        jump = page[page.index("function jump("):page.index("// 見えていないときは回転を止める")]
+        # 絞り込みや検索で隠れていても、押した点の書類が必ず一覧に出る
+        for part in ("!keep(i)", "'すべて'", "$('q').value=''", "opened.add(i.id)"):
+            self.assertIn(part, jump)
+        # 分類を選んだときの件数は、実際のデータから数える
+        self.assertIn("data.items.filter(i=>i.cat===mode).length", page)
 
     def test_status_does_not_claim_to_be_fine_when_data_is_missing(self):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
