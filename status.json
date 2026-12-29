@@ -1,37 +1,32 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T12:01:38+09:00",
- "status": "partial",
- "level": "warn",
- "status_message": "情報源55件のうち10件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2026-12-29T12:01:38+09:00",
+ "generated_at": "2026-12-29T12:31:30+09:00",
+ "status": "updated",
+ "level": "ok",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち7件は取得できませんでした。",
+ "last_good_at": "2026-12-29T12:31:30+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 10,
+  "failed": 7,
   "news_total": 36,
-  "news_failed": 9,
+  "news_failed": 6,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "輸出規制 経済安全保障 半導体",
+    "name": "円相場 為替 ドル円",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "電力需要 データセンター 原発",
+    "name": "ウクライナ ロシア 停戦",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "データセンター投資 GPU調達 AI インフラ",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "上方修正 業績予想 決算",
+    "name": "原油価格 OPEC 資源価格",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -41,22 +36,12 @@
     "error": "HTTP 429"
    },
    {
-    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
     "name": "経済産業省 発表",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "米国株 ダウ ナスダック",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "英国政府 産業戦略 投資",
+    "name": "訪日客 インバウンド 消費",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -69,7 +54,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 26.9,
+ "duration_sec": 8.7,
  "trigger": "workflow_dispatch",
- "run_number": "1426"
+ "run_number": "1427"
 }
