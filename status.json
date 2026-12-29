@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T22:05:01+09:00",
+ "generated_at": "2026-12-30T00:01:39+09:00",
  "status": "updated",
  "level": "ok",
  "status_message": "40件のニュースを取得しました。情報源55件のうち5件は取得できませんでした。",
- "last_good_at": "2026-12-29T22:05:01+09:00",
+ "last_good_at": "2026-12-30T00:01:39+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
@@ -16,22 +16,22 @@
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "FRB FOMC 利上げ 利下げ",
+    "name": "日銀 金融政策 金利",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "ウクライナ ロシア 停戦",
+    "name": "為替介入 円安 円高",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "日経平均 急騰 急落",
+    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
+    "name": "韓国政府 半導体 支援策",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -44,7 +44,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 9.5,
- "trigger": "schedule",
- "run_number": "1436"
+ "duration_sec": 11.0,
+ "trigger": "workflow_dispatch",
+ "run_number": "1437"
 }
