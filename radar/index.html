@@ -125,12 +125,12 @@ const moved=i=>i.detail.before==null||i.detail.ratio>100||i.detail.before>100?nu
 const grew=i=>{const p=i.detail.profit;return p&&p[1]!=null?p[0]-p[1]:null};
 const VIEWS={
  holders:{show:[['すべて'],['増えた',i=>moved(i)>0],['減った',i=>moved(i)<0],['初めての報告',i=>i.detail.ratio!=null&&i.detail.before==null]],
-  sort:[['新しい順'],['増えた幅が大きい順',i=>moved(i)??-1e3],['減った幅が大きい順',i=>-(moved(i)??1e3)],['比率が高い順',i=>i.detail.ratio<=100?i.detail.ratio:-1]]},
+  sort:[['新しい順'],['増えた幅の順',i=>moved(i)??-1e3],['減った幅の順',i=>-(moved(i)??1e3)],['比率の高い順',i=>i.detail.ratio<=100?i.detail.ratio:-1]]},
  buybacks:{show:[['すべて'],['買った会社だけ',i=>bought(i)>0],['上限の9割以上',i=>progress(i)>=90],['消却した会社',i=>i.detail.retired]],
-  sort:[['新しい順'],['1か月の金額が大きい順',bought],['上限の金額が大きい順',i=>Math.max(-1,...plans(i).map(p=>p.max?p.max[1]:-1))],['進み具合が高い順',progress]]},
+  sort:[['新しい順'],['買った額の順',bought],['上限額の順',i=>Math.max(-1,...plans(i).map(p=>p.max?p.max[1]:-1))],['進み具合の順',progress]]},
  events:{show:[['総会の結果を除く',i=>i.detail.kind!=='総会の結果'||i.detail.flag],['すべて']],sort:null},
  results:{show:[['すべて'],['純利益が増えた',i=>grew(i)>0],['純利益が減った',i=>grew(i)<0]],
-  sort:[['新しい順'],['売上などが大きい順',i=>i.detail.sales?i.detail.sales[0]:-1]]}};
+  sort:[['新しい順'],['売上の順',i=>i.detail.sales?i.detail.sales[0]:-1]]}};
 
 function meter(value,mark){const bar=el('div','bar'),fill=el('i');fill.style.width=Math.max(0,Math.min(value,100))+'%';bar.append(fill);
  if(mark!=null){const m=el('b');m.style.left=Math.min(mark,100)+'%';bar.append(m)}
