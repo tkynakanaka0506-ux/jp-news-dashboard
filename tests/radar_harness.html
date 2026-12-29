@@ -41,6 +41,9 @@ async function run(width){
  // 直接開く・履歴の無い会社・履歴を読めない会社・取り下げ
  p=await open(width,'#c/1001');await until(()=>p.$('.trend'),'直接開いた推移');ok(p.$('#fav b').textContent==='1','お気に入りが残る');
  p.$('.back button').click();await until(()=>seen(p.$('.cockpit')),'直接開いた後の一覧');ok(seen(p.$('main .item')),'直接開いた後も一覧に戻れる');
+ p=await open(width,'#c/1004');await until(()=>p.$('.trend'),'株主の多い会社');ok(p.$$('.trend').length===5,'大株主が多いときは、まず5人だけ出す');sound(p,'株主の多い会社');
+ ok(p.$('.docs .head').textContent.includes('大株主の動きは2025年11月10日、ほかは2026年'),'分類ごとの集め始めた日を出す '+p.$('.docs .head').textContent);
+ p.$('.trends .more').click();ok(p.$$('.trend').length===8&&!p.$('.trends .more')&&p.d.activeElement===p.$$('.trends .row')[5],'残りの大株主も開ける');
  p=await open(width,'#c/9998');await until(()=>p.$('.docs .empty'),'書類の無い会社');await sleep(150);ok(!p.$('.docs').textContent.includes('読み込めません'),'履歴が無い会社を、失敗と言わない');
  p=await open(width,'#c/9999');await until(()=>p.$('.docs')?.textContent.includes('読み込めませんでした'),'履歴の失敗');ok(true,'履歴を読めないときは、そう言う');
  p=await open(width,'#c/1002');await until(()=>p.$('.docs .flag'),'取り下げ');ok(p.$('.docs').textContent.includes('取り下げ')&&![...p.$$('.docs .item')].find(i=>i.textContent.includes('取り下げ')).querySelector('.big'),'取り下げた書類の数字を出さない');
