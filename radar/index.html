@@ -15,9 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&display=swap&text=SY-04%20%2FJPFA" rel="stylesheet">
 <link rel="stylesheet" href="augmented-ui.min.css">
 <style>
-/* 色の役割: 水色=計器の地の色、明るい水色=選んだもの、琥珀=注意だけ、緑と赤=増減だけ。分類は色ではなく位置と名前で見分ける */
+/* 色の役割: 水色=計器の地の色、明るい水色=選んだもの、琥珀=注意だけ、赤=プラス・緑=マイナス(日本の株式の慣習)。例外は動作状態で、緑=正常・赤=停止。分類は色ではなく位置と名前で見分ける */
 :root{--bg:#040912;--panel:rgba(4,14,28,.88);--ink:#eef7ff;--dim:#a3b8cd;--line:rgba(92,190,235,.2);--edge:rgba(72,205,255,.42);
- --cyan:#62d8ff;--hot:#b9f4ff;--emerald:#3be8a4;--amber:#ffbd4a;--red:#ff6b7d;
+ --cyan:#62d8ff;--hot:#b9f4ff;--emerald:#3be8a4;--amber:#ffbd4a;--red:#ff6b7d;--plus:var(--red);--minus:var(--emerald);
  --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;--num:Rajdhani,var(--sans);--en:Orbitron,var(--sans);
  --sq:linear-gradient(var(--hot),var(--hot));--ln:linear-gradient(var(--cyan),var(--cyan));--band:rgba(28,120,146,.42);
  --ease:cubic-bezier(.2,.8,.2,1);--fast:.16s;--base:.28s;--slow:.9s;color-scheme:dark}
@@ -201,7 +201,7 @@ h2 span{display:block;transition:opacity .4s .35s,transform .5s .35s var(--ease)
 .big u{margin-left:4px;font-size:20px;font-weight:500;letter-spacing:0;text-decoration:none}
 .big small{display:inline-block;letter-spacing:0;font:400 14px/1.4 var(--sans);color:var(--dim)}
 .big.none{letter-spacing:0;font:500 15px/1.6 var(--sans);color:var(--dim)}
-.up{color:var(--emerald)!important}.down{color:var(--red)!important}
+.up{color:var(--plus)!important}.down{color:var(--minus)!important}
 table{width:100%;margin-top:6px;border-collapse:collapse}
 th{text-align:left;font-weight:400;font-size:14px;color:var(--dim);padding:1px 0;white-space:nowrap}
 td{text-align:right;padding:1px 0;font:500 21px/1.4 var(--num);letter-spacing:.01em;white-space:nowrap}
@@ -438,7 +438,7 @@ const plate=()=>{for(const[c]of CATS)phone.matches?delete $('g-'+c).dataset.augm
 tab(CATS.some(c=>'#'+c[0]===location.hash)?location.hash.slice(1):'holders');
 
 // 計器: 分類ごとの件数と内訳。内訳を押すと、その条件で一覧を絞り込む
-const STATS={holders:[[1,'emerald'],[2,'red'],[3,'cyan']],buybacks:[[1,'cyan'],[2,'amber'],[3,'cyan']],results:[[1,'emerald'],[2,'red']]};
+const STATS={holders:[[1,'plus'],[2,'minus'],[3,'cyan']],buybacks:[[1,'cyan'],[2,'amber'],[3,'cyan']],results:[[1,'plus'],[2,'minus']]};
 function gauges(){
  for(const[c,name]of CATS){
   const all=data.items.filter(i=>i.cat===c),view=VIEWS[c].show,box=$('g-'+c);

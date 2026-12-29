@@ -376,6 +376,15 @@ class PublishTest(unittest.TestCase):
         for part in ('<div class="over" aria-hidden="true">', '<div class="under" aria-hidden="true">'):
             self.assertIn(part, page)
 
+    def test_plus_is_red_and_minus_is_green(self):
+        # 日本の株式の慣習に合わせる(利用者の希望)。動作状態の緑=正常・赤=停止は別の意味なので変えない
+        page = (ROOT / "radar" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("--plus:var(--red);--minus:var(--emerald);", page)
+        self.assertIn(".up{color:var(--plus)!important}.down{color:var(--minus)!important}", page)
+        self.assertIn("holders:[[1,'plus'],[2,'minus'],", page)
+        self.assertIn("results:[[1,'plus'],[2,'minus']]", page)
+        self.assertIn(".status[data-s=ok]{--k:var(--emerald)}", page)
+
     def test_status_does_not_claim_to_be_fine_when_data_is_missing(self):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
         status = page[page.index("function status()"):page.index("function notice(")]
