@@ -1,22 +1,37 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T17:01:40+09:00",
+ "generated_at": "2026-12-29T19:01:39+09:00",
  "status": "partial",
- "level": "warn",
- "status_message": "情報源55件のうち15件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "level": "bad",
+ "status_message": "情報源55件のうち19件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
  "last_good_at": "2026-12-29T17:01:40+09:00",
- "consecutive_failures": 0,
+ "consecutive_failures": 1,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 15,
+  "failed": 19,
   "news_total": 36,
-  "news_failed": 14,
+  "news_failed": 18,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
+    "name": "FRB FOMC 利上げ 利下げ",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "長期金利 国債利回り",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
     "name": "円相場 為替 ドル円",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "為替介入 円安 円高",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -26,7 +41,12 @@
     "error": "HTTP 429"
    },
    {
-    "name": "ウクライナ ロシア 停戦",
+    "name": "中東情勢 原油 イスラエル イラン",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "台湾 中国 安全保障",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -46,32 +66,32 @@
     "error": "HTTP 429"
    },
    {
-    "name": "エヌビディア 生成AI 決算",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
     "name": "データセンター投資 GPU調達 AI インフラ",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "SNS規制 未成年 プラットフォーム訴訟",
+    "name": "日経平均 急騰 急落",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "日本株 東証 株式市場",
+    "name": "上方修正 業績予想 決算",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "経済対策 補正予算 政府",
+    "name": "自社株買い 増配 TOB 買収",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
+    "name": "造船 海事 政策 支援 投資",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "訪日客 インバウンド 消費",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -81,7 +101,7 @@
     "error": "HTTP 429"
    },
    {
-    "name": "韓国政府 半導体 支援策",
+    "name": "大学 研究開発 実用化 技術",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -94,7 +114,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 9.0,
+ "duration_sec": 10.2,
  "trigger": "workflow_dispatch",
- "run_number": "1433"
+ "run_number": "1434"
 }
