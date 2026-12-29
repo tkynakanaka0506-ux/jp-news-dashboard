@@ -4,88 +4,178 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#050b16">
 <title>開示レーダー（テスト公開）</title>
 <meta name="description" content="上場会社や大株主が国に出した書類を、4つに分けて一覧にするサイト">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23182a4d'/><path d='M16 16 27 9A13 13 0 0 0 16 3z' fill='%23f2b632'/><circle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23061120'/><path d='M16 16 27 9A13 13 0 0 0 16 3z' fill='%2338d9ff'/><circle cx='16' cy='16' r='9' fill='none' stroke='%2338d9ff' stroke-width='2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#182a4d;--ink:#1c2433;--dim:#56617a;--line:#d5dbe6;--bg:#e9edf4;--card:#fff;--soft:#f1f4f9;--sun:#f2b632;
- --holders:#1f6f8b;--buybacks:#8a5a00;--events:#a8324a;--results:#3d5a2a;color-scheme:light}
+:root{--bg:#040912;--panel:rgba(7,19,36,.84);--ink:#eef7ff;--dim:#a3b8cd;--line:rgba(92,190,235,.2);--edge:rgba(72,205,255,.42);
+ --cyan:#38d9ff;--emerald:#3be8a4;--amber:#ffbd4a;--red:#ff6b7d;
+ --holders:var(--cyan);--buybacks:var(--amber);--events:var(--red);--results:var(--emerald);
+ --mono:"Share Tech Mono","Zen Kaku Gothic New","SFMono-Regular",Consolas,"Hiragino Sans",monospace;
+ --ease:cubic-bezier(.2,.8,.2,1);--fast:.16s;--base:.28s;--slow:.9s;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-feature-settings:"palt";font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-a{color:inherit}p{margin:0}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-header{background:var(--navy);color:#fff;padding:22px max(20px,2.4vw) 20px}
-.top{max-width:1560px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between}
-h1{margin:0;font-size:32px;font-weight:900;line-height:1.2}
-.lead,.stamp{color:#c9d3e8}
-.stamp{font-size:14px}.stamp i{font-style:normal}
+html{background:var(--bg);scroll-padding-top:16px}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+/* 方眼と走査線。文字の後ろに固定し、動かさない */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ repeating-linear-gradient(0deg,rgba(120,215,255,.028) 0 1px,transparent 1px 4px),
+ linear-gradient(rgba(70,170,220,.07) 1px,transparent 1px) 0 0/100% 48px,
+ linear-gradient(90deg,rgba(70,170,220,.07) 1px,transparent 1px) 0 0/48px 100%,
+ radial-gradient(1100px 620px at 50% 180px,#0b2a4a,transparent 72%),var(--bg)}
+a{color:inherit}p{margin:0}button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+
+/* 計器の枠: 半透明の暗い板 + 細い光る線 + 四隅のL字 */
+.hud{--c:var(--cyan);position:relative;background:var(--panel);border:1px solid var(--line);box-shadow:inset 0 0 28px rgba(40,150,210,.07)}
+.hud::before{content:"";position:absolute;inset:-1px;pointer-events:none;--s:14px;--w:2px;
+ background:linear-gradient(var(--c) 0 0) 0 0/var(--s) var(--w),linear-gradient(var(--c) 0 0) 0 0/var(--w) var(--s),
+ linear-gradient(var(--c) 0 0) 100% 0/var(--s) var(--w),linear-gradient(var(--c) 0 0) 100% 0/var(--w) var(--s),
+ linear-gradient(var(--c) 0 0) 0 100%/var(--s) var(--w),linear-gradient(var(--c) 0 0) 0 100%/var(--w) var(--s),
+ linear-gradient(var(--c) 0 0) 100% 100%/var(--s) var(--w),linear-gradient(var(--c) 0 0) 100% 100%/var(--w) var(--s);
+ background-repeat:no-repeat;filter:drop-shadow(0 0 4px var(--c))}
+[data-c=holders]{--c:var(--holders)!important}[data-c=buybacks]{--c:var(--buybacks)!important}
+[data-c=events]{--c:var(--events)!important}[data-c=results]{--c:var(--results)!important}
+
+header{max-width:1640px;margin:auto;padding:16px max(16px,2vw) 12px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:27px;font-weight:900;line-height:1.25;letter-spacing:.04em;text-shadow:0 0 18px rgba(56,217,255,.45)}
+.lead{font-size:14px;color:var(--dim)}
 .search{flex:0 1 380px}
 .search label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.search input{width:100%;height:46px;border:0;border-radius:6px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
-.notice{padding:12px max(20px,2.4vw);background:#fff1c9;color:#4a3500}
+.search input{width:100%;height:46px;border:1px solid var(--edge);border-radius:0;padding:0 14px;font-size:16px;background:rgba(4,14,28,.9);transition:border-color var(--fast),box-shadow var(--fast)}
+.search input::placeholder{color:var(--dim)}
+.search input:hover,.search input:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(56,217,255,.3)}
+.notice{margin:0 max(16px,2vw) 12px;padding:10px 16px;border:1px solid var(--amber);background:rgba(70,45,0,.6);color:#ffe3ad}
 .notice[hidden]{display:none}
-nav{display:none}
-main{max-width:1600px;margin:auto;padding:20px max(16px,2.4vw) 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
-section{--c:var(--navy);background:var(--card);border-top:5px solid var(--c)}
-#holders,[data-c=holders]{--c:var(--holders)}#buybacks,[data-c=buybacks]{--c:var(--buybacks)}
-#events,[data-c=events]{--c:var(--events)}#results,[data-c=results]{--c:var(--results)}
-.head{padding:14px 18px 14px}
-h2{margin:0;font-size:21px;font-weight:900;line-height:1.35;color:var(--c)}
+
+/* 計器盤: 中央にレーダー、左右に4分類 */
+.cockpit{max-width:1640px;margin:auto;padding:0 max(16px,2vw);display:grid;grid-template:"a core b" 1fr "c core d" 1fr/minmax(0,1fr) 420px minmax(0,1fr);gap:16px}
+.gauge{padding:14px 18px 12px;display:flex;flex-direction:column;justify-content:center}
+.gauge:nth-of-type(1){grid-area:a}.gauge:nth-of-type(2){grid-area:c}.gauge:nth-of-type(3){grid-area:b}.gauge:nth-of-type(4){grid-area:d}
+.gname{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:10px;border:0;background:none;padding:0;text-align:left;cursor:pointer;font-weight:900;font-size:18px;color:var(--c)}
+.gname b{font:400 34px/1 var(--mono);color:var(--ink);text-shadow:0 0 14px var(--c)}
+.gname small{font:400 14px var(--mono);color:var(--dim)}
+.stat{display:grid;grid-template-columns:10.2em minmax(0,1fr) 2.8em;gap:10px;align-items:center;width:100%;min-height:32px;margin:0;border:0;border-top:1px solid var(--line);background:none;padding:2px 0;text-align:left;font-size:14px;cursor:pointer;transition:background var(--fast)}
+.gname+.stat{margin-top:8px}
+.stat span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{font:400 17px var(--mono);text-align:right}
+.stat:hover,.gname:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,transparent),transparent)}
+
+.core{grid-area:core;display:flex;flex-direction:column;align-items:center;padding:12px 12px 14px;--c:var(--cyan)}
+.ctop,.cbot{width:100%;display:flex;justify-content:space-between;gap:12px;font:400 14px/1.4 var(--mono);color:var(--dim)}
+.ctop b{font-weight:400;color:var(--cyan)}
+.status{--k:var(--cyan);color:var(--k);text-shadow:0 0 10px var(--k)}
+.status::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--k);box-shadow:0 0 8px var(--k)}
+.status[data-s=ok]{--k:var(--emerald)}.status[data-s=warn]{--k:var(--amber)}.status[data-s=bad]{--k:var(--red)}
+.dial{position:relative;width:min(100%,336px);aspect-ratio:1;margin:4px 0}
+.dial>*{position:absolute;inset:0;width:100%;height:100%}
+.dial svg{overflow:visible;fill:none}
+.sweep{inset:15%!important;width:70%!important;height:70%!important;border-radius:50%;background:conic-gradient(rgba(56,217,255,0) 62%,rgba(56,217,255,.12) 82%,rgba(56,217,255,.55) 99.5%,#d6f8ff 100%)}
+.spin{animation:spin var(--t) linear infinite;will-change:transform}
+.back{animation-direction:reverse}
+.rest .spin{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(1turn)}}
+.arc{stroke-width:11;stroke:var(--c);filter:drop-shadow(0 0 5px var(--c));transition:stroke-dashoffset var(--slow) var(--ease)}
+.blip{fill:var(--c)}
+.hub{display:grid;place-content:center;text-align:center}
+.hub>div{width:116px;height:116px;border-radius:50%;display:grid;place-content:center;background:#050f1e;border:1px solid var(--edge);box-shadow:0 0 24px rgba(56,217,255,.35)}
+.hub b{font:400 38px/1 var(--mono);text-shadow:0 0 16px var(--cyan)}
+.hub span{font-size:14px;color:var(--dim)}
+.cbot{display:block;text-align:center}
+.cbot em{display:block;font:400 14px/1.5 "Zen Kaku Gothic New",sans-serif}
+
+/* 光る目盛りの棒。中身をscaleXで伸ばすだけなので軽い */
+.seg{position:relative;display:block;height:10px;background:rgba(110,190,230,.16);
+ -webkit-mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 7px);mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 7px)}
+.seg i{position:absolute;inset:0;background:var(--k,var(--c));transform:scaleX(var(--v));transform-origin:0 50%;transition:transform var(--slow) var(--ease)}
+.pre .seg i{transform:scaleX(0)}
+.gaugebar{position:relative;margin:7px 0 4px}
+.gaugebar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;box-shadow:0 0 5px #fff}
+
+main{max-width:1640px;margin:auto;padding:16px max(16px,2vw) 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.head{padding:14px 16px 14px}
+h2{margin:0;font-size:20px;font-weight:900;line-height:1.35;color:var(--c);text-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
 .head p{font-size:14px;color:var(--dim)}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.pick select{width:100%;height:44px;border:1px solid #aab4c6;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:14px;padding:0 8px;text-overflow:ellipsis}
-.pick select.set{border:2px solid var(--c);font-weight:700}
-.day{margin:0;padding:5px 18px;background:var(--soft);font-size:14px;font-weight:700;color:var(--dim)}
-.item{display:block;padding:13px 18px 14px;border-top:1px solid var(--line);text-decoration:none;transition:background .15s}
-.day+.item{border-top:0}
-.item:hover{background:#f7f9fc}
+.pick select{width:100%;height:44px;border:1px solid var(--edge);border-radius:0;background:#071527;font-size:14px;padding:0 6px;text-overflow:ellipsis;cursor:pointer;transition:border-color var(--fast),box-shadow var(--fast)}
+.pick select:hover,.pick select.set{border-color:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 35%,transparent)}
+.pick select.set{color:var(--c);font-weight:700}
+.day{margin:0;padding:5px 16px;background:rgba(56,150,200,.13);border-top:1px solid var(--line);font:400 14px/1.6 var(--mono);color:#c6d9ea}
+.item{position:relative;border-top:1px solid var(--line)}
+.item::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid var(--c);box-shadow:inset 0 0 16px color-mix(in srgb,var(--c) 26%,transparent),0 0 10px color-mix(in srgb,var(--c) 28%,transparent);opacity:0;transition:opacity var(--fast)}
+.item:hover::after,.item.open::after{opacity:.85}
+.row{display:block;width:100%;border:0;background:none;padding:12px 16px 13px;text-align:left;cursor:pointer}
 .name{display:flex;gap:10px;justify-content:space-between;font-weight:700;font-size:16px;line-height:1.45}
-.name span{flex:none;font-weight:400;font-size:14px;color:var(--dim)}
+.name span{flex:none;font:400 15px/1.55 var(--mono);color:var(--dim)}
+.name span b{font-weight:400;color:var(--c)}
+.name i{display:inline-block;width:8px;height:8px;margin:0 2px 3px 9px;border:solid var(--c);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform var(--base) var(--ease)}
+.open .name i{transform:translateY(4px) rotate(225deg)}
 .sub{margin-top:3px;font-size:14px;color:var(--dim);line-height:1.55}
-.two{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .text{margin-top:2px;line-height:1.6}
 .kind{display:inline-block;margin:4px 8px 0 0;font-size:14px;font-weight:700;color:var(--c)}
-.flag{display:inline-block;margin:4px 8px 0 0;padding:0 8px;border-radius:4px;font-size:14px;font-weight:700;background:var(--c);color:#fff}
-.big{margin-top:5px;font-size:21px;font-weight:900;line-height:1.35;color:var(--c)}
-.big small{font-size:14px;font-weight:400;color:var(--dim)}
-.big.none{font-size:15px;font-weight:700;color:var(--dim)}
-.bar{position:relative;height:8px;margin:6px 0 4px;background:#e0e5ee}
-.bar i{position:absolute;inset:0 auto 0 0;background:var(--c)}
-.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.flag{display:inline-block;margin:4px 8px 0 0;padding:0 8px;border:1px solid var(--k,var(--c));font-size:14px;font-weight:700;color:var(--k,var(--c))}
+.big{margin-top:4px;font:400 25px/1.35 var(--mono);color:var(--ink)}
+.big small{font:400 14px "Zen Kaku Gothic New",sans-serif;color:var(--dim)}
+.big.none{font:700 15px/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--dim)}
+.up{color:var(--emerald)!important}.down{color:var(--red)!important}
 table{width:100%;margin-top:6px;border-collapse:collapse}
 th{text-align:left;font-weight:400;font-size:14px;color:var(--dim);padding:1px 0;white-space:nowrap}
-td{text-align:right;padding:1px 0;font-weight:700;white-space:nowrap}
-td+td{font-weight:400;font-size:14px;color:var(--dim);width:7em}
-.plan+.plan{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
-.more{width:100%;min-height:50px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-weight:700;color:var(--c);cursor:pointer}
-.more:hover{background:#f7f9fc}
-.empty{padding:22px 18px 26px;color:var(--dim)}
-footer{max-width:1600px;margin:auto;padding:0 max(16px,2.4vw) 50px;color:var(--dim);font-size:14px}
+td{text-align:right;padding:1px 0;font:400 17px/1.5 var(--mono);white-space:nowrap}
+td+td{font-size:15px;color:var(--dim);width:7em}
+/* 詳細: 高さは0fr→1frで滑らかに開く */
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--base) var(--ease),visibility var(--base)}
+.open .fold{grid-template-rows:1fr;visibility:visible}
+.fold>div{overflow:hidden}
+.inner{padding:0 16px 14px}
+.plan+.plan{margin-top:12px;padding-top:10px;border-top:1px dashed var(--edge)}
+.link,.more{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:1px solid var(--edge);background:rgba(56,217,255,.06);font-weight:700;color:var(--c);text-decoration:none;cursor:pointer;transition:box-shadow var(--fast),background var(--fast),transform var(--fast)}
+.link{margin-top:12px}
+.more{border-width:1px 0 0;min-height:50px}
+.link:hover,.more:hover{background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.link:active,.more:active{transform:scale(.98)}
+.empty{padding:22px 16px 26px;color:var(--dim)}
+footer{max-width:1640px;margin:auto;padding:0 max(16px,2vw) 50px;color:var(--dim);font-size:14px}
 footer p{margin:0 0 6px;max-width:75ch}
-@media(max-width:1240px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav{display:none}
+@media(max-width:1240px){.cockpit{grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr)}main{grid-template-columns:repeat(2,minmax(0,1fr))}.gauge{padding:12px 14px}.stat{grid-template-columns:8em minmax(0,1fr) 2.4em;gap:8px}}
+@media(max-width:959px){.cockpit{grid-template:"core core" auto "a b" auto "c d" auto/1fr 1fr}}
 @media(max-width:719px){
- header{padding:14px 16px}.top{gap:10px}h1{font-size:24px}.lead,.stamp i{display:none}
- .search{flex-basis:100%}
- nav{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-bottom:1px solid var(--line)}
- nav button{min-height:52px;border:0;border-bottom:4px solid transparent;background:none;font:inherit;font-size:14px;line-height:1.3;padding:6px 2px 2px;color:var(--dim);cursor:pointer}
- nav button[aria-pressed=true]{border-color:var(--c);color:var(--c);font-weight:700}
- main{display:block;padding:0 0 24px}section{display:none;border-top:0;scroll-margin-top:52px}section.on{display:block}
- .head{padding:12px 16px}.head h2,.head .note{display:none}.pick{margin-top:6px}
- .day,.item,.empty{padding-left:16px;padding-right:16px}.name{font-size:17px}
+ header{padding:12px 14px 10px;gap:8px}h1{font-size:22px}.lead{display:none}.search{flex-basis:100%}
+ .notice{margin:0 14px 10px}
+ /* スマホ: 左にレーダー、右に4分類の件数。分類の切り替えは親指の届く下側 */
+ .cockpit{margin:0 14px;padding:10px;grid-template:"core a" auto "core c" auto "core b" auto "core d" auto/152px minmax(0,1fr);gap:0 14px;background:var(--panel);border:1px solid var(--line)}
+ .cockpit .hud{background:none;border:0;box-shadow:none;padding:0}.cockpit .hud::before,.stat,.ctop b,.cbot em,.gname small{display:none}
+ .core{justify-content:center}.ctop{justify-content:center}.cbot{white-space:nowrap}.hub>div{width:66px;height:66px}.hub b{font-size:21px}.hub span{font-size:14px;line-height:1.1}
+ .gauge+.gauge{border-top:1px solid var(--line)!important}
+ .gname{min-height:44px;align-items:center;font-size:15px}.gname b{font-size:23px}
+ main{display:block;padding:12px 14px 90px}section{display:none}section.on{display:block}
+ .head h2,.head .note{display:none}.head{padding:12px 14px}.pick{margin-top:6px}
+ .row{padding:13px 14px 14px}.inner{padding:0 14px 14px}.day,.empty{padding-left:14px;padding-right:14px}.name{font-size:17px}
+ nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:#050d1a;border-top:1px solid var(--edge);padding-bottom:env(safe-area-inset-bottom)}
+ nav button{min-height:58px;border:0;border-top:3px solid transparent;background:none;font-size:14px;line-height:1.3;padding:4px 2px;color:var(--dim);cursor:pointer;transition:color var(--fast),border-color var(--fast),background var(--fast)}
+ nav button[aria-pressed=true]{border-color:var(--c);color:var(--c);font-weight:700;background:linear-gradient(color-mix(in srgb,var(--c) 20%,transparent),transparent)}
+ footer{padding-bottom:96px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header><div class="top">
-  <div><h1>開示レーダー</h1>
-    <p class="lead">会社や大株主が国に出した書類を、4つに分けて新しい順に並べています。</p>
-    <p class="stamp" id="stamp" aria-live="polite">読み込んでいます…</p></div>
+<header>
+  <div><h1>開示レーダー</h1><p class="lead">会社や大株主が国に出した書類を、4つに分けて新しい順に並べています。</p></div>
   <div class="search"><label for="q">会社名・コード・株主名で探す</label><input id="q" type="search" autocomplete="off" placeholder="会社名・コード・株主名で探す"></div>
-</div></header>
+</header>
 <p class="notice" id="notice" role="status" hidden></p>
+<div class="cockpit rest" id="cockpit">
+  <div class="core hud">
+    <div class="ctop"><b>RADAR CORE</b><span class="status" id="status">SYNCING</span></div>
+    <div class="dial" id="dial" aria-hidden="true"></div>
+    <p class="cbot"><span id="stamp" aria-live="polite">読み込んでいます…</span><em>点は直近の提出日の書類。外側ほど新しい</em></p>
+  </div>
+</div>
 <nav id="tabs" aria-label="分類"></nav>
 <main id="main"></main>
 <footer>
@@ -99,7 +189,8 @@ const CATS=[
  ['events','重要な出来事','出来事','代表者の交代や買収などの臨時の報告'],
  ['results','決算の数字','決算','有価証券報告書・半期報告書の主な数字']];
 const FIRST=15,STEP=40,$=id=>document.getElementById(id);
-let data=null,shown={};
+let data=null,shown={},opened=new Set(),first=true;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const day=d=>{const t=new Date(d+'T00:00:00+09:00');return `${+d.slice(5,7)}月${+d.slice(8,10)}日（${'日月火水木金土'[new Date(t.getTime()+324e5).getUTCDay()]}）`};
 const date=d=>`${+d.slice(0,4)}年${+d.slice(5,7)}月${+d.slice(8,10)}日`;
@@ -126,22 +217,27 @@ const grew=i=>{const p=i.detail.profit;return p&&p[1]!=null?p[0]-p[1]:null};
 const VIEWS={
  holders:{show:[['すべて'],['増えた',i=>moved(i)>0],['減った',i=>moved(i)<0],['初めての報告',i=>i.detail.ratio!=null&&i.detail.before==null]],
   sort:[['新しい順'],['増えた幅の順',i=>moved(i)??-1e3],['減った幅の順',i=>-(moved(i)??1e3)],['比率の高い順',i=>i.detail.ratio<=100?i.detail.ratio:-1]]},
- buybacks:{show:[['すべて'],['買った会社だけ',i=>bought(i)>0],['上限の9割以上',i=>progress(i)>=90],['消却した会社',i=>i.detail.retired]],
+ buybacks:{show:[['すべて'],['買った会社',i=>bought(i)>0],['上限の9割以上',i=>progress(i)>=90],['消却した会社',i=>i.detail.retired]],
   sort:[['新しい順'],['買った額の順',bought],['上限額の順',i=>Math.max(-1,...plans(i).map(p=>p.max?p.max[1]:-1))],['進み具合の順',progress]]},
  events:{show:[['総会の結果を除く',i=>i.detail.kind!=='総会の結果'||i.detail.flag],['すべて']],sort:null},
  results:{show:[['すべて'],['純利益が増えた',i=>grew(i)>0],['純利益が減った',i=>grew(i)<0]],
   sort:[['新しい順'],['売上の順',i=>i.detail.sales?i.detail.sales[0]:-1]]}};
 
-function meter(value,mark){const bar=el('div','bar'),fill=el('i');fill.style.width=Math.max(0,Math.min(value,100))+'%';bar.append(fill);
- if(mark!=null){const m=el('b');m.style.left=Math.min(mark,100)+'%';bar.append(m)}
- bar.setAttribute('aria-hidden','true');return bar}
-function rows(list){const t=el('table');for(const[n,...cells]of list){const r=el('tr'),h=el('th','',n);h.scope='row';r.append(h,...cells.map(c=>el('td','',c)));t.append(r)}return t}
+// 動きは「出てくるとき」だけ。出たあとの会社名・数字・文は動かさない
+function rise(nodes,start=0){if(calm.matches)return;nodes.slice(0,12).forEach((n,k)=>n.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,delay:start+k*45,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}
+function count(node,to){ // 数え上げるのは件数だけ。金額・比率・株数は、途中の値を本当の値と見間違えるので動かさない
+ if(calm.matches||document.hidden){node.textContent=to.toLocaleString('ja-JP');return}
+ const from=+(node.dataset.n||0),t0=performance.now();node.dataset.n=to;
+ const step=t=>{if(+node.dataset.n!==to)return;const p=Math.min(1,(t-t0)/900),e=1-(1-p)**3;node.textContent=Math.round(from+(to-from)*e).toLocaleString('ja-JP');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function seg(value){const b=el('span','seg'),i=el('i');i.style.setProperty('--v',Math.max(0,Math.min(value,100))/100);b.append(i);b.setAttribute('aria-hidden','true');return b}
+function meter(value,mark){const box=el('div','gaugebar');box.append(seg(value));
+ if(mark!=null){const m=el('b');m.style.left=`calc(${Math.min(mark,100)}% - 1px)`;box.append(m)}
+ box.setAttribute('aria-hidden','true');return box}
+function rows(list){const t=el('table');for(const[n,...cells]of list){const r=el('tr'),h=el('th','',n);h.scope='row';r.append(h,...cells.map(c=>el('td',/^\+|黒字に|縮小/.test(c)?'up':/^−.*%$|赤字に|拡大/.test(c)?'down':'',c)));t.append(r)}return t}
+const month=d=>d.asof?+d.asof.slice(5,7)+'月':'この月';
 function plan(p,d){
- const box=el('div','plan'),month=d.asof?+d.asof.slice(5,7)+'月':'この月';
- if(p.month&&p.month[1]>0){const b=el('p','big',yen(p.month[1]));b.append(' ',el('small','',`${month}に買った額（${stock(p.month[0])}）`));box.append(b)}
- else if(p.month)box.append(el('p','big none',`${month}は買っていません`));
- const u=used(p);if(u!=null)box.append(meter(u));
- const list=[];
+ const box=el('div','plan'),u=used(p),list=[];
+ if(d.plans.length>1)box.append(el('p','text',p.month?`${month(d)}に買った額 ${yen(p.month[1])}（${stock(p.month[0])}）`:`${month(d)}に買った額は読み取れませんでした`));
  if(p.total)list.push(['これまで',yen(p.total[1]),stock(p.total[0])]);
  if(p.max)list.push(['上限',yen(p.max[1]),stock(p.max[0])]);
  if(u!=null){const rate=n=>p.rate?p.rate[n].toFixed(1)+'%':p.max[n]>0?(p.total[n]/p.max[n]*100).toFixed(1)+'%':'';list.push(['進み具合',rate(1),rate(0)])}
@@ -151,16 +247,17 @@ function plan(p,d){
  if(!p.max)box.append(el('p','sub','上限の金額は読み取れませんでした。書類で確かめてください。'));
  if(p.check)box.append(el('p','sub','書類の中の数字どうしが合わない所があります。書類で確かめてください。'));
  return box}
+// 一覧に出す要点
 function body(i,box){
  const d=i.detail||{};
  if(i.cat==='holders'){
   box.append(el('p','sub',i.filer));
   if(d.ratio>100||d.before>100)box.append(el('p','sub','比率が100%を超える値で書かれています。書類で確かめてください。'));
   else if(d.ratio!=null){
-   const r=el('p','big',pct(d.ratio)),x=moved(i);
-   r.append(' ',el('small','',x==null?'前回の記載なし':Math.abs(x)<.005?'前回と同じ':`前回 ${pct(d.before)} から ${x>0?'+':'−'}${Math.abs(x).toFixed(2)}`));
+   const r=el('p','big',pct(d.ratio)),x=moved(i),same=x!=null&&Math.abs(x)<.005;
+   r.append(' ',el('small',x==null||same?'':x>0?'up':'down',x==null?'前回の記載なし':same?'前回と同じ':`${x>0?'▲ +':'▼ −'}${Math.abs(x).toFixed(2)}`));
+   if(x!=null&&!same)r.append(' ',el('small','',`前回 ${pct(d.before)}`));
    box.append(r,meter(d.ratio,d.before))}
-  if(d.purpose)box.append(el('p','sub two','目的：'+d.purpose));
  }else if(i.cat==='events'){
   if(d.kind)box.append(el('span','kind',d.kind));
   if(d.flag)box.append(el('span','flag',d.flag));
@@ -172,19 +269,34 @@ function body(i,box){
   if(list.length)box.append(rows(list.map(([n,v])=>[n,yen(v[0]),change(v)])));
  }else{
   if(d.retired)box.append(el('span','flag',`${stock(d.retired[0])}を消却`));
-  if(d.plans&&d.plans.length>1&&bought(i)>0)box.append(el('p','text',`${d.asof?+d.asof.slice(5,7)+'月':'この月'}は合計${yen(bought(i))}（${d.plans.length}つの買い付け）`));
-  if(d.plans)box.append(...[...d.plans].sort((a,b)=>(b.month?b.month[1]:0)-(a.month?a.month[1]:0)).slice(0,3).map(p=>plan(p,d)));
-  else if(d.nothing)box.append(el('p','sub','取締役会の決議による買い付けの記載はありません。'));
+  if(d.plans){
+   const known=d.plans.filter(p=>p.month),sum=bought(i),lead=[...d.plans].sort((a,b)=>(b.month?b.month[1]:0)-(a.month?a.month[1]:0))[0],u=used(lead);
+   if(sum>0){const b=el('p','big',yen(sum));b.append(' ',el('small','',`${month(d)}に買った額（${stock(known.reduce((n,p)=>n+p.month[0],0))}）`));box.append(b)}
+   else box.append(el('p','big none',known.length===d.plans.length?`${month(d)}は買っていません`:`${month(d)}に買った額は読み取れませんでした`));
+   if(u!=null)box.append(meter(u));
+   if(lead.max&&lead.total)box.append(el('p','sub',`上限${yen(lead.max[1])}のうち${yen(lead.total[1])}を取得${d.plans.length>1?`（ほか${d.plans.length-1}つの買い付け）`:''}`));
+  }else if(d.nothing)box.append(el('p','sub','取締役会の決議による買い付けの記載はありません。'));
   else if(i.state==='ok')box.append(el('p','sub','買い付けの金額を読み取れませんでした。書類で確かめてください。'));
-  if(d.plans&&d.plans.length>3)box.append(el('p','sub',`ほかに${d.plans.length-3}つの買い付けがあります。`));
  }
  if(i.state==='wait')box.append(el('p','sub','中身を読み取り中です'));
  if(i.state==='error')box.append(el('p','sub','中身を読み取れませんでした'));
 }
+// 開いたときに出す詳細
+function detail(i){
+ const d=i.detail||{},box=el('div','inner');
+ if(i.cat==='buybacks'&&d.plans)box.append(...d.plans.map(p=>plan(p,d)));
+ if(d.purpose)box.append(el('p','sub','目的：'+d.purpose));
+ box.append(el('p','sub',`${i.title}${i.cat==='holders'||!i.filer||i.filer===i.company?'':'、提出 '+i.filer}、${day(i.at.slice(0,10))} ${i.at.slice(11,16)}に提出`));
+ const a=el('a','link','EDINETで書類を開く');a.href=`https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?${encodeURIComponent(i.id)},,`;a.target='_blank';a.rel='noopener';
+ box.append(a);return box}
 function item(i,dated){
- const a=el('a','item');a.href=`https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?${encodeURIComponent(i.id)},,`;a.target='_blank';a.rel='noopener';
- const n=el('div','name',i.company||'（対象の会社を読み取れていません）');n.append(el('span','',[i.code,dated?`${+i.at.slice(5,7)}/${+i.at.slice(8,10)}`:(i.at||'').slice(11,16)].filter(Boolean).join('　')));
- a.append(n);if(i.fixed)a.append(el('span','kind','訂正'));body(i,a);return a}
+ const box=el('article','item'),b=el('button','row'),fold=el('div','fold'),hold=el('div');b.type='button';fold.id='d-'+i.id;b.setAttribute('aria-controls',fold.id);
+ const n=el('div','name',i.company||'（対象の会社を読み取れていません）'),m=el('span','');if(i.code)m.append(el('b','',i.code),' ');m.append(dated?`${+i.at.slice(5,7)}/${+i.at.slice(8,10)}`:(i.at||'').slice(11,16),el('i'));n.append(m);
+ b.append(n);if(i.fixed)b.append(el('span','kind','訂正'));body(i,b);fold.append(hold);box.append(b,fold);
+ const set=on=>{if(on&&!hold.firstChild)hold.append(detail(i));box.classList.toggle('open',on);b.setAttribute('aria-expanded',on);on?opened.add(i.id):opened.delete(i.id)};
+ if(opened.has(i.id))set(true);else b.setAttribute('aria-expanded',false);
+ b.onclick=()=>{const on=!box.classList.contains('open');if(on&&!hold.firstChild){hold.append(detail(i));void fold.offsetHeight}set(on)};
+ return box}
 function kinds(){ // 出来事の種類は、届いている書類にあるものだけを選べるようにする
  const box=$('events-show'),now=box.value,count={};
  for(const i of data.items)if(i.cat==='events'&&i.detail.kind)count[i.detail.kind]=(count[i.detail.kind]||0)+1;
@@ -192,10 +304,12 @@ function kinds(){ // 出来事の種類は、届いている書類にあるも�
  for(const k of Object.keys(count).sort((a,b)=>count[b]-count[a]))VIEWS.events.show.push([`${k}（${count[k]}）`,i=>i.detail.kind===k,k]);
  box.replaceChildren(...VIEWS.events.show.map(v=>new Option(v[0],v[2]||v[0])));
  box.value=[...box.options].some(o=>o.value===now)?now:VIEWS.events.show[0][0]}
-function draw(){
+// only: 描き直す分類。move: 行を順番に出すか
+function draw(only,move){
  if(!data)return;
  const q=$('q').value.normalize('NFKC').trim().toLowerCase();
  for(const[c]of CATS){
+  if(only&&only!==c)continue;
   const list=$(c+'-list'),show=$(c+'-show'),sort=$(c+'-sort'),view=VIEWS[c];list.replaceChildren();
   const all=data.items.filter(i=>i.cat===c),keep=view.show[show.selectedIndex][1],by=sort&&view.sort[sort.selectedIndex][1];
   show.classList.toggle('set',show.selectedIndex>0);if(sort)sort.classList.toggle('set',sort.selectedIndex>0);
@@ -208,27 +322,81 @@ function draw(){
   let last='';const max=shown[c]||FIRST;
   for(const i of hit.slice(0,max)){const d=i.at.slice(0,10);if(!by&&d!==last){list.append(el('h3','day',day(d)));last=d}list.append(item(i,by))}
   if(!hit.length)list.append(el('p','empty',all.length?'この条件に合う書類はありません。':data.errors.length?'取得できていない日があります。':`この${span(c)}に提出された書類はありません。`));
-  if(hit.length>max){const b=el('button','more',`続きを見る（あと${hit.length-max}件）`);b.onclick=()=>{shown[c]=max+STEP;draw()};list.append(b)}
+  if(hit.length>max){const b=el('button','more',`続きを見る（あと${hit.length-max}件）`);b.onclick=()=>{shown[c]=max+STEP;draw(c);const added=[...list.querySelectorAll('.item')].slice(max);rise(added);grow(list,0);if(added[0])added[0].firstChild.focus({preventScroll:true})};list.append(b)}
+  if(move){rise([...list.children],first?260:0);grow(list,first?320:60)}
  }}
-function tab(c){for(const[k]of CATS){$(k).classList.toggle('on',k===c);$('tab-'+k).setAttribute('aria-pressed',k===c)}}
-function choose(c,what,label,options){const s=el('select');s.id=`${c}-${what}`;s.setAttribute('aria-label',label);s.append(...options.map(v=>new Option(v[0])));s.onchange=()=>{delete shown[c];draw()};return s}
+// 棒は0から伸ばす
+function grow(box,wait){if(calm.matches)return;box.classList.add('pre');void box.offsetWidth;setTimeout(()=>box.classList.remove('pre'),wait)}
+function tab(c,move){for(const[k]of CATS){$(k).classList.toggle('on',k===c);$('tab-'+k).setAttribute('aria-pressed',k===c)}if(move&&data){rise([...$(c+'-list').children]);grow($(c+'-list'),60)}}
+const phone=matchMedia('(max-width:719px)');
+function go(c){tab(c,phone.matches);history.replaceState(null,'','#'+c);
+ const top=$(c).getBoundingClientRect().top;if(phone.matches?top<0:true)$(c).scrollIntoView({behavior:calm.matches||phone.matches?'auto':'smooth'})}
+function choose(c,what,label,options){const s=el('select');s.id=`${c}-${what}`;s.setAttribute('aria-label',label);s.append(...options.map(v=>new Option(v[0])));s.onchange=()=>{delete shown[c];draw(c,true)};return s}
 for(const[c,name,short,note]of CATS){
- const s=el('section');s.id=c;const h=el('div','head'),n=el('p'),p=el('div','pick');n.id=c+'-count';
+ const s=el('section','hud');s.id=c;s.dataset.c=c;const h=el('div','head'),n=el('p'),p=el('div','pick');n.id=c+'-count';
  p.append(choose(c,'show',name+'の絞り込み',VIEWS[c].show));if(VIEWS[c].sort)p.append(choose(c,'sort',name+'の並び順',VIEWS[c].sort));else p.style.gridTemplateColumns='1fr';
  h.append(el('h2','',name),el('p','note',note),n,p);const l=el('div');l.id=c+'-list';s.append(h,l);$('main').append(s);
- const b=el('button','',short);b.id='tab-'+c;b.dataset.c=c;b.onclick=()=>{tab(c);history.replaceState(null,'','#'+c);if($('tabs').getBoundingClientRect().top<=0)$(c).scrollIntoView()};$('tabs').append(b)}
+ const b=el('button','',short);b.id='tab-'+c;b.dataset.c=c;b.onclick=()=>go(c);$('tabs').append(b);
+ const g=el('section','gauge hud');g.id='g-'+c;g.dataset.c=c;$('cockpit').append(g)}
 tab(CATS.some(c=>'#'+c[0]===location.hash)?location.hash.slice(1):'holders');
+
+// 計器: 分類ごとの件数と内訳。内訳を押すと、その条件で一覧を絞り込む
+const STATS={holders:[[1,'emerald'],[2,'red'],[3,'cyan']],buybacks:[[1,'amber'],[2,'emerald'],[3,'cyan']],results:[[1,'emerald'],[2,'red']]};
+function gauges(){
+ for(const[c,name]of CATS){
+  const all=data.items.filter(i=>i.cat===c),view=VIEWS[c].show,box=$('g-'+c);
+  const list=(STATS[c]||[3,4,5].map(n=>[n,'red'])).filter(s=>view[s[0]]);
+  const head=el('button','gname'),label=el('span','',name),num=el('b','','0');head.type='button';label.append(' ',el('small','',span(c)));head.append(label,num);head.onclick=()=>go(c);
+  box.replaceChildren(head);count(num,all.length);
+  for(const[n,color]of list){const hit=all.filter(view[n][1]).length,b=el('button','stat'),v=el('b','','0'),bar=seg(all.length?hit/all.length*100:0);
+   b.type='button';b.style.setProperty('--k',`var(--${color})`);b.append(el('span','',view[n][0].replace(/（.*/,'')),bar,v);count(v,hit);
+   b.setAttribute('aria-label',`${name}を「${view[n][0]}」で絞り込む、${hit}件`);b.onclick=()=>{$(c+'-show').selectedIndex=n;delete shown[c];draw(c,true);go(c)};box.append(b)}
+ }
+ grow($('cockpit'),first?200:0)}
+
+const NS='http://www.w3.org/2000/svg';
+function svg(cls,parts,t){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-200 -200 400 400');s.setAttribute('class',cls);if(t)s.style.setProperty('--t',t);
+ for(const[tag,a]of parts){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);s.append(e)}return s}
+const ring=(r,stroke,width,dash)=>['circle',{r,stroke,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})}];
+function core(){
+ const box=$('dial'),total=data.items.length,deg=n=>n*Math.PI/180,gap=4;
+ const arcs=[],dots=[];let at=-90;
+ for(const[c]of CATS){
+  const all=data.items.filter(i=>i.cat===c),size=total?all.length/total*360:0,len=Math.max(0,size-gap),r=158,L=2*Math.PI*r*len/360,a=deg(at+gap/2),b=deg(at+gap/2+len);
+  if(len>0)arcs.push(['path',{class:'arc','data-c':c,'data-len':L,d:`M${r*Math.cos(a)} ${r*Math.sin(a)}A${r} ${r} 0 ${len>180?1:0} 1 ${r*Math.cos(b)} ${r*Math.sin(b)}`,'stroke-dasharray':`${L} 1200`,'stroke-dashoffset':first&&!calm.matches?L:0}]);
+  // 直近の提出日の書類を点にする。半径は提出時刻(9時=内側、18時=外側)、角度は重ならないように散らすだけで意味はない
+  const last=all.length?all[0].at.slice(0,10):'',today=all.filter(i=>i.at.startsWith(last)).slice(0,90);
+  today.forEach((i,k)=>{const h=+i.at.slice(11,13)+i.at.slice(14,16)/60,q=70+Math.max(0,Math.min(1,(h-9)/9))*62,w=deg(at+gap/2+len*(.04+.92*((k*.618034+.5)%1)));dots.push(['circle',{class:'blip','data-c':c,r:2.6,cx:q*Math.cos(w),cy:q*Math.sin(w)}])});
+  at+=size}
+ if(!box.firstChild){
+  const sweep=el('div','sweep spin');sweep.style.setProperty('--t','7s');
+  const hub=el('div','hub'),mid=el('div');mid.append(el('b','','0'),el('span','','件'));hub.append(mid);
+  box.append(svg('',[ring(196,'rgba(56,217,255,.35)',1),ring(140,'rgba(56,217,255,.4)',1),ring(105,'rgba(56,217,255,.22)',1),ring(72,'rgba(56,217,255,.22)',1),['path',{d:'M-140 0H140M0-140V140',stroke:'rgba(56,217,255,.16)'}]]),
+   svg('spin',[ring(188,'rgba(56,217,255,.6)',9,'1.5 8.34'),ring(178,'#38d9ff',2,'90 283')],'80s'),
+   svg('spin back',[ring(147,'rgba(56,217,255,.55)',2,'46 108'),ring(147,'#c9f6ff',4,'6 456')],'46s'),sweep,svg('fixed',[]),hub)}
+ const now=svg('fixed',[...arcs,...dots]);box.querySelector('.fixed').replaceWith(now);
+ count(box.querySelector('.hub b'),total);
+ if(first)setTimeout(()=>now.querySelectorAll('.arc').forEach(a=>a.setAttribute('stroke-dashoffset',0)),260)}
+// 見えていないときは回転を止める
+let seen=true;const pause=()=>$('cockpit').classList.toggle('rest',!seen||document.hidden);
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;pause()}).observe($('dial'));document.addEventListener('visibilitychange',pause);
+function status(){ // 平日の日中に3時間、それ以外は3日を超えて新しくならなければ「遅れ」
+ const s=$('status'),set=(k,t)=>{s.dataset.s=k;s.textContent=t};
+ if(!data)return set('bad','OFFLINE');
+ const old=(Date.now()-new Date(data.fetched_at||0))/36e5,j=new Date(Date.now()+324e5),busy=j.getUTCDay()%6&&j.getUTCHours()>=13&&j.getUTCHours()<18;
+ set(old>(busy?3:72)?'bad':data.errors.length?'warn':'ok',old>(busy?3:72)?'DELAYED':data.errors.length?'PARTIAL':'OPERATIONAL');
+ $('stamp').textContent=data.fetched_at?`最終取得 ${+data.fetched_at.slice(5,7)}/${+data.fetched_at.slice(8,10)} ${data.fetched_at.slice(11,16)}`:'最終取得 不明'}
 function notice(text){$('notice').hidden=!text;$('notice').textContent=text||''}
 async function load(){
  try{
   const r=await fetch('data.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
   const next=await r.json();if(data&&data.generated_at===next.generated_at)return;
-  data=next;const g=data.generated_at;
-  $('stamp').textContent=`最終更新 ${day(g.slice(0,10))} ${g.slice(11,16)}`;$('stamp').append(el('i','','　平日9時半ごろ〜18時ごろに、約1時間おきに更新'));
-  notice(data.errors.length?`一部の情報を取得できませんでした（${data.errors.length}か所）。表示されていない書類があるかもしれません。`:'');kinds();draw();
- }catch(e){notice('データを読み込めませんでした。少し待ってから開き直してください。');if(!data)$('stamp').textContent='最終更新 不明'}}
+  data=next;
+  notice(data.errors.length?`一部の情報を取得できませんでした（${data.errors.length}か所）。表示されていない書類があるかもしれません。`:'');kinds();status();core();gauges();draw(null,first);
+  if(first){rise([...document.querySelectorAll('.cockpit>*,main>section')]);first=false}
+ }catch(e){notice('データを読み込めませんでした。少し待ってから開き直してください。');status();if(!data)$('stamp').textContent='最終取得 不明'}}
 $('q').addEventListener('input',()=>{shown={};draw()});
-load();setInterval(load,6e5);
+load();setInterval(()=>{load();if(data)status()},6e5);
 </script>
 </body>
 </html>

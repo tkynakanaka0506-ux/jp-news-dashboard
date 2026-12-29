@@ -311,6 +311,23 @@ class PublishTest(unittest.TestCase):
         for text in ("は買っていません", "買い付けの金額を読み取れませんでした", "中身を読み取り中です", "中身を読み取れませんでした"):
             self.assertIn(text, page)
 
+    def test_page_motion_is_safe_and_light(self):
+        page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
+        # 数え上げるのは件数だけ。金額や比率の途中の値を、本当の値と見間違えさせない
+        calls = re.findall(r"(?<!function )\bcount\(([^;]+?)\);", page)
+        self.assertEqual(sorted(calls), ["box.querySelector('.hub b'),total", "num,all.length", "v,hit"])
+        self.assertIn("prefers-reduced-motion:reduce", page[:page.index("</style>")])
+        self.assertIn("calm.matches", page[page.index("function rise("):page.index("function count(")])
+        self.assertIn("new IntersectionObserver", page)  # 見えていないときは回転を止める
+        self.assertNotRegex(page, r"<script[^>]+src=")  # 外部の部品を読み込まない
+
+    def test_status_does_not_claim_to_be_fine_when_data_is_missing(self):
+        page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
+        status = page[page.index("function status()"):page.index("function notice(")]
+        for word in ("OFFLINE", "DELAYED", "PARTIAL", "OPERATIONAL"):
+            self.assertIn(word, status)
+        self.assertIn("data.fetched_at", status)
+
     def test_workflow_does_not_force_push_or_publish_from_a_pr(self):
         yml = (ROOT / ".github/workflows/radar.yml").read_text(encoding="utf-8")
         self.assertNotRegex(yml, r"push[^\n]*(--force|-f\b)")
