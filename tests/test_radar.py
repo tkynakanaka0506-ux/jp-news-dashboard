@@ -11,8 +11,8 @@ from datetime import datetime
 from pathlib import Path
 
 from newssite import statefile
-from disclosure import archive, edinet, extract, verify, watch
-from disclosure.build import JST, due, update
+from disclosure import archive, edinet, extract, history, verify, watch
+from disclosure.build import JST, due, losses, update
 
 ROOT = Path(__file__).resolve().parent.parent
 HEAD = ["要素ID", "項目名", "コンテキストID", "相対年度", "連結・個別", "期間・時点", "ユニットID", "単位", "値"]
@@ -262,7 +262,7 @@ class UpdateTest(unittest.TestCase):
                 i["state"] = "none" if i["id"] == "B1" else "ok"
         api.read.clear()
         again = run(run(state, api), api)
-        self.assertEqual(api.read, ["B1"])
+        self.assertEqual(sorted(api.read), ["B1", "H1"])  # 2回更新しても、読み直しは1回ずつ
         self.assertEqual({i["id"]: i["state"] for i in again["items"]}, {"B1": "ok", "H1": "ok", "B2": "none"})
 
     def test_yesterday_is_read_again_after_the_day_ends(self):
@@ -422,7 +422,7 @@ class PublishTest(unittest.TestCase):
         part = page[page.index("// お気に入り: "):page.index("// 会社別の画面")]
         self.assertEqual(part.count("try{"), 2)  # 保存できない設定でも、画面は止めない
         self.assertNotRegex(part, r"fetch\(|sendBeacon|XMLHttp")
-        self.assertEqual(len(re.findall(r"\bfetch\(", page)), 1)  # 通信はデータの読み込みだけ
+        self.assertEqual(len(re.findall(r"\bfetch\(", page)), 2)  # 通信はデータと会社別の履歴の読み込みだけ
         # お気に入りだけを見ているとき、最初から選ばれている「総会の結果を除く」で隠さない
         self.assertIn("(q||favOnly)&&c==='events'", page)
         self.assertIn("登録はこのブラウザの中にだけ保存されます", part)
@@ -433,7 +433,7 @@ class PublishTest(unittest.TestCase):
         publish = yml[yml.index("- name: 公開"):]
         self.assertIn("github.event_name != 'pull_request'", publish)
         self.assertNotIn("group: update-dashboard", yml)  # ニュースの更新の順番待ちに入り込まない
-        self.assertTrue(re.search(r"git add radar/data\.json disclosure/archive\n", publish))
+        self.assertTrue(re.search(r"git add radar/data\.json radar/history disclosure/archive\n", publish))
 
 
 class EventReadingTest(unittest.TestCase):
@@ -551,18 +551,94 @@ class FixTest(unittest.TestCase):
         api = FakeApi({"2026-12-28": [doc("S2", "190")], "2026-12-25": [doc(submitDateTime="2026-12-25 15:00")]}, rows)
         api.text = "2026年12月24日に提出した臨時報告書 【訂正事項】 沿革 【訂正箇所】"
         got = {i["id"]: i for i in run({}, api)["items"]}
-        self.assertEqual(got["S2"]["fix"], {"text": "沿革", "of": "2026-12-25"})
+        self.assertEqual(got["S2"]["fix"], {"text": "沿革", "of": "2026-12-25", "id": "S1"})
         self.assertNotIn("fix", got["S1"])
         api.broken, state = {"text"}, {}
         for _ in range(3):
             state = run(state, api)
-        self.assertEqual([(i["state"], i.get("fix")) for i in state["items"] if i["id"] == "S2"], [("ok", {"of": "2026-12-25"})])
+        self.assertEqual([(i["state"], i.get("fix")) for i in state["items"] if i["id"] == "S2"], [("ok", {"of": "2026-12-25", "id": "S1"})])
 
     def test_page_shows_the_correction_first(self):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
         self.assertIn("if(i.fixed)face.append(fixed(i));body(i,face)", page)
         self.assertIn("if(i.fix?.gone)i.detail={}", page)  # 取り下げた書類の比率を、有効な数字のように出さない
         self.assertIn("const end=i.period||i.title.match(", page)  # 何期も並ぶ訂正で、どの期かが分かる
+
+
+def holding(doc_id, at, ratio, before=None, on=None, by="E1", **extra):
+    return {"id": doc_id, "cat": "holders", "at": at, "filer": "テスト投資", "by": by, "code": "1001", "state": "ok",
+            "detail": {k: v for k, v in (("ratio", ratio), ("before", before), ("on", on)) if v is not None}, **extra}
+
+
+class HistoryTest(unittest.TestCase):
+    def test_points_are_placed_on_the_day_the_ratio_changed(self):
+        # 実例(2026-12-25): 6回分の変更を1分おきに出した株主。提出日で並べると、推移が1点に潰れる
+        got = history.trends([holding("A", "2026-12-25 16:07", 19.85, 19.99, "2026-10-01"), holding("B", "2026-12-25 16:12", 16.58, 19.85, "2026-12-20")])
+        self.assertEqual(got[0]["points"], [["2026-10-01", 19.85], ["2026-12-20", 16.58]])
+        self.assertEqual(got[0]["start"], 19.99)
+
+    def test_a_date_after_the_filing_is_a_typo(self):
+        self.assertEqual(history.trends([holding("A", "2026-12-25 16:07", 5, on="2027-12-20")])[0]["points"], [["2026-12-25", 5]])
+
+    def test_collection_start_is_when_every_category_is_complete(self):
+        with tempfile.TemporaryDirectory() as d:
+            history.build([holding("A", "2026-12-16 10:00", 5), {**holding("B", "2026-11-25 10:00", None), "cat": "buybacks"}], Path(d) / "h", Path(d))
+            self.assertEqual(json.loads((Path(d) / "h/1001.json").read_text(encoding="utf-8"))["since"], "2026-12-16")
+
+    def test_corrections_replace_and_withdrawals_remove(self):
+        a, b = holding("A", "2026-12-01 10:00", 10, on="2026-11-30"), holding("B", "2026-12-02 10:00", 9, on="2026-11-30", fix={"id": "A"})
+        c = holding("C", "2026-12-03 10:00", 8, on="2026-11-30", fix={"id": "A"})
+        self.assertEqual(history.trends([a, b, c])[0]["points"], [["2026-11-30", 8]])
+        # 訂正だけの取り下げは元の値に戻し、元の書類の取り下げは推移から消す
+        self.assertEqual(history.trends([a, b, holding("D", "2026-12-04 10:00", 9, fix={"id": "B", "gone": True})])[0]["points"], [["2026-11-30", 10]])
+        self.assertEqual(history.trends([a, b, holding("D", "2026-12-04 10:00", 9, fix={"id": "A", "gone": True})]), [])
+
+    def test_same_holder_is_followed_by_number_not_by_name(self):
+        rows = [holding("A", "2026-01-05 10:00", 5), {**holding("B", "2026-12-05 10:00", 6), "filer": "新しい社名"}, holding("C", "2026-12-06 10:00", 7, by="E2")]
+        self.assertEqual([(t["name"], len(t["points"])) for t in history.trends(rows)], [("テスト投資", 1), ("新しい社名", 2)])
+
+    def test_file_has_old_documents_and_is_written_only_when_changed(self):
+        with tempfile.TemporaryDirectory() as d:
+            archive.save([holding("A", "2025-01-05 10:00", 5)], ["2025-01-05"], Path(d) / "a")
+            new = [holding("B", "2026-12-05 10:00", 6), {**holding("X", "2026-12-05 10:00", 6), "code": "../x"}]
+            self.assertEqual(history.build(new, Path(d) / "h", Path(d) / "a"), 1)
+            self.assertEqual(history.build(new, Path(d) / "h", Path(d) / "a"), 0)
+            got = json.loads((Path(d) / "h/1001.json").read_text(encoding="utf-8"))
+            self.assertEqual(([i["id"] for i in got["items"]], got["since"]), (["B", "A"], "2025-01-05"))
+
+    def test_old_items_get_the_holder_number_by_reading_the_list_again(self):
+        api = FakeApi({"2026-12-25": [doc(submitDateTime="2026-12-25 15:00", edinetCode="E9")]})
+        state = run({}, api)
+        state["items"][0].pop("by")
+        self.assertEqual(run(state, api)["items"][0]["by"], "E9")
+        self.assertEqual(api.read, ["S1"])  # 中身は読み直さない
+
+
+class ScreenTestRunsTest(unittest.TestCase):
+    def test_screen_test_always_runs_on_pull_requests_but_never_stops_the_news(self):
+        radar = (ROOT / ".github/workflows/radar.yml").read_text(encoding="utf-8")
+        self.assertRegex(radar, r"if: github\.event_name == 'pull_request'\n        env:\n          RADAR_BROWSER: '1'.*\n        run: python3 -m unittest tests\.test_radar_browser")
+        self.assertIn("'tests/*radar*'", radar)
+        self.assertNotIn("RADAR_BROWSER", (ROOT / ".github/workflows/update.yml").read_text(encoding="utf-8"))
+
+
+class LossTest(unittest.TestCase):
+    """読み方の直しで、別の書類の金額が消えたことがある。まとめて消えたら公開しない。"""
+
+    def test_mass_loss_is_found_and_small_changes_are_not(self):
+        before = {"items": [holding(f"H{n}", "2026-12-25 10:00", 5 + n) for n in range(40)]}
+        after = json.loads(json.dumps({**before, "generated_at": "2026-12-28T16:00:00+09:00"}))
+        for i in after["items"][:4]:
+            i["detail"] = {}
+        self.assertEqual(losses(before, after), [])
+        for i in after["items"][:5]:
+            i["detail"] = {}
+        self.assertIn("ratioが40件中5件で消えた", losses(before, after)[0])
+        self.assertIn("書類が40件中20件", losses(before, {**after, "items": after["items"][20:]})[0])
+
+    def test_documents_that_left_the_window_are_not_losses(self):
+        before = {"items": [holding(f"H{n}", "2026-12-01 10:00", 5) for n in range(40)]}
+        self.assertEqual(losses(before, {"items": [], "generated_at": "2026-12-28T16:00:00+09:00"}), [])
 
 
 class ArchiveTest(unittest.TestCase):
@@ -657,6 +733,9 @@ class VerifyTest(unittest.TestCase):
         self.assertTrue(all(ok for _, ok, _ in verify.check(item, text)))
         item["detail"]["ratio"] = 2.0
         self.assertFalse(verify.check(item, text)[0][1])
+        # 実例(2026-12-28): 書類に「32.8」とあり、「32.80」と違うと誤って判定した
+        item["detail"]["ratio"] = 32.8
+        self.assertTrue(verify.check(item, "A社7203上記提出者の株券等保有割合(%)32.8")[0][1])
 
 
 if __name__ == "__main__":

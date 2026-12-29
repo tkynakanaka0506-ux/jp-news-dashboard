@@ -1,0 +1,50 @@
+<!DOCTYPE html><meta charset="utf-8"><title>開示レーダーの操作テスト</title><body style="margin:0"><script>
+// tests/test_radar_browser.py が本物のChromeで開く。画面を枠(iframe)の中で幅を変えながら動かし、結果をサーバーへ送る
+const out=[],sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const until=async(f,what)=>{for(let n=0;n<100;n++){try{const v=f();if(v)return v}catch{}await sleep(50)}throw new Error('待っても出ない: '+what)};
+async function open(width,hash=''){
+ document.querySelector('iframe')?.remove();
+ const f=document.createElement('iframe');f.style=`width:${width}px;height:800px;border:0;display:block`;f.src='radar/index.html'+hash;document.body.append(f);
+ await until(()=>f.contentWindow.location.pathname.endsWith('radar/index.html')&&f.contentDocument.body,'ページ');
+ const w=f.contentWindow,d=f.contentDocument;w.addEventListener('error',e=>out.push([false,`${width}px 画面のエラー: ${e.message}`]));w.addEventListener('unhandledrejection',e=>out.push([false,`${width}px 画面のエラー: ${e.reason}`]));
+ return{w,d,$:q=>d.querySelector(q),$$:q=>[...d.querySelectorAll(q)]}}
+const seen=e=>e&&e.getClientRects().length>0&&e.ownerDocument.defaultView.getComputedStyle(e).visibility!=='hidden';
+async function run(width){
+ const ok=(v,what)=>out.push([!!v,`${width}px ${what}`]);
+ // どの画面でも成り立つべきこと
+ const sound=(p,where)=>{
+  ok(p.d.documentElement.scrollWidth<=width,`${where}: 横にはみ出さない(${p.d.documentElement.scrollWidth})`);
+  const ids=p.$$('[id]').map(e=>e.id);ok(new Set(ids).size===ids.length,`${where}: idが重ならない`);
+  ok(!p.$('button button,button a,a button,a a'),`${where}: 押す部品が入れ子でない`);
+  ok(p.$$('.row').every(e=>e.getAttribute('aria-controls')===null||p.d.getElementById(e.getAttribute('aria-controls'))),`${where}: 開く先がある`);
+  const cut=p.$$('.hex').filter(e=>seen(e)&&!e.querySelector('select,input')&&!(e.id==='fav'&&width<720)&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent);ok(!cut.length,`${where}: ボタンの文字がはみ出さない ${cut}`)};
+ let p=await open(width);
+ await until(()=>p.$('.item'),'一覧');sound(p,'一覧');
+ ok(seen(p.$('main .item'))&&seen(p.$('.dial'))&&seen(p.$('#q'))&&seen(p.$('#fav')),'一覧: 計器・検索・お気に入り・書類が見える');
+ // 行を開く
+ const list=p.$$('main>section').find(seen),row=[...list.querySelectorAll('.item')].find(i=>i.querySelector('.who')?.textContent.includes('第一'));
+ ok(row,'会社名のリンクがある');row.querySelector('.row').click();await sleep(20);ok(row.classList.contains('open')&&seen(row.querySelector('.link')),'行を押すと詳細が開く');
+ // 星
+ row.querySelector('.star').click();ok(p.$('#fav b').textContent==='1'&&row.classList.contains('open'),'星で登録でき、行は閉じない');
+ // 会社ページへ行き、元の位置に戻る
+ row.scrollIntoView({block:'center'});await sleep(30);const y=p.w.scrollY;row.querySelector('.who').click();
+ await until(()=>p.$('.trend'),'推移');sound(p,'会社ページ');
+ for(const[q,what]of[['.card h2','会社名'],['.card .stat','分類の件数'],['.docs .row','書類'],['.back button','戻るボタン'],['.trend .chart','推移の線']])ok(seen(p.$(q)),`会社ページ: ${what}が見える`);
+ ok(p.w.scrollY===0,'会社ページ: 先頭から始まる');ok(p.$$('.cockpit,main,#tabs').every(e=>!seen(e)),'会社ページ: 一覧は隠れる');
+ ok(p.$$('.docs .item').length===5,`会社ページ: 過去の書類も出る(${p.$$('.docs .item').length})`);
+ const t=p.$('.trend');ok(t.querySelector('.name b').textContent==='7.50%','推移: 訂正後の値を使う '+t.querySelector('.name b').textContent);
+ t.querySelector('.row').click();await sleep(20);ok(t.querySelectorAll('tr').length===4,`推移: 押すと数字の表が開く(${t.querySelectorAll('tr').length})`);
+ p.$('.card .stat:not([disabled])').click();ok(p.$$('.docs .item').length<5,'会社ページ: 分類で絞れる');
+ p.$('.back button').click();await until(()=>seen(p.$('.cockpit')),'一覧に戻る');await sleep(60);ok(Math.abs(p.w.scrollY-y)<3,`元の位置に戻る(${y}→${p.w.scrollY})`);sound(p,'戻った一覧');
+ // お気に入りだけ
+ p.$('#fav').click();await sleep(60);ok(p.$$('main .star').length&&p.$$('main .star').every(e=>e.dataset.code==='1001'),'お気に入りだけに絞れる');sound(p,'お気に入り');
+ // 直接開く・履歴の無い会社・履歴を読めない会社・取り下げ
+ p=await open(width,'#c/1001');await until(()=>p.$('.trend'),'直接開いた推移');ok(p.$('#fav b').textContent==='1','お気に入りが残る');
+ p.$('.back button').click();await until(()=>seen(p.$('.cockpit')),'直接開いた後の一覧');ok(seen(p.$('main .item')),'直接開いた後も一覧に戻れる');
+ p=await open(width,'#c/9998');await until(()=>p.$('.docs .empty'),'書類の無い会社');await sleep(150);ok(!p.$('.docs').textContent.includes('読み込めません'),'履歴が無い会社を、失敗と言わない');
+ p=await open(width,'#c/9999');await until(()=>p.$('.docs')?.textContent.includes('読み込めませんでした'),'履歴の失敗');ok(true,'履歴を読めないときは、そう言う');
+ p=await open(width,'#c/1002');await until(()=>p.$('.docs .flag'),'取り下げ');ok(p.$('.docs').textContent.includes('取り下げ')&&![...p.$$('.docs .item')].find(i=>i.textContent.includes('取り下げ')).querySelector('.big'),'取り下げた書類の数字を出さない');
+ p.w.localStorage.clear()}
+(async()=>{for(const w of JSON.parse(decodeURIComponent(location.hash.slice(1)))){try{await run(w)}catch(e){out.push([false,`${w}px ${e.message}`])}}
+ await fetch('result',{method:'POST',body:JSON.stringify(out)})})()
+</script>
