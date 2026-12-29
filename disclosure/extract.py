@@ -402,7 +402,7 @@ PLACES = [(re.compile(p), name) for p, name in (
     (r"貸借対照表(?!関係)|財政状態計算書", "貸借対照表"), (r"(?<!包括)(?<!及び包括)損益計算書(?!関係)", "損益計算書"),
     (r"キャッシュ・フロー計算書(?!関係)", "キャッシュ・フロー計算書"), (r"株当たり(?:情報|利益)", "1株あたりの数字"),
     (r"注記", "決算の注記"), (r"監査報告書|期中レビュー報告書", "監査報告書"), (r"提出会社の親会社等", "親会社の情報"),
-    (r"発行済株式】|株式の総数", "発行済株式の数"), (r"電話番号", "連絡先"),
+    (r"発行済株式】|株式の総数等", "発行済株式の数"), (r"電話番号", "連絡先"),
     (r"内部統制報告", "内部統制"), (r"XBRLデータ", "データの形式"),
     (r"(?<!株式の)保有状況", "自己株式の保有数"), (r"処理状況", "自己株式の処分"), (r"取得状況", "自社株の取得状況"),
     (r"議決権の数、当該決議事項が可決", "議案の賛成・反対の数"), (r"決議事項の内容", "議案の内容"),
@@ -413,12 +413,13 @@ PLACES = [(re.compile(p), name) for p, name in (
     (r"株式(?:交換|移転|交付)比率|割当ての内容", "割当ての内容"), (r"取得価額|取得対価", "取得額"),
 )]
 HOLDER_PLACES = [(re.compile(p), name) for p, name in (
-    (r"株券等保有割合|保有割合", "保有割合"), (r"発行済株式等?総数", "発行済株式の数"),
+    (r"保有割合(?!が)", "保有割合"), (r"発行済株式等?総数", "発行済株式の数"),
     (r"保有株券等の(?:内訳|数)|保有潜在株券", "保有株数の内訳"), (r"60日間", "最近60日の売買"), (r"取得資金", "取得の資金"),
     (r"担保契約", "担保などの契約"), (r"保有目的", "保有の目的"), (r"重要提案行為", "重要提案行為"),
     (r"共同保有者の総数", "共同保有者の数"), (r"委任状", "委任状の添付"), (r"報告書連番|【?提出書類】?|提出書類名|変更報告書No\s*正", "報告書の番号"),
     (r"根拠条文", "根拠の条文"), (r"報告義務発生日", "報告の基準日"), (r"変更報告書提出事由|提出事由", "提出の理由"), (r"【?提出先】?", "提出先"),
     (r"住所又は|所在地|住所", "住所"), (r"氏名又は名称|代表者氏名|代表者の?役職", "氏名・名称"), (r"事業内容", "事業内容"), (r"生年月日", "生年月日"),
+    (r"添付書類", "添付書類"), (r"提出形態", "提出の形"), (r"提出者の概要】?(?!\s*[1-9]?\s*【)", "提出者の情報"),
     (r"証券コード", "証券コード"), (r"発行者の名称|発行者に関する事項", "対象の会社の情報"),
 )]
 SUBMITTED = re.compile(r"(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:付|に)[^。年]{0,160}?提出")
@@ -433,7 +434,7 @@ def _places(text, table):
 
 
 def read_fix(text, holder=False):
-    """訂正報告書の本文から {of: 元の書類の提出日, text: 直した欄}。読めないものは入れない。"""
+    """訂正報告書の本文から {of: 元の書類の提出日, text: 直した欄, gone: 取り下げか}。読めないものは入れない。"""
     text = clean(text) or ""
     head = re.search(r"【訂正(?:事項|内容|箇所)】", text)
     if not head:
@@ -446,11 +447,16 @@ def read_fix(text, holder=False):
     parts = re.split(r"[(（]?訂正前[)）]?", rest)
     places = _places(listed[0] if len(listed) > 1 else parts[0], table)
     if not places or (len(listed) == 1 and not holder):
-        # 直した欄の一覧が無い書類。「(訂正前)」のすぐ前の見出しと、最初の引用の書き出しを見る
-        quoted = [re.split(r"[(（]?訂正後[)）]?", p)[0] for p in parts[1:]]
-        near = [listed[0][:1500] if len(listed) == 1 and len(parts) == 1 else parts[0][-150:]] + [p[-45:] for p in parts[1:-1]]
-        places = _places(" ／ ".join(near), table) or _places(" ／ ".join(q[:1500 if holder else 70] for q in quoted), table)
-    out = {"text": places}
+        # 直した欄の一覧が無い書類。「(訂正前)」のすぐ前の見出しと、引用の先頭にある見出しを、出てくる順に見る
+        near = [listed[0][:1500] if len(listed) == 1 and len(parts) == 1 else parts[0][-150:]] + [p[-45:] for p in parts[1:]]
+        seen = []
+        for n, quote in enumerate(parts[1:]):
+            heads = re.match(r"(?:[^【】]{0,20}【[^】]*】)*", quote)[0]
+            last = heads[heads.rfind("【"):] if heads else ""
+            seen += [near[n], last if _places(last, table) else heads or (quote[:70])]
+        places = _places(" ／ ".join(seen or near), table)
+    gone = bool(holder and re.search(r"取り?下げ", parts[0]))  # 訂正ではなく、前の書類を無かったことにする届け
+    out = {"text": None if gone else places, "gone": gone}
     if m := (HOLDER_SUBMITTED if holder else SUBMITTED).search(parts[0] if holder else reason):
         out["of"] = f"{m[1]}-{int(m[2]):02}-{int(m[3]):02}"
     return {k: v for k, v in out.items() if v}

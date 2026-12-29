@@ -417,7 +417,7 @@ function detail(i){
  return box}
 // 訂正書類: 新しい決算や売買と見間違えないよう、いつの書類の何を直したかを先に出す
 function fixed(i){const f=i.fix||{},p=el('p','text fixed');
- p.append(el('span','flag','訂正'),`${f.of?date(f.of):'以前'}に出した書類の訂正です。${f.text?'直した所：'+f.text:''}`);return p}
+ p.append(el('span','flag','訂正'),`${f.of?date(f.of):'以前'}に出した書類の${f.gone?'取り下げ':'訂正'}です。${f.text?'直した所：'+f.text:''}`);return p}
 function item(i,dated){
  const box=el('article','item'),face=el('div','face'),b=el('button','row'),fold=el('div','fold'),hold=el('div'),label=CATS.find(c=>c[0]===i.cat)[1];b.type='button';fold.id=(firm?'f-':'d-')+i.id;b.setAttribute('aria-controls',fold.id);
  b.setAttribute('aria-label',`${i.company||''} ${label}の詳細`);

@@ -526,6 +526,17 @@ class FixTest(unittest.TestCase):
                                "(訂正前) 第2【提出者に関する事項】 (5)【最近60日間の取得又は処分の状況】 2026年12月14日 新株予約権 (訂正後) 省略", True)
         self.assertEqual(got, {"text": "最近60日の売買"})  # 売買の日や基準日を、提出日と取り違えない
 
+    def test_quoted_headings_and_withdrawal(self):
+        # 実例: 1つ目の引用(最近60日)を見落とし、2つ目だけを出していた
+        got = extract.read_fix("【訂正事項】 訂正箇所 以下のとおり。(訂正前) 第2【提出者に関する事項】 1【提出者(大量保有者)/1】 (5)【最近60日間の取得又は処分の状況】 数量 "
+                               "(訂正後) 省略 (訂正前) 第2【提出者に関する事項】 (7)【保有株券等の取得資金】 1【取得資金の内訳】 0 (訂正後) 1", True)
+        self.assertEqual(got, {"text": "最近60日の売買、取得の資金"})
+        # 理由の文の「保有割合が増加」を、直した欄と取り違えない
+        got = extract.read_fix("【訂正事項】 訂正箇所 表紙 <訂正前> 提出書類 変更報告書 No.1 変更報告書提出事由 株券等保有割合が1%以上増加したため <訂正後> 省略", True)
+        self.assertEqual(got, {"text": "報告書の番号、提出の理由"})
+        got = extract.read_fix("【訂正事項】 訂正箇所 記載事項訂正のため、取り下げ", True)
+        self.assertEqual(got, {"gone": True})
+
     def test_html_reader_skips_audit_report_and_full_text(self):
         body = io.BytesIO()
         with zipfile.ZipFile(body, "w") as z:
