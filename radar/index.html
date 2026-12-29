@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>開示レーダー（テスト公開）</title>
+<meta name="description" content="上場会社や大株主が国に出した書類を、4つに分けて一覧にするサイト">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23182a4d'/><path d='M16 16 27 9A13 13 0 0 0 16 3z' fill='%23f2b632'/><circle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#182a4d;--ink:#1c2433;--dim:#56617a;--line:#d5dbe6;--bg:#e9edf4;--card:#fff;
+ --holders:#1f6f8b;--buybacks:#8a5a00;--events:#a8324a;--results:#3d5a2a;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-feature-settings:"palt";overflow-wrap:anywhere}
+a{color:inherit}
+:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+header{background:var(--navy);color:#fff;padding:26px max(20px,3vw) 22px}
+.top{max-width:1560px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:34px;font-weight:900;line-height:1.2}
+.lead{margin:4px 0 0;color:#c9d3e8}
+.stamp{margin:8px 0 0;font-size:14px;color:#c9d3e8;font-variant-numeric:tabular-nums}
+.search{flex:0 1 340px}
+.search label{display:block;font-size:14px;margin-bottom:4px;color:#c9d3e8}
+.search input{width:100%;height:46px;border:0;border-radius:6px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.notice{margin:0;padding:12px max(20px,3vw);background:#fff1c9;color:#4a3500}
+.notice[hidden]{display:none}
+nav{display:none}
+main{max-width:1600px;margin:auto;padding:22px max(16px,2.4vw) 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+section{--c:var(--navy);background:var(--card);border-top:5px solid var(--c)}
+#holders,[data-c=holders]{--c:var(--holders)}#buybacks,[data-c=buybacks]{--c:var(--buybacks)}
+#events,[data-c=events]{--c:var(--events)}#results,[data-c=results]{--c:var(--results)}
+.head{padding:14px 18px 12px}
+h2{margin:0;font-size:21px;font-weight:900;color:var(--c)}
+.head p{margin:2px 0 0;font-size:14px;color:var(--dim)}
+.day{margin:0;padding:6px 18px;background:#f1f4f9;font-size:14px;font-weight:700;color:var(--dim)}
+.item{display:block;padding:12px 18px 13px;border-top:1px solid var(--line);text-decoration:none;transition:background .15s}
+.day+.item{border-top:0}
+.item:hover{background:#f7f9fc}
+.name{display:flex;gap:8px;justify-content:space-between;font-weight:700;font-size:16px;line-height:1.45}
+.name span{flex:none;font-weight:400;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.sub{margin:3px 0 0;font-size:14px;color:var(--dim);line-height:1.55}
+.kind{display:inline-block;margin:4px 0 0;font-size:14px;font-weight:700;color:var(--c)}
+.ratio{margin:6px 0 0;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--c)}
+.ratio small{font-size:14px;font-weight:400;color:var(--dim)}
+.bar{position:relative;height:6px;margin:4px 0 2px;background:#e3e8f0}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--c)}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+table{width:100%;margin:6px 0 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:400;font-size:14px;color:var(--dim);padding:1px 0}
+td{text-align:right;padding:1px 0;font-weight:700;white-space:nowrap}
+td+td{font-weight:400;font-size:14px;color:var(--dim);width:6.6em}
+.more{width:100%;min-height:48px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-weight:700;color:var(--c);cursor:pointer}
+.more:hover{background:#f7f9fc}
+.empty{margin:0;padding:22px 18px 26px;color:var(--dim)}
+footer{max-width:1600px;margin:auto;padding:0 max(16px,2.4vw) 50px;color:var(--dim);font-size:14px}
+footer p{margin:0 0 6px;max-width:75ch}
+@media(max-width:1180px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:719px){
+ header{padding:20px 16px 18px}h1{font-size:28px}.search{flex-basis:100%}
+ nav{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-bottom:1px solid var(--line)}
+ nav button{min-height:54px;border:0;border-bottom:4px solid transparent;background:none;font:inherit;font-size:14px;line-height:1.3;padding:4px 2px;color:var(--dim);cursor:pointer}
+ nav button[aria-pressed=true]{border-color:var(--c);color:var(--c);font-weight:700}
+ main{display:block;padding:12px 0 24px}section{display:none}section.on{display:block}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div><h1>開示レーダー</h1>
+    <p class="lead">会社や大株主が国に出した書類を、4つに分けて新しい順に並べています。</p>
+    <p class="stamp" id="stamp" aria-live="polite">読み込んでいます…</p></div>
+  <div class="search"><label for="q">会社名・コード・株主名で絞り込む</label><input id="q" type="search" autocomplete="off"></div>
+</div></header>
+<p class="notice" id="notice" role="status" hidden></p>
+<nav id="tabs" aria-label="分類"></nav>
+<main id="main"></main>
+<footer>
+  <p>出典：<a href="https://disclosure2.edinet-fsa.go.jp/">EDINET閲覧（提出）サイト</a>（金融庁）。同サイトの書類の情報をもとに、開示レーダーが抜き出し・分類・計算をして作成しています。国や金融庁が作成したものではありません。</p>
+  <p>テスト公開中です。自動で読み取っているため、誤りや抜けがあります。必ずリンク先の書類を確かめてください。投資の判断をすすめるものではありません。</p>
+</footer>
+<script>
+const CATS=[
+ ['holders','大株主の動き','大株主','発行済株式の5%を超えて持つ株主の報告'],
+ ['buybacks','自社株買い','自社株買い','会社が自社の株を買い付けた状況の報告'],
+ ['events','重要な出来事','出来事','代表者の交代や合併などの臨時の報告'],
+ ['results','決算の数字','決算','有価証券報告書・半期報告書の主な数字']];
+const FIRST=15,STEP=40,$=id=>document.getElementById(id);
+let data=null,shown={};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const day=d=>{const t=new Date(d+'T00:00:00+09:00');return `${+d.slice(5,7)}月${+d.slice(8,10)}日（${'日月火水木金土'[new Date(t.getTime()+324e5).getUTCDay()]}）`};
+const span=c=>c==='buybacks'?'5週間':'2週間';
+const pct=n=>n.toFixed(2)+'%';
+function yen(n){const a=Math.abs(n),s=n<0?'−':'';
+ if(a>=1e8){const v=a/1e8;return s+v.toLocaleString('ja-JP',{maximumFractionDigits:v>=100?0:1})+'億円'}
+ return s+Math.round(a/1e4).toLocaleString('ja-JP')+'万円'}
+function change([now,before]){
+ if(before==null)return '';
+ if(before>0&&now>=0){const c=(now/before-1)*100;return (c>=0?'+':'−')+Math.abs(c).toLocaleString('ja-JP',{maximumFractionDigits:1})+'%'}
+ if(before>0)return '赤字に転落';
+ return now>0?'黒字に転換':before<0&&now<0?(now>before?'赤字が縮小':'赤字が拡大'):''}
+function body(i,box){
+ const d=i.detail||{};
+ if(i.cat==='holders'){
+  box.append(el('p','sub',i.filer));
+  if(d.ratio!=null){
+   const r=el('p','ratio',pct(d.ratio));
+   if(d.before!=null){const x=d.ratio-d.before;r.append(' ',el('small','',`前回 ${pct(d.before)}（${x>0?'+':x<0?'−':'±'}${Math.abs(x).toFixed(2)}）`))}
+   const bar=el('div','bar'),fill=el('i');fill.style.width=Math.min(d.ratio,100)+'%';bar.append(fill);
+   if(d.before!=null){const m=el('b');m.style.left=Math.min(d.before,100)+'%';bar.append(m)}
+   bar.setAttribute('aria-hidden','true');box.append(r,bar)}
+  if(d.purpose)box.append(el('p','sub','目的：'+d.purpose));
+ }else if(i.cat==='events'){
+  if(d.kind)box.append(el('span','kind',d.kind));
+  if(d.reason)box.append(el('p','sub',d.reason));
+ }else if(i.cat==='results'){
+  const rows=[['売上など',d.sales],['営業利益',d.operating],['純利益',d.profit]].filter(r=>r[1]);
+  box.append(el('p','sub',`${i.title.split('－')[0].split('-')[0].trim()}${i.period?`（${+i.period.slice(0,4)}年${+i.period.slice(5,7)}月まで${d.basis?'・'+d.basis:''}）`:''}`));
+  if(rows.length){const t=el('table');for(const[n,v]of rows){const r=el('tr');const h=el('th','',n);h.scope='row';r.append(h,el('td','',yen(v[0])),el('td','',change(v)));t.append(r)}box.append(t)}
+ }else box.append(el('p','sub',i.title.replace(/\(法24条.*?\)/,'')));
+ if(i.state==='wait')box.append(el('p','sub','中身を読み取り中です'));
+ if(i.state==='error')box.append(el('p','sub','中身を読み取れませんでした'));
+}
+function item(i){
+ const a=el('a','item');a.href=`https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?${encodeURIComponent(i.id)},,`;a.target='_blank';a.rel='noopener';
+ const n=el('div','name',i.company||'（対象の会社を読み取れていません）');n.append(el('span','',[i.code,(i.at||'').slice(11,16)].filter(Boolean).join('　')));
+ a.append(n);if(i.fixed)a.append(el('span','kind','訂正'));body(i,a);return a}
+function draw(){
+ if(!data)return;
+ const q=$('q').value.normalize('NFKC').trim().toLowerCase();
+ for(const[c]of CATS){
+  const list=$(c+'-list');list.replaceChildren();
+  const all=data.items.filter(i=>i.cat===c),hit=q?all.filter(i=>[i.company,i.code,i.filer].join(' ').toLowerCase().includes(q)):all;
+  const latest=all.length?all[0].at.slice(0,10):null;
+  $(c+'-count').textContent=latest?`${day(latest)} ${all.filter(i=>i.at.startsWith(latest)).length}件 ／ ${span(c)}で${all.length}件`:span(c)+'で0件';
+  let last='';const max=shown[c]||FIRST;
+  for(const i of hit.slice(0,max)){const d=i.at.slice(0,10);if(d!==last){list.append(el('h3','day',day(d)));last=d}list.append(item(i))}
+  if(!hit.length)list.append(el('p','empty',q?'この言葉に合う書類はありません。':data.errors.length?'取得できていない日があります。':`この${span(c)}に提出された書類はありません。`));
+  if(hit.length>max){const b=el('button','more',`続きを見る（あと${hit.length-max}件）`);b.onclick=()=>{shown[c]=max+STEP;draw()};list.append(b)}
+ }}
+function tab(c){for(const[k]of CATS){$(k).classList.toggle('on',k===c);$('tab-'+k).setAttribute('aria-pressed',k===c)}}
+for(const[c,name,short,note]of CATS){
+ const s=el('section');s.id=c;const h=el('div','head');const n=el('p');n.id=c+'-count';h.append(el('h2','',name),el('p','',note),n);const l=el('div');l.id=c+'-list';s.append(h,l);$('main').append(s);
+ const b=el('button','',short);b.id='tab-'+c;b.dataset.c=c;b.onclick=()=>{tab(c);if($('tabs').getBoundingClientRect().top<=0)$('main').scrollIntoView()};$('tabs').append(b)}
+tab('holders');
+function notice(text){$('notice').hidden=!text;$('notice').textContent=text||''}
+async function load(){
+ try{
+  const r=await fetch('data.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+  const next=await r.json();if(data&&data.generated_at===next.generated_at)return;
+  data=next;const g=data.generated_at;
+  $('stamp').textContent=`最終更新 ${day(g.slice(0,10))} ${g.slice(11,16)}　平日9時半ごろ〜18時ごろに、約1時間おきに更新`;
+  notice(data.errors.length?`一部の情報を取得できませんでした（${data.errors.length}か所）。表示されていない書類があるかもしれません。`:'');draw();
+ }catch(e){notice('データを読み込めませんでした。少し待ってから開き直してください。');if(!data)$('stamp').textContent='最終更新 不明'}}
+$('q').addEventListener('input',()=>{shown={};draw()});
+load();setInterval(load,6e5);
+</script>
+</body>
+</html>

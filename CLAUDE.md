@@ -88,6 +88,21 @@ design/                背景画像の作り方(Blender)。ページの生成で
 tests/                 test_pipeline.py 他、機能ごとに分割
 ```
 
+## 開示レーダー(試作)
+
+EDINETの書類を4分類(大株主の動き・自社株買い・重要な出来事・決算の数字)で見せる、ニュースとは別のサイト。
+公開URL: https://tkynakanaka0506-ux.github.io/jp-news-dashboard/radar/
+
+```
+disclosure/edinet.py         一覧と中身(CSV)の取得・読み取り。株価は扱わない
+disclosure/build.py          radar/data.json の更新(直近14日分)。--due で更新が必要かを判断
+radar/index.html             画面。手で編集する。data.json を読んで表示するだけ
+radar/data.json              自動生成(手で編集しない)。書き込むのは radar.yml だけ
+.github/workflows/radar.yml  取得と公開。timer.yml の radar ジョブが平日の日中、約1時間おきに起動する
+```
+
+テストは`tests/test_radar.py`。出典(EDINET)と加工した旨の表記を消さない。
+
 ## 編集する場所
 
 | やりたいこと | ファイル |
