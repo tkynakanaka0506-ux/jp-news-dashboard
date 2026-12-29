@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@200..600&family=Saira:wght@200..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP&family=Montserrat:wght@600&text=%E9%96%8B%E7%A4%BA%E3%83%AC%E3%83%BC%E3%83%80%E3%83%BCDISCLOSUREA&display=swap" rel="stylesheet">
 <style>
 /* 色の役割: 水色=計器の地の色、明るい水色=選んだもの、琥珀=注意だけ、緑と赤=増減だけ。分類は色ではなく位置と名前で見分ける */
 :root{--bg:#040912;--panel:rgba(4,14,28,.88);--ink:#eef7ff;--dim:#a3b8cd;--line:rgba(92,190,235,.2);--edge:rgba(72,205,255,.42);
@@ -36,17 +37,24 @@ a{color:inherit}p{margin:0}button,select,input{font:inherit;color:inherit}
 .list.sel{border-color:var(--hot)}
 .gauge.sel,.lines .sel{--c:var(--hot)!important}
 
-header{max-width:1640px;margin:auto;padding:20px max(16px,2vw) 6px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between}
+header{max-width:1640px;margin:auto;padding:18px max(16px,2vw) 0;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between}
 /* 文字: 太さは600まで。大小の差は太さではなく、大きさ・細さ・字間で付ける(大=細く広く、小=普通の太さ) */
-/* 題名: 専用に起こした平らな文字(design/radar_title.py)。線が伸び、文字が線の上へ立ち上がる。動くのは開いたときの一度だけ */
-h1{margin:0;width:clamp(420px,35vw,580px);line-height:0}
-h1 svg{display:block;width:100%;margin-left:-2.51%;height:auto;overflow:visible}
-h1 .t path{animation:rise .7s calc(.35s + var(--i)*.06s) var(--ease) both}
-h1 .bar{fill:#2f86a6;transform-origin:0 0;animation:draw .8s .1s var(--ease) both}
-h1 .dot{fill:var(--cyan)}h1 .run{animation:run .8s .1s var(--ease) both}h1 .pin{animation:show .3s .95s both}
-h1 text{fill:#e2f4fd;font:500 17px var(--sans);letter-spacing:7.5px;animation:show .5s .8s both}
-@keyframes rise{from{transform:translateY(134px)}}@keyframes draw{from{transform:scaleX(0)}}@keyframes run{from{transform:translateX(-682px)}}@keyframes show{from{opacity:0}}
-.lead{margin-top:10px;font-size:15px;font-weight:300;letter-spacing:.04em;color:#cfe0ee}
+/* 題名: 小さい語と特大の語、細い線、小さな四角。字は既製の書体(英字Montserrat、和字LINE Seed JP)で組み、字形を自作しない。
+   線が伸び、文字が線から立ち上がる。動くのは開いたときの一度だけ */
+h1{--s:clamp(64px,5.2vw,88px);position:relative;width:max-content;margin:0;font:600 var(--s)/1 Montserrat,var(--sans);color:#fff}
+h1 span{display:block}
+h1 .en{overflow:hidden;font-size:.31em;letter-spacing:.055em;line-height:1.2}
+h1 .main{overflow:hidden;margin-left:-.045em;letter-spacing:.02em;line-height:.98}
+h1 .main span{padding-right:.03em;background:linear-gradient(#fff 42%,#74abc2 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .bar{position:relative;height:3px;margin-top:.03em}
+h1 .bar::before{content:"";position:absolute;inset:0;background:#2f86a6;transform-origin:0 0;animation:draw .8s .1s var(--ease) both}
+h1 .bar i{position:absolute;inset:0;animation:run .8s .1s var(--ease) both}
+h1 .bar i::after,h1::before{content:"";position:absolute;width:8px;height:8px;background:var(--cyan)}
+h1 .bar i::after{right:-4px;top:-2.5px}h1::before{left:-14px;top:-9px;animation:show .3s .95s both}
+h1 .ja{overflow:hidden;margin-top:.45em;font:400 max(18px,.25em)/1.3 "LINE Seed JP",var(--sans);letter-spacing:.3em}
+h1 .en span,h1 .main span{animation:rise .7s .4s var(--ease) both}h1 .en span{animation-delay:.55s}h1 .ja span{animation:drop .6s .6s var(--ease) both}
+@keyframes rise{from{transform:translateY(105%)}}@keyframes drop{from{transform:translateY(-105%)}}@keyframes draw{from{transform:scaleX(0)}}@keyframes run{from{transform:translateX(-100%)}}@keyframes show{from{opacity:0}}
+.lead{margin-top:4px;font-size:15px;font-weight:300;letter-spacing:.04em;color:#cfe0ee}
 .search{flex:0 1 380px}
 .search label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .search input{width:100%;height:46px;border:1px solid var(--edge);border-radius:0;padding:0 14px;font-size:16px;background:rgba(4,14,28,.9);transition:border-color var(--fast),box-shadow var(--fast)}
@@ -174,7 +182,7 @@ nav{display:none}
 @media(max-width:1240px){.cockpit{grid-template-columns:minmax(0,1fr) 350px minmax(0,1fr);column-gap:36px}main{grid-template-columns:repeat(2,minmax(0,1fr))}.gname{font-size:19px}.gname b{font-size:62px}.gname small{display:none}.stat{grid-template-columns:8em minmax(0,1fr) 2.4em;gap:8px}}
 @media(max-width:959px){.cockpit{grid-template:"core core" auto "a c" auto "d b" auto/1fr 1fr;gap:22px 36px}.lines{display:none}.gauge{min-height:0;align-self:start}.gname{border-bottom:1px solid var(--edge)}}
 @media(max-width:719px){
- header{padding:14px 14px 10px;gap:8px}h1{width:min(100%,400px);margin:0 0 4px}.lead{display:none}.search{flex-basis:100%}
+ header{padding:14px 14px 10px;gap:8px}h1{--s:54px;margin:0 0 2px 4px}.lead{display:none}.search{flex-basis:100%}
  .notice{margin:0 14px 10px}
  /* スマホ: 左にレーダー、右に4分類の件数。分類の切り替えは親指の届く下側 */
  .cockpit{margin:0 14px;padding:0;grid-template:"core a" auto "core c" auto "core d" auto "core b" auto/158px minmax(0,1fr);gap:0 16px}
@@ -198,9 +206,7 @@ nav{display:none}
 </head>
 <body>
 <header>
-  <div><h1><svg viewBox="-18 -20 716 166" role="img" aria-label="開示レーダー"><defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#8fc4d8"/></linearGradient><clipPath id="tc"><path d="M-18-40H720V114H-18Z"/></clipPath></defs>
-   <g clip-path="url(#tc)"><g class="t" fill="url(#tg)" fill-rule="evenodd"><path style="--i:0" d="M47.8,-0.3 10.7,-0.3 0.4,10.0 0.4,17.4 0.0,17.4 0.0,25.6 0.4,25.6 0.4,33.9 0.0,33.9 0.0,42.1 0.4,42.1 0.4,100.0 10.0,100.0 10.0,42.1 48.2,42.1 48.2,33.9 47.8,33.9ZM10.0,17.4 10.0,14.0 14.7,9.3 38.2,9.3 38.2,17.4ZM38.2,33.9 10.0,33.9 10.0,25.6 38.2,25.6ZM38.2,60.1 38.2,70.4 18.0,70.4 18.0,78.6 38.2,78.6 38.2,80.2 25.4,94.8 32.6,101.2 47.8,83.8 47.8,78.6 63.2,78.6 63.2,100.0 72.8,100.0 72.8,78.6 92.0,78.6 92.0,70.4 72.8,70.4 72.8,60.1 87.0,60.1 87.0,51.9 23.0,51.9 23.0,60.1ZM63.2,60.1 63.2,70.4 47.8,70.4 47.8,60.1ZM110.0,17.4 109.6,17.4 109.6,10.0 99.3,-0.3 62.2,-0.3 62.2,33.9 61.8,33.9 61.8,42.1 100.0,42.1 100.0,86.0 96.0,90.0 87.0,90.0 87.0,99.6 100.0,99.6 109.6,90.0 109.6,42.1 110.0,42.1 110.0,33.9 109.6,33.9 109.6,25.6 110.0,25.6ZM100.0,33.9 71.8,33.9 71.8,25.6 100.0,25.6ZM71.8,9.3 95.3,9.3 100.0,14.0 100.0,17.4 71.8,17.4Z"/><path style="--i:1" d="M137.0,2.2 137.0,11.8 213.0,11.8 213.0,2.2ZM120.0,32.2 120.0,41.8 170.2,41.8 170.2,86.0 166.2,90.0 154.0,90.0 154.0,99.6 170.2,99.6 179.8,90.0 179.8,41.8 230.0,41.8 230.0,32.2ZM144.8,51.8 126.8,85.8 135.2,90.2 153.2,56.2ZM196.8,56.2 214.8,90.2 223.2,85.8 205.2,51.8Z"/><path style="--i:2" d="M248.2,88.0 259.8,99.6 273.5,99.6 338.8,53.9 333.2,46.1 270.5,90.0 263.8,90.0 257.8,84.0 257.8,2.0 248.2,2.0Z"/><path style="--i:3" d="M452.0,54.8 452.0,45.2 350.0,45.2 350.0,54.8Z"/><path style="--i:4" d="M570.8,-12.4 563.2,-9.6 569.2,6.4 576.8,3.6ZM556.8,-8.4 549.2,-5.6 555.2,10.4 562.8,7.6ZM491.1,21.8 542.2,21.8 542.2,28.9 528.6,57.8 492.3,37.8 487.7,46.2 522.0,65.2 486.9,94.3 493.1,101.7 534.9,67.0 551.8,31.1 551.8,12.2 497.1,12.2 503.1,2.5 494.9,-2.5 463.9,47.5 472.1,52.5Z"/><path style="--i:5" d="M690.0,54.8 690.0,45.2 588.0,45.2 588.0,54.8Z"/></g></g>
-   <path class="dot pin" d="M-16-18h9v9h-9z"/><path class="bar" d="M0 115h686v3.4H0z"/><path class="dot run" d="M682 112.2h9v9h-9z"/><text y="143" aria-hidden="true">DISCLOSURE RADAR</text></svg></h1><p class="lead">会社や大株主が国に出した書類を、4つに分けて新しい順に並べています。</p></div>
+  <div><h1><span class="en"><span>DISCLOSURE</span></span> <span class="main"><span>RADAR</span></span><span class="bar"><i></i></span> <span class="ja"><span>開示レーダー</span></span></h1><p class="lead">会社や大株主が国に出した書類を、4つに分けて新しい順に並べています。</p></div>
   <div class="search"><label for="q">会社名・コード・株主名で探す</label><input id="q" type="search" autocomplete="off" placeholder="会社名・コード・株主名で探す"></div>
 </header>
 <p class="notice" id="notice" role="status" hidden></p>

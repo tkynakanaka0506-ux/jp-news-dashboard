@@ -39,7 +39,7 @@ v/bin/python design/radar_core_web.py design/out radar
 寸法の1は、画面の円（SVGの±200）の100にあたる。輪は1.72、点は0.78〜1.33の位置に重なるので、
 形を変えたら `radar/index.html` の `ring(172,…)` と点の半径も合わせる。
 
-# 開示レーダーのオーラと題名
+# 開示レーダーのオーラ
 
 `radar/core-aura.webp` は、計器の裏の照明が壁に反射し、もやに散る光。画像の幅は計器の直径の2.75倍（`radar/index.html` の `.aura`）。
 
@@ -47,6 +47,3 @@ v/bin/python design/radar_core_web.py design/out radar
 v/bin/python design/radar_aura.py design/out 1100 72    # 約7分
 v/bin/python design/radar_aura_web.py design/out radar
 ```
-
-題名の字形は `design/radar_title.py` の線の座標から作る（`v/bin/pip install shapely`）。1文字1行で出る path を、
-`radar/index.html` の `<h1>` の中のSVGに貼る。
