@@ -561,6 +561,8 @@ class FixTest(unittest.TestCase):
     def test_page_shows_the_correction_first(self):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
         self.assertIn("if(i.fixed)face.append(fixed(i));body(i,face)", page)
+        self.assertIn("if(i.fix?.gone)i.detail={}", page)  # 取り下げた書類の比率を、有効な数字のように出さない
+        self.assertIn("const end=i.period||i.title.match(", page)  # 何期も並ぶ訂正で、どの期かが分かる
 
 
 class ArchiveTest(unittest.TestCase):

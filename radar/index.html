@@ -387,7 +387,8 @@ function body(i,box){
   else if(i.state==='ok')box.append(el('p','sub','内容は書類で確かめてください。'));
  }else if(i.cat==='results'){
   const list=[['売上など',d.sales],['営業利益',d.operating],['純利益',d.profit]].filter(r=>r[1]);
-  box.append(el('p','sub',`${i.title.split('－')[0].split('-')[0].trim()}${i.period?`（${+i.period.slice(0,4)}年${+i.period.slice(5,7)}月${i.title.includes('半期')?'期の前半':'まで'}${d.basis?'・'+d.basis:''}）`:''}`));
+  const end=i.period||i.title.match(/\d{4}\/\d\d\/\d\d(?=[)）]\s*$)/)?.[0]; // 訂正書類は一覧に期間が無いので、書類の名前から読む
+  box.append(el('p','sub',`${i.title.split('－')[0].split('-')[0].trim()}${end?`（${+end.slice(0,4)}年${+end.slice(5,7)}月${i.title.includes('半期')?'期の前半':'まで'}${d.basis?'・'+d.basis:''}）`:''}`));
   if(list.length)box.append(rows(list.map(([n,v])=>[n,yen(v[0]),change(v)])));
  }else{
   if(d.retired)box.append(el('span','flag',`${stock(d.retired[0])}を消却`));
@@ -417,7 +418,7 @@ function detail(i){
  return box}
 // 訂正書類: 新しい決算や売買と見間違えないよう、いつの書類の何を直したかを先に出す
 function fixed(i){const f=i.fix||{},p=el('p','text fixed');
- p.append(el('span','flag','訂正'),`${f.of?date(f.of):'以前'}に出した書類の${f.gone?'取り下げ':'訂正'}です。${f.text?'直した所：'+f.text:''}`);return p}
+ p.append(el('span','flag',f.gone?'取り下げ':'訂正'),`${f.of?date(f.of):'以前'}に出した書類の${f.gone?'取り下げ':'訂正'}です。${f.text?'直した所：'+f.text:''}`);return p}
 function item(i,dated){
  const box=el('article','item'),face=el('div','face'),b=el('button','row'),fold=el('div','fold'),hold=el('div'),label=CATS.find(c=>c[0]===i.cat)[1];b.type='button';fold.id=(firm?'f-':'d-')+i.id;b.setAttribute('aria-controls',fold.id);
  b.setAttribute('aria-label',`${i.company||''} ${label}の詳細`);
@@ -617,7 +618,7 @@ async function load(){
  try{
   const r=await fetch('data.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
   const next=await r.json();if(data&&data.generated_at===next.generated_at)return;
-  data=next;
+  data=next;for(const i of data.items)if(i.fix?.gone)i.detail={}; // 取り下げた書類の数字は、有効な数字に見えるので出さない
   notice(data.errors.length?`一部の情報を取得できませんでした（${data.errors.length}か所）。表示されていない書類があるかもしれません。`:'');kinds();status();gauges();core();draw();liked();if(firm)company();
   if(first){rise([...document.querySelectorAll('main>section')]);first=false}
  }catch(e){notice('データを読み込めませんでした。少し待ってから開き直してください。');status();if(!data)$('stamp').textContent='最終取得 不明'}}
