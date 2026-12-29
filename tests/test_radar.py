@@ -330,6 +330,22 @@ class PublishTest(unittest.TestCase):
         # 分類を選んだときの件数は、実際のデータから数える
         self.assertIn("data.items.filter(i=>i.cat===mode).length", page)
 
+    def test_dial_images_exist_and_selection_color_is_not_a_change_color(self):
+        page = (ROOT / "radar" / "index.html").read_text(encoding="utf-8")
+        for name in ("core.webp", "core-lights.webp"):
+            self.assertIn(name, page)
+            path = ROOT / "radar" / name
+            self.assertEqual(path.read_bytes()[8:12], b"WEBP")
+            self.assertLess(path.stat().st_size, 200_000)
+        # 分類や選択の色に、増減の緑・赤や注意の琥珀を使わない
+        self.assertIn(".sel{--c:var(--hot)", page)
+        # 太すぎる文字を使わない(素人っぽく見える)
+        self.assertLessEqual(max(map(int, re.findall(r"font(?:-weight)?:(\d00)\b", page))), 600)
+        for name in ("holders", "buybacks", "events", "results"):
+            self.assertNotIn(f"--{name}:", page)
+        # 数字と一覧は灯りの演出を待たずに読める
+        self.assertEqual(set(re.findall(r"\.lit \.([a-z]+)", page)), {"glow", "sweep", "arc", "wire", "lines"})
+
     def test_status_does_not_claim_to_be_fine_when_data_is_missing(self):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
         status = page[page.index("function status()"):page.index("function notice(")]
