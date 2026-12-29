@@ -109,7 +109,7 @@ function yen(n){const a=Math.abs(n),s=n<0?'−':'';
  if(a>=1e12)return s+(a/1e12).toLocaleString('ja-JP',{maximumFractionDigits:2})+'兆円';
  if(a>=1e8){const v=a/1e8;return s+v.toLocaleString('ja-JP',{maximumFractionDigits:v>=100?0:1})+'億円'}
  return s+(a<1e4?a.toLocaleString('ja-JP')+'円':Math.round(a/1e4).toLocaleString('ja-JP')+'万円')}
-const stock=n=>n>=1e4?(n/1e4).toLocaleString('ja-JP',{maximumFractionDigits:n>=1e6?0:1})+'万株':n.toLocaleString('ja-JP')+'株';
+const stock=n=>n>=1e8?(n/1e8).toLocaleString('ja-JP',{maximumFractionDigits:1})+'億株':n>=1e4?(n/1e4).toLocaleString('ja-JP',{maximumFractionDigits:n>=1e6?0:1})+'万株':n.toLocaleString('ja-JP')+'株';
 function change([now,before]){
  if(before==null)return '';
  if(before>0&&now>=0){const c=(now/before-1)*100;return (c>=0?'+':'−')+Math.abs(c).toLocaleString('ja-JP',{maximumFractionDigits:1})+'%'}
@@ -117,7 +117,7 @@ function change([now,before]){
  return now>0?'黒字に転換':before<0&&now<0?(now>before?'赤字が縮小':'赤字が拡大'):''}
 
 // 自社株買い: 使った割合は、金額と株数のうち進んでいる方(どちらかが上限に届くと終わるため)
-const used=p=>p.max&&p.total?Math.max(...[0,1].filter(n=>p.max[n]>0).map(n=>p.total[n]/p.max[n]*100),0):null;
+const used=p=>p.rate?Math.max(...p.rate):p.max&&p.total?Math.max(...[0,1].filter(n=>p.max[n]>0).map(n=>p.total[n]/p.max[n]*100),0):null;
 const plans=i=>i.detail.plans||[];
 const bought=i=>plans(i).reduce((sum,p)=>sum+(p.month?p.month[1]:0),0);
 const progress=i=>Math.max(-1,...plans(i).map(p=>used(p)??-1));
@@ -144,10 +144,12 @@ function plan(p,d){
  const list=[];
  if(p.total)list.push(['これまで',yen(p.total[1]),stock(p.total[0])]);
  if(p.max)list.push(['上限',yen(p.max[1]),stock(p.max[0])]);
- if(u!=null){const rate=n=>p.max[n]>0?(p.total[n]/p.max[n]*100).toFixed(1)+'%':'';list.push(['進み具合',rate(1),rate(0)])}
+ if(u!=null){const rate=n=>p.rate?p.rate[n].toFixed(1)+'%':p.max[n]>0?(p.total[n]/p.max[n]*100).toFixed(1)+'%':'';list.push(['進み具合',rate(1),rate(0)])}
  if(list.length)box.append(rows(list));
  const size=p.max&&p.max[0]>0&&d.issued?`上限は発行済株式の${(p.max[0]/d.issued*100).toFixed(1)}%分`:'';
- box.append(el('p','sub',[p.from===p.to?date(p.from)+'の1日だけ':`期間は${date(p.to)}まで`,size].filter(Boolean).join('、')));
+ box.append(el('p','sub',[p.from===p.to?date(p.from)+'の1日だけ':p.to?`期間は${date(p.to)}まで`:`期間は${date(p.from)}から`,size].filter(Boolean).join('、')));
+ if(!p.max)box.append(el('p','sub','上限の金額は読み取れませんでした。書類で確かめてください。'));
+ if(p.check)box.append(el('p','sub','書類の中の数字どうしが合わない所があります。書類で確かめてください。'));
  return box}
 function body(i,box){
  const d=i.detail||{};
@@ -170,7 +172,9 @@ function body(i,box){
   if(list.length)box.append(rows(list.map(([n,v])=>[n,yen(v[0]),change(v)])));
  }else{
   if(d.retired)box.append(el('span','flag',`${stock(d.retired[0])}を消却`));
-  if(d.plans)box.append(...d.plans.slice(0,3).map(p=>plan(p,d)));
+  if(d.plans&&d.plans.length>1&&bought(i)>0)box.append(el('p','text',`${d.asof?+d.asof.slice(5,7)+'月':'この月'}は合計${yen(bought(i))}（${d.plans.length}つの買い付け）`));
+  if(d.plans)box.append(...[...d.plans].sort((a,b)=>(b.month?b.month[1]:0)-(a.month?a.month[1]:0)).slice(0,3).map(p=>plan(p,d)));
+  else if(d.nothing)box.append(el('p','sub','取締役会の決議による買い付けの記載はありません。'));
   else if(i.state==='ok')box.append(el('p','sub','買い付けの金額を読み取れませんでした。書類で確かめてください。'));
   if(d.plans&&d.plans.length>3)box.append(el('p','sub',`ほかに${d.plans.length-3}つの買い付けがあります。`));
  }

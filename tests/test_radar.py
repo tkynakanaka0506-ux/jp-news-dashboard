@@ -147,8 +147,36 @@ class BuybackTest(unittest.TestCase):
         self.assertEqual([p["to"] for p in got], ["2027-03-31", "2026-11-10"])
         self.assertEqual(got[1]["from"], "2026-11-10")
 
+    def test_other_ways_companies_write_the_same_table(self):
+        # 2026-12-29の本番で読めなかった33件の書き方(三菱UFJ・キッコーマン・清水建設・日清製粉など)
+        want = {"from": "2026-08-06", "to": "2027-03-31", "max": [800000, 1200000000],
+                "month": [208000, 454496000], "total": [444900, 938635400]}
+        text = TABLE.format(max="800,0001,200,000,000", days="", month="208,000454,496,000", total="444,900938,635,400")
+        period = "（取得期間 2026年８月６日～2027年３月31日）"
+        for old, new in [("累計取得自己株式", "累積取得自己株式"), ("での決議状況", "における決議状況"),
+                         ("2027年３月31日）", "2027年３月31日。ただし、決算期（四半期を含む）末日を除く）"),
+                         (period, "（取得期間 令和８年８月６日～令和９年３月31日）"), ("取得期間", "取得日"),
+                         (period + "800,0001,200,000,000", "800,0001,200,000,000" + period)]:
+            self.assertIn(old, text)
+            self.assertEqual(edinet.read_buyback(text_rows(**{BOARD: text.replace(old, new)}))["plans"], [want], new)
+        typo = edinet.read_buyback(text_rows(**{BOARD: text.replace("2027年３月31日", "20276年３月31日")}))["plans"][0]
+        self.assertEqual(typo, {**want, "to": None})
+        none = text.replace("計－208,000454,496,000", "－00").replace("444,900938,635,400", "00").replace("55.678.2", "")
+        self.assertEqual(edinet.read_buyback(text_rows(**{BOARD: none}))["plans"], [{**want, "month": [0, 0], "total": [0, 0]}])
+
+    def test_blank_limit_uses_the_written_progress(self):
+        got = buyback(limit="")["plans"][0]
+        self.assertEqual((got["max"], got["rate"]), (None, [55.6, 78.2]))
+
+    def test_mismatch_with_the_written_progress_is_marked(self):
+        self.assertNotIn("check", buyback()["plans"][0])
+        self.assertTrue(buyback(total="244,900538,635,400")["plans"][0]["check"])
+
     def test_nothing_to_report_is_not_zero_yen(self):
-        self.assertIsNone(edinet.read_buyback(text_rows(**{BOARD: "該当事項はありません。"}))["plans"])
+        got = edinet.read_buyback(text_rows(**{BOARD: "該当事項はありません。"}))
+        self.assertEqual((got["plans"], got["nothing"]), (None, True))
+        broken = edinet.read_buyback(text_rows(**{BOARD: "2026年11月30日現在 想定していない書き方"}))
+        self.assertEqual((broken["plans"], broken["nothing"]), (None, None))  # 読めないことと、記載なしを混ぜない
 
     def test_issued_shares_and_retired_shares(self):
         got = edinet.read_buyback(text_rows(
