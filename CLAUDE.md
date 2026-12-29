@@ -98,7 +98,8 @@ disclosure/edinet.py         一覧と中身(CSV)の取得・読み取り。株�
 disclosure/extract.py        文章や表から、自社株買いの金額・株数と、出来事の種類・要約を抜き出す。
                              読み方を変えたら edinet.py の READING を上げる(取り込み済みの書類も読み直す)
 disclosure/build.py          radar/data.json の更新(直近14日分)。--due で更新が必要かを判断
-radar/index.html             画面。手で編集する。data.json を読んで表示するだけ
+radar/index.html             画面(計器盤の見た目)。手で編集する。data.json を読んで表示するだけ。
+                             数え上げるのは件数だけ。会社名・金額・要約は出たあと動かさない
 radar/data.json              自動生成(手で編集しない)。書き込むのは radar.yml だけ
 .github/workflows/radar.yml  取得と公開。timer.yml の radar ジョブが平日の日中、約1時間おきに起動する
 ```
