@@ -47,7 +47,7 @@ def check(item, text):
         for name, label in (("ratio", r"上記提出者の株券等保有割合\(%\)"), ("before", r"直前の報告書に記載された")):
             found = re.findall(label + r"[^直]{0,40}?(\d+\.\d+|-)", text)
             if name in d:
-                out.append((name, f"{d[name]:.2f}" in found[-1:], f"{d[name]} / PDF {found[-4:]}"))
+                out.append((name, found[-1:] not in ([], ["-"]) and float(found[-1]) == d[name], f"{d[name]} / PDF {found[-4:]}"))
             elif found and found[-1] != "-":
                 out.append((name, False, f"読めていない / PDF {found[-4:]}"))
         out.append(("company", re.sub(r"\s", "", item["company"] or "?") in text and (item["code"] or "?") in text, item["company"]))

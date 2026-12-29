@@ -733,6 +733,9 @@ class VerifyTest(unittest.TestCase):
         self.assertTrue(all(ok for _, ok, _ in verify.check(item, text)))
         item["detail"]["ratio"] = 2.0
         self.assertFalse(verify.check(item, text)[0][1])
+        # 実例(2026-12-28): 書類に「32.8」とあり、「32.80」と違うと誤って判定した
+        item["detail"]["ratio"] = 32.8
+        self.assertTrue(verify.check(item, "A社7203上記提出者の株券等保有割合(%)32.8")[0][1])
 
 
 if __name__ == "__main__":
