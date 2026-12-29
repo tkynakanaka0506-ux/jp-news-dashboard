@@ -47,7 +47,3 @@ v/bin/python design/radar_core_web.py design/out radar
 v/bin/python design/radar_aura.py design/out 1100 72    # 約7分
 v/bin/python design/radar_aura_web.py design/out radar
 ```
-
-## 題名(radar/title.webp)
-
-`radar_title.py` で描く。書体は WDXL Lubrifont JP N(Google Fonts、SIL Open Font License)。手順はファイルの先頭にある。

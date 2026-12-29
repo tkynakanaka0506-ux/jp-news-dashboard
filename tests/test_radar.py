@@ -332,7 +332,7 @@ class PublishTest(unittest.TestCase):
 
     def test_dial_images_exist_and_selection_color_is_not_a_change_color(self):
         page = (ROOT / "radar" / "index.html").read_text(encoding="utf-8")
-        for name in ("core.webp", "core-lights.webp", "core-aura.webp", "title.webp"):
+        for name in ("core.webp", "core-lights.webp", "core-aura.webp"):
             self.assertIn(name, page)
             path = ROOT / "radar" / name
             self.assertEqual(path.read_bytes()[8:12], b"WEBP")
@@ -341,8 +341,14 @@ class PublishTest(unittest.TestCase):
         self.assertIn(".sel{--c:var(--hot)", page)
         # スマホの小さな計器(幅138px)でも、4桁の件数が中央の円(幅の約35%)に収まる大きさにする
         self.assertLessEqual(int(re.search(r"\.hub b\{font-size:(\d+)px", page)[1]) * 2.6, 138 * .35)
-        # 題名は既製の書体をBlenderで仕上げた画像。読み上げと検索のために文字でも持つ
-        self.assertRegex(page, r'<h1 class="mark"><span class="ja"><img src="title\.webp" [^>]*alt="開示レーダー"></span></h1>')
+        # 題名は文字のまま持ち、既製の書体で組む。標準の書体で一瞬出さない(display=block)
+        self.assertIn('<h1><span class="kj">開示</span><span class="kn">レーダー</span></h1>', page)
+        self.assertRegex(page, r"IBM\+Plex\+Sans\+JP:wght@700&display=block")
+        lockup = page[page.index("/* 題名のロゴ"):page.index(".lead{margin-top")]
+        self.assertNotIn("text-shadow", lockup)  # 文字をぼかして光らせない(漢字が潰れる)
+        self.assertNotIn("infinite", lockup)  # 動くのは開いたときの一度だけ
+        # 更新が止まっているのに LIVE と出さない
+        self.assertIn("body:has(.status[data-s=bad]) .strip i{display:none}", lockup)
         # オーラは文字より後ろ(前に出すと会社の件数や更新時刻の色が濁る)
         self.assertRegex(page, r"\.dial \.aura\{z-index:-1;")
         # 太すぎる文字を使わない(素人っぽく見える)
@@ -367,7 +373,8 @@ class PublishTest(unittest.TestCase):
         self.assertIn("BSD 2-Clause", (ROOT / "radar/augmented-ui.LICENSE.txt").read_text(encoding="utf-8"))
         # 飾りの英字は読み上げない
         self.assertIn("tag.setAttribute('aria-hidden','true')", page)
-        self.assertIn('<span class="tag" aria-hidden="true">', page)
+        for part in ('<div class="over" aria-hidden="true">', '<div class="under" aria-hidden="true">'):
+            self.assertIn(part, page)
 
     def test_status_does_not_claim_to_be_fine_when_data_is_missing(self):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
