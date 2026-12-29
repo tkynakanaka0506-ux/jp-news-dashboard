@@ -5,6 +5,7 @@
   python3 -m disclosure.verify [分類ごとの件数] [書類番号 ...]   # EDINET_API_KEYとpdftotextが必要
 
 取り込みはデータ形式(CSV)から行っている。人が読むPDFという別の経路の値と比べるので、読み違いに気づける。
+訂正書類のPDFには直した箇所しか載らないため、書類番号を指定したときだけ照合する。
 """
 import json
 import os
@@ -71,7 +72,7 @@ def check(item, text):
             value = sum(int(n.replace(",", "") or 0) * unit for n, unit in ((oku or "0", 10 ** 8), (man or "0", 10 ** 4)))
             if value:
                 found = re.search(money(value), text) or f"{oku}億" in text
-                out.append((f"{oku}億{man}万円", bool(found), ""))
+                out.append((f"{value:,}円", bool(found), ""))
         out += [(w, w in text, "") for w in re.findall(r"\d[\d,.]*\d", re.sub(amount, " ", words))]
     return out
 
@@ -83,7 +84,7 @@ def main():
     for cat in (edinet.HOLDERS, edinet.BUYBACKS, edinet.EVENTS, edinet.RESULTS):
         rows = [i for i in items if i["cat"] == cat]
         good = total = clean = seen = 0
-        rest = [i for i in rows if i["id"] not in named]
+        rest = [i for i in rows if i["id"] not in named and not i["fixed"]]
         for item in [i for i in rows if i["id"] in named] + random.Random(1).sample(rest, min(count, len(rest))):
             try:
                 result = check(item, pdf_text(item["id"], key))

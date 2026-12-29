@@ -37,9 +37,9 @@ jobs:
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
         run: |
+          python3 -m disclosure.sample
           sudo apt-get install -y -qq poppler-utils > /dev/null
-          python3 -m disclosure.verify 40 S100ZQXS S100ZLXT S100ZQVV S100ZOG2 S100ZQFY S100ZPEM S100ZQMB S100ZOFD S100ZPM0 S100ZQ05 S100ZQQQ S100ZNNY S100ZPZH S100ZPV5
-          python3 -m disclosure.tmp_raw
+          python3 -m disclosure.verify
       - name: 公開
         if: github.event_name != 'pull_request'
         run: |

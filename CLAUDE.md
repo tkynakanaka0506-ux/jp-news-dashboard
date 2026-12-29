@@ -98,6 +98,11 @@ disclosure/edinet.py         一覧と中身(CSV)の取得・読み取り。株�
 disclosure/extract.py        文章や表から、自社株買いの金額・株数と、出来事の種類・要約を抜き出す。
                              読み方を変えたら edinet.py の READING を上げる(取り込み済みの書類も読み直す)
 disclosure/build.py          radar/data.json の更新(直近14日分)。--due で更新が必要かを判断
+disclosure/archive.py        取り込んだ書類を、消さずに disclosure/archive/年-月/日付.jsonl へ残す(1年で約20MBの見込み)。
+                             推移を見せる機能の材料で、画面はまだ読まない。中のファイルは手で編集・削除しない
+disclosure/watch.py          平日の更新時間に3時間続けて届かないとき、timer.ymlがIssueを1件だけ作ってメールで知らせる
+disclosure/verify.py         抜き出した値を元の書類のPDFと突き合わせる(PRで自動実行)。読み方を変えたら結果を必ず見る。
+                             訂正書類はPDFに直した箇所しか載らないため、対象から外している
 radar/index.html             画面(計器盤の見た目)。手で編集する。data.json を読んで表示するだけ。
                              主役は中央の計器1つ。色は水色が基本で、琥珀=注意、赤=プラス・緑=マイナス(利用者の希望。動作状態だけは緑=正常・赤=停止)
                              (分類は色で分けない)。背景は黒が主役(ごく薄い点の格子)で、光は計器の周りのオーラに集める
