@@ -1,20 +1,30 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T13:37:52+09:00",
+ "generated_at": "2026-12-29T14:31:26+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
- "last_good_at": "2026-12-29T13:37:52+09:00",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち3件は取得できませんでした。",
+ "last_good_at": "2026-12-29T14:31:26+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 1,
+  "failed": 3,
   "news_total": 36,
-  "news_failed": 0,
+  "news_failed": 2,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
+   {
+    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米商務省 輸出規制",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
    {
     "name": "経済産業省",
     "kind": "official",
@@ -23,8 +33,8 @@
   ]
  },
  "market_status": "ok",
- "llm_status": "failed",
- "duration_sec": 22.2,
- "trigger": "schedule",
- "run_number": "1430"
+ "llm_status": "applied",
+ "duration_sec": 9.4,
+ "trigger": "workflow_dispatch",
+ "run_number": "1431"
 }
