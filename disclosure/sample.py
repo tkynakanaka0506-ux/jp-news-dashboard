@@ -32,7 +32,9 @@ def main():
             if key:
                 try:
                     seen = {r.get("要素ID", ""): r for r in reversed(edinet.fetch_rows(i["id"], key))}
-                    for name, r in list(seen.items())[::-1][:45]:
+                    for name, r in list(seen.items())[::-1]:
+                        if name.endswith(("DEI", "CoverPage")) or (r.get("値") or "－") == "－":
+                            continue
                         print("  ", name, "|", r.get("コンテキストID"), "|", (r.get("値") or "")[:50].replace("\n", " "))
                 except edinet.EdinetError as e:
                     print("  ", e)

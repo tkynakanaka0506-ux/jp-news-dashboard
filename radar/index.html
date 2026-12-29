@@ -119,7 +119,7 @@ function body(i,box){
   const rows=[['売上など',d.sales],['営業利益',d.operating],['純利益',d.profit]].filter(r=>r[1]);
   box.append(el('p','sub',`${i.title.split('－')[0].split('-')[0].trim()}${i.period?`（${+i.period.slice(0,4)}年${+i.period.slice(5,7)}月まで${d.basis?'・'+d.basis:''}）`:''}`));
   if(rows.length){const t=el('table');for(const[n,v]of rows){const r=el('tr');const h=el('th','',n);h.scope='row';r.append(h,el('td','',yen(v[0])),el('td','',change(v)));t.append(r)}box.append(t)}
- }else box.append(el('p','sub',i.title));
+ }else box.append(el('p','sub',i.title.replace(/\(法24条.*?\)/,'')));
  if(i.state==='wait')box.append(el('p','sub','中身を読み取り中です'));
  if(i.state==='error')box.append(el('p','sub','中身を読み取れませんでした'));
 }

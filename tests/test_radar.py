@@ -106,6 +106,9 @@ class ReadTest(unittest.TestCase):
         self.assertEqual(got["kind"], "代表者の交代")
         self.assertTrue(got["reason"].startswith("当社の"))
         self.assertIsNone(edinet.read_event([])["kind"])
+        tagged = [row("jpcrp-esr_cor:ReasonForFilingTextBlock", "", "インドに子会社を設立することを決議した。"),
+                  row("jpcrp-esr_cor:ChangesInParentCompaniesOrSpecifiedSubsidiariesTextBlock", "", "名称")]
+        self.assertEqual(edinet.read_event(tagged)["kind"], "子会社の取得・異動")
 
 
 class UpdateTest(unittest.TestCase):

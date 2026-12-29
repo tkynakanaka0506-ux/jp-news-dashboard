@@ -177,6 +177,12 @@ EVENT_KINDS = [
     ("業績への影響", r"財政状態.{0,30}経営成績.{0,40}影響|著しい影響"),
 ]
 
+# 理由の文で決まらないときに使う、書類に付いている公式の項目名(実データで確認済みのもの)
+EVENT_TAGS = {
+    "ChangesInParentCompaniesOrSpecifiedSubsidiariesTextBlock": "子会社の取得・異動",
+    "DecisionOnAcquisitionOfSubsidiaryTextBlock": "子会社の取得・異動",
+}
+
 
 def read_event(rows):
     reason = next((clean(r.get("値")) for r in rows
@@ -184,6 +190,7 @@ def read_event(rows):
     if reason:
         reason = re.sub(r"^[\d\s.【】\[\]()]*提出理由[】\]\s]*", "", reason)
     kind = next((name for name, pattern in EVENT_KINDS if re.search(pattern, reason or "")), None)
+    kind = kind or next((name for tag, name in EVENT_TAGS.items() if _first(rows, tag)), None)
     return {"kind": kind, "reason": cut(reason, 160)}
 
 
