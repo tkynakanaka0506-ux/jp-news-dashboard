@@ -339,6 +339,8 @@ class PublishTest(unittest.TestCase):
             self.assertLess(path.stat().st_size, 200_000)
         # 分類や選択の色に、増減の緑・赤や注意の琥珀を使わない
         self.assertIn(".sel{--c:var(--hot)", page)
+        # スマホの小さな計器(幅142px)でも、4桁の件数が中央の円(幅の約35%)に収まる大きさにする
+        self.assertLessEqual(int(re.search(r"\.hub b\{font-size:(\d+)px", page)[1]) * 2.6, 142 * .35)
         # 太すぎる文字を使わない(素人っぽく見える)
         self.assertLessEqual(max(map(int, re.findall(r"font(?:-weight)?:(\d00)\b", page))), 600)
         for name in ("holders", "buybacks", "events", "results"):
