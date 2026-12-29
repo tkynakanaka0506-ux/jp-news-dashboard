@@ -104,7 +104,8 @@ radar/index.html             画面(計器盤の見た目)。手で編集する�
                              数え上げるのは件数だけ。会社名・金額・要約は出たあと動かさない
 radar/core*.webp             中央の計器・オーラの絵。design/radar_*.py で描いたもの(作り方は design/README.md)
                              オーラはCSSのぼかしで作らない(作り物に見える)。光の計算で描いた画像を使う
-                             題名は index.html の中のSVG。平らな白い文字・細い線・小さな四角だけ(立体や傾き、光る文字にしない)
+                             題名は既製の書体(Montserrat と LINE Seed JP)で組む。平らな白い文字・細い線・小さな四角だけ
+                             (字形の自作、立体、傾き、光る文字はどれも「ダサい」と却下済み)
 radar/data.json              自動生成(手で編集しない)。書き込むのは radar.yml だけ
 .github/workflows/radar.yml  取得と公開。timer.yml の radar ジョブが平日の日中、約1時間おきに起動する
 ```

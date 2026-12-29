@@ -341,8 +341,8 @@ class PublishTest(unittest.TestCase):
         self.assertIn(".sel{--c:var(--hot)", page)
         # スマホの小さな計器(幅138px)でも、4桁の件数が中央の円(幅の約35%)に収まる大きさにする
         self.assertLessEqual(int(re.search(r"\.hub b\{font-size:(\d+)px", page)[1]) * 2.6, 138 * .35)
-        # 題名は図形なので、読み上げのために文字でも持つ
-        self.assertRegex(page, r'<h1><svg [^>]*role="img" aria-label="開示レーダー">')
+        # 題名は既製の書体で組む(自作の字形や画像にしない)。サイト名は日本語でも出す
+        self.assertRegex(page, r'<h1>(?:(?!<svg|<img).)*>RADAR<(?:(?!<svg|<img).)*>開示レーダー</span></span></h1>')
         # オーラは文字より後ろ(前に出すと会社の件数や更新時刻の色が濁る)
         self.assertRegex(page, r"\.dial \.aura\{z-index:-1;")
         # 太すぎる文字を使わない(素人っぽく見える)
