@@ -28,7 +28,7 @@ def pdf_text(doc_id, key):
         f.write(body)
         f.flush()
         out = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, check=True).stdout
-    return re.sub(r"\s", "", unicodedata.normalize("NFKC", out.decode("utf-8", "replace")))
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", out.decode("utf-8", "replace")))
 
 
 def money(value):
@@ -40,7 +40,8 @@ def money(value):
 
 def check(item, text):
     """[(項目, 一致したか, PDF側の値や説明)]"""
-    d, out = item["detail"], []
+    d, out, spaced = item["detail"], [], text
+    text = text.replace(" ", "")
     if item["cat"] == edinet.HOLDERS:
         for name, label in (("ratio", r"上記提出者の株券等保有割合\(%\)"), ("before", r"直前の報告書に記載された株券等保有割合\(%\)")):
             found = re.findall(label + r".{0,40}?(\d+\.\d+|-)", text)
@@ -61,8 +62,8 @@ def check(item, text):
                 out.append((k, False, "読めていない"))
                 continue
             # 前の年と今の年は、表の中で隣り合って並ぶ
-            pattern = (money(before) + r"[※*\d,)]{0,8}?" if before else "") + money(now)
-            out.append((k, bool(re.search(pattern, text)), [now, before]))
+            pattern = (money(before) + r"\)? (?:[※*(][^ ]{0,8} )*" if before else "") + money(now)
+            out.append((k, bool(re.search(r"(?<![\d,])" + pattern + r"(?!,?\d)", spaced)), [now, before]))
     else:
         words = re.findall(r"\d[\d,.]*\d", d.get("text") or "") if d.get("kind") != "総会の結果" else []
         out = [(w, w in text, "") for w in words]

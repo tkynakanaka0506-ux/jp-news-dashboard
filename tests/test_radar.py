@@ -485,7 +485,7 @@ class VerifyTest(unittest.TestCase):
     def test_results_need_the_previous_year_next_to_this_year(self):
         item = {"cat": edinet.RESULTS, "detail": {"sales": [5432100000.0, 4321000000.0], "operating": [-12345000.0, 1000000.0],
                                                   "profit": [1.0, None]}}
-        text = "売上高(千円)4,321,0005,432,100営業利益又は営業損失(△)1,000△12,345"
+        text = "売上高 (千円) 4,321,000 5,432,100 営業利益又は営業損失(△) 1,000 ※1 △12,345"
         self.assertEqual([ok for _, ok, _ in verify.check(item, text)][:2], [True, True])
         self.assertFalse(verify.check(item, text.replace("5,432,100", "5,432,900"))[0][1])
 
