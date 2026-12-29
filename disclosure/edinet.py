@@ -30,7 +30,7 @@ CATEGORY_BY_TYPE = {
     "160": RESULTS, "170": RESULTS,                 # 半期報告書・訂正
 }
 # 読み取り方の版。中身の読み方を変えたら数字を上げると、取り込み済みの書類も読み直す
-READING = {HOLDERS: 1, BUYBACKS: 3, EVENTS: 2, RESULTS: 1}
+READING = {HOLDERS: 1, BUYBACKS: 3, EVENTS: 3, RESULTS: 1}
 CORRECTIONS = {"360", "230", "190", "130", "150", "170"}
 
 
