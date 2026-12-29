@@ -109,7 +109,7 @@ function yen(n){const a=Math.abs(n),s=n<0?'−':'';
  if(a>=1e12)return s+(a/1e12).toLocaleString('ja-JP',{maximumFractionDigits:2})+'兆円';
  if(a>=1e8){const v=a/1e8;return s+v.toLocaleString('ja-JP',{maximumFractionDigits:v>=100?0:1})+'億円'}
  return s+(a<1e4?a.toLocaleString('ja-JP')+'円':Math.round(a/1e4).toLocaleString('ja-JP')+'万円')}
-const stock=n=>n>=1e4?(n/1e4).toLocaleString('ja-JP',{maximumFractionDigits:n>=1e6?0:1})+'万株':n.toLocaleString('ja-JP')+'株';
+const stock=n=>n>=1e8?(n/1e8).toLocaleString('ja-JP',{maximumFractionDigits:1})+'億株':n>=1e4?(n/1e4).toLocaleString('ja-JP',{maximumFractionDigits:n>=1e6?0:1})+'万株':n.toLocaleString('ja-JP')+'株';
 function change([now,before]){
  if(before==null)return '';
  if(before>0&&now>=0){const c=(now/before-1)*100;return (c>=0?'+':'−')+Math.abs(c).toLocaleString('ja-JP',{maximumFractionDigits:1})+'%'}
