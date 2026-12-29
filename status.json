@@ -1,40 +1,20 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T13:01:57+09:00",
- "status": "partial",
- "level": "warn",
- "status_message": "情報源55件のうち9件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2026-12-29T13:01:57+09:00",
+ "generated_at": "2026-12-29T13:31:32+09:00",
+ "status": "updated",
+ "level": "ok",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち4件は取得できませんでした。",
+ "last_good_at": "2026-12-29T13:31:32+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 9,
+  "failed": 4,
   "news_total": 36,
-  "news_failed": 8,
+  "news_failed": 3,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
-   {
-    "name": "円相場 為替 ドル円",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "日経平均 急騰 急落",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "上方修正 業績予想 決算",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "自社株買い 増配 TOB 買収",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
    {
     "name": "経済産業省 発表",
     "kind": "news",
@@ -51,11 +31,6 @@
     "error": "HTTP 429"
    },
    {
-    "name": "英国政府 産業戦略 投資",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
     "name": "経済産業省",
     "kind": "official",
     "error": "HTTP 403"
@@ -64,7 +39,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 26.5,
+ "duration_sec": 27.2,
  "trigger": "workflow_dispatch",
- "run_number": "1428"
+ "run_number": "1429"
 }
