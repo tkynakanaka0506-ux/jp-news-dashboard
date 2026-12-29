@@ -61,39 +61,67 @@ def pair(text):
     return [int(v.replace(",", "")) for v in ways[0]] if len(ways) == 1 else None
 
 
+def rates(text):
+    """書類に書かれた進み具合「60.2762.10」「71.61%100.00%」を [株数の%, 金額の%] にする。"""
+    text = re.sub(r"\s", "", text or "")
+    ways = [m for m in (re.match(r"(\d{1,3}\.\d{%d})%%?(\d{1,3}\.\d{%d})(?![\d.])" % (n, n), text) for n in (1, 2)) if m]
+    return [float(ways[0][1]), float(ways[0][2])] if len(ways) == 1 else None
+
+
 def _plan(text):
     """決議1つ分: 枠(株数・金額)、報告月に買った分、これまでの累計。"""
-    m = re.search(r"取得期間[^\d]{0,4}" + DATE + r"(?:\s*(?:から|[~\-―]+)\s*" + DATE + r")?[^)]{0,12}\)(.*?)報告月における取得自己株式", text)
+    inside = r"(?:[^()]|\([^()]*\))*\)"
+    m = re.search(r"\(取得(?:期間|日)[^\d]{0,4}" + DATE + r"(?P<rest>" + inside + r")", text)
     if not m:
         return None
-    month = re.search(r"報告月における取得自己株式.*計(.*?)報告月末現在の累計取得自己株式", text)
-    total = re.search(r"累計取得自己株式(.*?)自己株式取得の進捗状況", text)
-    plan = {"from": _iso(m.groups()[:3]), "to": _iso(m.groups()[3:6] if m[4] else m.groups()[:3]), "max": pair(m[7]),
-            "month": pair(month[1]) if month else None, "total": pair(total[1]) if total else None}
-    # 読み違いを出さないための確かめ: 今月分が累計を超える、累計が枠を大きく超えるものは採用しない
+    end = re.match(r"\s*(?:から|[~\-―]+)\s*(?:" + DATE + r")?", m["rest"])
+    head = text[m.end():]
+    head = re.split(r"報告[月日]における|\s\d{1,2}月", head)[0]
+    middle, _, last = text.partition("報告月末現在の累")
+    month = re.search(r".*計(.*)", middle) or re.search(r"\(取得日[^)]*\)([\s\-―0]*)$", middle)
+    total, _, rate = re.sub(r"^[計積]取得自己株式", "", last).partition("自己株式取得の進捗状況")
+    plan = {"from": _iso(m.groups()[:3]),
+            # 終わりの日の書き間違い(「20206年」など)は、日付を出さずに残す
+            "to": (_iso(end.groups()) if end[1] else None) if end else _iso(m.groups()[:3]),
+            "max": pair(head) or pair(text[:m.start()]),  # 上限が期間の前に書かれることもある
+            "month": pair(month[1]) if month else None, "total": pair(total)}
+    # 読み違いを出さないための確かめ: 今月分が累計を超える、累計が枠を大きく超えるものは採用しない。
+    # checkが付いたものは、書類の中の数字どうしが合わない。画面で書類を確かめるよう案内する
     for small, large, slack in (("month", "total", 1), ("total", "max", 1.02)):
         a, b = plan[small], plan[large]
         if a and b and any(x > y * slack for x, y in zip(a, b)):
             plan[small] = None
+            plan["check"] = True
+    written = rates(re.sub(r"^\s*\(%\)", "", rate))
+    if written and not plan["max"]:
+        plan["rate"] = written  # 上限が文字列に出てこない書類。書かれている進み具合だけを出す
+    if written and plan["max"] and plan["total"] and any(
+            limit and abs(part / limit * 100 - w) > 1 for part, limit, w in zip(plan["total"], plan["max"], written)):
+        plan["check"] = True
     return plan if plan["max"] or plan["total"] else None
 
 
 def read_buyback(rows):
-    found = blocks(rows)
+    # 日付は「令和8年」と書く会社もある
+    found = {k: re.sub(r"令和\s*(\d{1,2}|元)\s*年", lambda m: f"{2018 + (1 if m[1] == '元' else int(m[1]))}年", v)
+             for k, v in blocks(rows).items()}
     plans, asof = [], None
     for name in ("AcquisitionsByResolutionOfBoardOfDirectorsMeetingTextBlock",
                  "AcquisitionsByResolutionOfShareholdersMeetingTextBlock"):
         text = found.get(name, "")
         m = re.search(DATE + r"\s*現在", text)
         asof = asof or (_iso(m.groups()) if m else None)
-        plans += [p for p in (_plan(part) for part in re.split(r"での決議状況", text)[1:]) if p]
+        plans += [p for p in (_plan(part) for part in re.split(r"(?:で|における|に)の?\s*決議状況", text)[1:]) if p]
+    board = found.get("AcquisitionsByResolutionOfBoardOfDirectorsMeetingTextBlock", "")
+    nothing = not plans and (not board or bool(re.search(r"該当(?:事項)?(?:は|が)?(?:ありません|なし|ございません)", board)))
     held = found.get("HoldingOfTreasurySharesTextBlock", "")
-    m = re.search(r"発行済み?株式総数\s*(?:\([^)]*\))?\s*(" + NUMBER + r")\s*(?:株)?\s*保有自己株式数\s*(" + NUMBER + ")", held)
+    m = re.search(r"発行済み?株式総数\s*(?:\([^)]*\))?\s*(" + NUMBER + r")\s*(?:株)?\s*保有自己株式数\s*(?:\([^)]*\))?\s*(" + NUMBER + ")", held)
     issued, own = [int(v.replace(",", "")) for v in m.groups()] if m else (None, None)
     gone = re.search(r"消却の処分を行った取得自己株式.*?計(.*?)合併", found.get("DisposalsOfTreasurySharesTextBlock", ""))
     gone = pair(gone[1]) if gone else None
-    return {"asof": asof, "plans": sorted(plans, key=lambda p: p["to"], reverse=True) or None,
-            "issued": issued, "own": own, "retired": gone if gone and gone[0] else None}
+    return {"asof": asof, "plans": sorted(plans, key=lambda p: p["to"] or "", reverse=True) or None,
+            "issued": issued, "own": own, "retired": gone if gone and gone[0] else None,
+            "nothing": nothing or None}
 
 
 # ---------------------------------------------------------------- 重要な出来事

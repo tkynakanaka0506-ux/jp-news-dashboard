@@ -29,14 +29,14 @@ jobs:
       - name: EDINETから取得
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
-          RADAR_LIMIT: ${{ github.event_name == 'pull_request' && '1' || '' }}
+          RADAR_LIMIT: ${{ github.event_name == 'pull_request' && '120' || '' }}
         run: python3 -m disclosure.build
       # PRでは本番に書かず、読み取れた割合と見本を記録に出して確かめる
       - name: 読み取り結果の確認(PRだけ)
         if: github.event_name == 'pull_request'
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
-        run: python3 -m disclosure.probe
+        run: python3 -m disclosure.sample
       - name: 公開
         if: github.event_name != 'pull_request'
         run: |
