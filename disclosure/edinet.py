@@ -31,8 +31,8 @@ CATEGORY_BY_TYPE = {
     "160": RESULTS, "170": RESULTS,                 # 半期報告書・訂正
 }
 # 読み取り方の版。中身の読み方を変えたら数字を上げると、取り込み済みの書類も読み直す
-READING = {HOLDERS: 1, BUYBACKS: 3, EVENTS: 3, RESULTS: 2}
-FIXES = 100  # 訂正書類の「何を直したか」の読み方の版(×100で上の版に足す)
+READING = {HOLDERS: 2, BUYBACKS: 3, EVENTS: 3, RESULTS: 2}
+FIXES = 200  # 訂正書類の「何を直したか」の読み方の版(×100で上の版に足す)
 CORRECTIONS = {"360", "230", "190", "130", "150", "170"}
 
 
@@ -113,6 +113,7 @@ def to_item(doc):
         "at": doc.get("submitDateTime"),
         "title": clean(doc.get("docDescription")),
         "filer": clean(doc.get("filerName")),
+        "by": doc.get("edinetCode"),  # 提出者の番号。名前が変わっても同じ株主として追える
         "fixed": doc["docTypeCode"] in CORRECTIONS,
         "code": None if category == HOLDERS else short_code(doc.get("secCode")),
         "company": None if category == HOLDERS else clean(doc.get("filerName")),
@@ -155,6 +156,8 @@ def note_fix(item, rows, text, submitted):
     """訂正書類に「いつの書類の、どこを直したか」を足す。submitted: {書類の番号: 提出日時}"""
     target = _first(rows, "IdentificationOfDocumentSubjectToAmendmentDEI")
     fix = read_fix(text, item["cat"] == HOLDERS)
+    if target:
+        fix["id"] = target  # 推移を出すとき、直す前の値と置き換えるため
     if submitted.get(target):
         fix["of"] = submitted[target][:10]
     if fix.get("of", "") > (item.get("at") or "")[:10]:
@@ -167,6 +170,11 @@ def short_code(code):
     """証券コードは5桁で届く。末尾の1桁を落とした4桁が、ふだん使われるコード。"""
     code = clean(code) or ""
     return code[:4] if re.fullmatch(r"[0-9A-Z]{4,5}", code) and code[:4] != "0000" else None
+
+
+def day(text):
+    """2026-12-25 の形の日付だけを通す。"""
+    return text if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text or "") else None
 
 
 def number(text):
@@ -204,6 +212,8 @@ def read_holder(rows):
         "code": short_code(_first(rows, "SecurityCodeOfIssuer")),
         "ratio": _ratio(rows, "HoldingRatioOfShareCertificatesEtc"),
         "before": _ratio(rows, "HoldingRatioOfShareCertificatesEtcPerLastReport"),
+        # 比率が変わった日(報告義務発生日)。何回分もまとめて出す株主がいるため、提出日とは別に持つ
+        "on": day(_first(rows, "DateWhenFilingRequirementAroseCoverPage")),
         "purpose": cut(_first(rows, "PurposeOfHolding"), 60),
     }
 

@@ -11,11 +11,12 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from disclosure import archive, edinet
+from disclosure import archive, edinet, history
 from newssite import statefile
 
 JST = timezone(timedelta(hours=9))
 DATA_FILE = Path(__file__).resolve().parent.parent / "radar" / "data.json"
+LOSS_LIMIT = .1         # 前回読めた項目が、これを超えて消えたら公開しない
 KEEP_DAYS = 14          # 画面に残す日数
 KEEP_BUYBACKS = 35      # 自社株買いの報告は月に1回(翌月15日まで)なので、長めに残す
 DETAILS_PER_RUN = 600   # 1回に中身を読む書類の数。残りは次の回に回す
@@ -26,6 +27,10 @@ OPENS, CLOSES = 9 * 60 + 20, 18 * 60 + 10  # 更新する時間帯(0時からの
 
 def at_minute(now, minutes):
     return now.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(minutes=minutes)
+
+
+def keep_days(cat):
+    return KEEP_BUYBACKS if cat == edinet.BUYBACKS else KEEP_DAYS
 
 
 def due(now, generated_at):
@@ -56,11 +61,11 @@ def update(state, key, now, api=edinet, sleep=time.sleep, limit=DETAILS_PER_RUN)
     days = [(today - timedelta(days=n)).isoformat() for n in range(KEEP_BUYBACKS)]
 
     def shown(item):
-        keep = KEEP_BUYBACKS if item["cat"] == edinet.BUYBACKS else KEEP_DAYS
-        return (item.get("at") or "")[:10] in days[:keep]
+        return (item.get("at") or "")[:10] in days[:keep_days(item["cat"])]
 
     items = {i["id"]: edinet.refresh(i) for i in state.get("items", []) if shown(i)}
     done = {d for d in state.get("done", []) if d in days}  # 日付が変わってから取り終えた日
+    done -= {i["at"][:10] for i in items.values() if "by" not in i}  # 提出者の番号を持つ前に取り込んだ日は、一覧を取り直す
     errors = []
 
     for day in days:
@@ -75,7 +80,9 @@ def update(state, key, now, api=edinet, sleep=time.sleep, limit=DETAILS_PER_RUN)
             item = edinet.to_item(doc)
             if item is None:
                 items.pop(doc.get("docID"), None)  # 取り下げられた書類
-            elif item["id"] not in items and shown(item):
+            elif item["id"] in items:
+                items[item["id"]]["by"] = item["by"]
+            elif shown(item):
                 items[item["id"]] = item
         if day != days[0]:
             done.add(day)
@@ -114,6 +121,23 @@ def update(state, key, now, api=edinet, sleep=time.sleep, limit=DETAILS_PER_RUN)
     }
 
 
+def losses(before, after):
+    """前回は読めていたのに、今回まとめて消えたもの。読み方の直しで、別の書類の数字を壊したときに気づくため。"""
+    now, found = {i["id"]: i for i in after["items"]}, []
+    today = datetime.fromisoformat(after["generated_at"]).date()
+    for cat in edinet.READING:
+        first = (today - timedelta(days=keep_days(cat) - 1)).isoformat()
+        old = [i for i in before.get("items", []) if i["cat"] == cat and i["state"] == "ok" and i["at"][:10] >= first]
+        checks = {"書類": ([i["id"] for i in old], lambda i: i in now)}
+        for name in sorted({k for i in old for k in i["detail"]}):
+            checks[name] = ([i["id"] for i in old if i["detail"].get(name) and i["id"] in now], lambda i, n=name: now[i]["detail"].get(n))
+        for name, (had, still) in checks.items():
+            gone = [i for i in had if not still(i)]
+            if len(gone) > max(3, len(had) * LOSS_LIMIT):
+                found.append(f"{cat}の{name}が{len(had)}件中{len(gone)}件で消えた(例 {'、'.join(gone[:3])})")
+    return found
+
+
 def main():
     now = datetime.now(JST)
     state = statefile.load_json(DATA_FILE, {})
@@ -125,8 +149,13 @@ def main():
         print("::error::EDINET_API_KEY がありません", file=sys.stderr)
         return 1
     result = update(state, key, now, limit=int(os.environ.get("RADAR_LIMIT") or DETAILS_PER_RUN))
+    lost = losses(statefile.load_json(DATA_FILE, {}), result)  # stateはupdateが書き換えるので、読み直して比べる
+    if lost and os.environ.get("RADAR_ACCEPT") != "true":
+        for text in lost:
+            print(f"::error::公開を止めました。{text}", file=sys.stderr)
+        return 1
     statefile.save_json(DATA_FILE, result, separators=(",", ":"))
-    print(f"[radar] 蓄積: {archive.save(result['items'], result['done'])}日分を保存")
+    print(f"[radar] 蓄積: {archive.save(result['items'], result['done'])}日分を保存、会社別の履歴: {history.build(result['items'])}社分を更新")
     for e in result["errors"]:
         print(f"::warning::{e}")
     for cat in (edinet.HOLDERS, edinet.BUYBACKS, edinet.EVENTS, edinet.RESULTS):

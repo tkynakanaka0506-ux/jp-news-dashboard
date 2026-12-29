@@ -4,10 +4,15 @@ name: Disclosure radar
 # 平日の日中は外部タイマー(timer.yml)が約1時間おきに起動する。scheduleは、合図が来ないときの予備。
 on:
   workflow_dispatch:
+    inputs:
+      accept:
+        description: 前回あった数字がまとめて消えても公開する(読み方をわざと変えたときだけ)
+        type: boolean
+        default: false
   schedule:
     - cron: '43 0-8 * * 1-5'  # 平日9:43〜17:43 JST
   pull_request:
-    paths: ['disclosure/**', 'radar/**', '.github/workflows/radar.yml']
+    paths: ['disclosure/**', 'radar/**', 'tests/*radar*', '.github/workflows/radar.yml']
 
 permissions:
   contents: write
@@ -26,9 +31,16 @@ jobs:
           ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
       - name: テスト
         run: python3 -m unittest tests.test_radar
+      # 画面が変わるのはPRのときだけ。1時間ごとの更新では動かさず、ブラウザの不調でデータの更新を止めない
+      - name: 画面を本物のChromeで動かすテスト(PRだけ)
+        if: github.event_name == 'pull_request'
+        env:
+          RADAR_BROWSER: '1'  # Chromeが無ければ失敗にする(実行環境に元から入っている)
+        run: python3 -m unittest tests.test_radar_browser
       - name: EDINETから取得
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+          RADAR_ACCEPT: ${{ inputs.accept }}
           RADAR_LIMIT: ${{ github.event_name == 'pull_request' && '120' || '' }}
         run: python3 -m disclosure.build
       # PRでは本番に書かず、読み取れた割合と見本を記録に出して確かめる
@@ -37,7 +49,7 @@ jobs:
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
         run: |
-          python3 -m disclosure.tmp_raw
+          python3 -m disclosure.sample
           sudo apt-get install -y -qq poppler-utils > /dev/null
           python3 -m disclosure.verify
       - name: 公開
@@ -45,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add radar/data.json disclosure/archive
+          git add radar/data.json radar/history disclosure/archive
           git diff --cached --quiet && exit 0
           git commit -m "Update disclosure radar"
           # ニュースの更新も同じmainへpushする。触るファイルが違うので、重なったら積み直す

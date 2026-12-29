@@ -101,6 +101,9 @@ disclosure/extract.py        文章や表から、自社株買いの金額・株
 disclosure/build.py          radar/data.json の更新(直近14日分)。--due で更新が必要かを判断
 disclosure/archive.py        取り込んだ書類を、消さずに disclosure/archive/年-月/日付.jsonl へ残す(1年で約20MBの見込み)。
                              推移を見せる機能の材料で、画面はまだ読まない。中のファイルは手で編集・削除しない
+disclosure/history.py        会社ごとの履歴 radar/history/証券コード.json を作る(会社別ページが読む)。archiveと直近の書類から、いつでも作り直せる。
+                             大株主の比率は提出日ではなく比率が変わった日(detail.on)で並べ、株主は名前でなく番号(by)で追う。
+                             訂正(fix.id)は元の値と置き換え、取り下げは除く
 disclosure/watch.py          平日の更新時間に3時間続けて届かないとき、timer.ymlがIssueを1件だけ作ってメールで知らせる
 disclosure/verify.py         抜き出した値を元の書類のPDFと突き合わせる(PRで自動実行)。読み方を変えたら結果を必ず見る。
                              訂正書類はPDFに直した箇所しか載らないため、対象から外している
@@ -118,11 +121,14 @@ radar/core*.webp             中央の計器・オーラの絵。design/radar_*.
                              書体は 和文=Zen Kaku Gothic New、数字=Rajdhani、英字の札=Orbitron。太さは700まで(700は題名・見出し・会社名だけ)
                              題名は1つのロゴ塊(.title: 照準のSVG・技術ラベル・IBM Plex Sans JP 700の文字・ティールの帯・途切れた線と四角)。
                              文字をぼかして光らせない・囲わない・虹色にしない・動くのは開いたとき約0.6秒だけ。高さは固定(下の配置を動かさない)
-radar/data.json              自動生成(手で編集しない)。書き込むのは radar.yml だけ
+radar/data.json, radar/history/  自動生成(手で編集しない)。書き込むのは radar.yml だけ
 .github/workflows/radar.yml  取得と公開。timer.yml の radar ジョブが平日の日中、約1時間おきに起動する
 ```
 
-テストは`tests/test_radar.py`。出典(EDINET)と加工した旨の表記を消さない。
+テストは`tests/test_radar.py`と、画面を本物のChromeで動かす`tests/test_radar_browser.py`(操作の中身は`tests/radar_harness.html`)。
+画面(`radar/index.html`)に機能を足したり不具合を直したりしたら、必ず`radar_harness.html`に操作の確認を足す(文字の一致だけで済ませない)。
+前回読めた項目が1割を超えて消えると`build.py`の`losses`が公開を止める。わざと変えたときだけ、radar.ymlを手動で`accept`を付けて動かす。
+出典(EDINET)と加工した旨の表記を消さない。
 
 ## 編集する場所
 
