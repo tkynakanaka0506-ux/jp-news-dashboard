@@ -41,14 +41,12 @@ v/bin/python design/radar_core_web.py design/out radar
 
 # 開示レーダーのオーラと題名
 
-`radar/core-aura.webp`（計器の裏の照明が壁に反射し、もやに散る光）と `radar/title.webp`
-（題名「開示レーダー」。`radar_title.py` の線の座標から起こした専用の文字を、金属の立体にして裏から照らしたもの）。
+`radar/core-aura.webp` は、計器の裏の照明が壁に反射し、もやに散る光。画像の幅は計器の直径の2.75倍（`radar/index.html` の `.aura`）。
 
 ```bash
-v/bin/pip install shapely
 v/bin/python design/radar_aura.py design/out 1100 72    # 約7分
-v/bin/python design/radar_title.py design/out 1500 56   # 約1分
-v/bin/python design/radar_glow_web.py design/out radar
+v/bin/python design/radar_aura_web.py design/out radar
 ```
 
-オーラの画像の幅は、計器の直径の2.75倍（`radar/index.html` の `.aura`）。題名の大きさが変わったら `<img>` の width・height も直す。
+題名の字形は `design/radar_title.py` の線の座標から作る（`v/bin/pip install shapely`）。1文字1行で出る path を、
+`radar/index.html` の `<h1>` の中のSVGに貼る。

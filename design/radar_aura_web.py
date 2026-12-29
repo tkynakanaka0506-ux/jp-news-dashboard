@@ -1,5 +1,5 @@
-# 光の計算結果(aura.exr・title.exr)を、黒を透明にした画像にする: 色 = 光の色、透明度 = 光の強さ
-# 使い方: python radar_glow_web.py <入力フォルダ> <出力フォルダ>
+# 光の計算結果(aura.exr)を、黒を透明にした画像にする: 色 = 光の色、透明度 = 光の強さ
+# 使い方: python radar_aura_web.py <入力フォルダ> <出力フォルダ>
 import os, sys
 import bpy, numpy as np
 from PIL import Image
@@ -18,5 +18,3 @@ def grid(a): return np.mgrid[-1:1:a.shape[0] * 1j, -1:1:a.shape[1] * 1j]
 a = load("aura"); y, x = grid(a); l = a.max(-1, keepdims=True)
 a = a * (l / .2) ** .55 * 4                         # もやの濃い所と薄い所の差を強める
 save(a, np.clip((1 - np.hypot(x, y)) / .62, 0, 1) ** 2.6, "core-aura", 82)   # 端で必ず消えるようにする
-a = load("title"); y, x = grid(a)
-save(a * 1.5, np.clip((1 - abs(x)) / .05, 0, 1) * np.clip((1 - abs(y)) / .3, 0, 1), "title", 88)

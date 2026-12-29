@@ -332,7 +332,7 @@ class PublishTest(unittest.TestCase):
 
     def test_dial_images_exist_and_selection_color_is_not_a_change_color(self):
         page = (ROOT / "radar" / "index.html").read_text(encoding="utf-8")
-        for name in ("core.webp", "core-lights.webp", "core-aura.webp", "title.webp"):
+        for name in ("core.webp", "core-lights.webp", "core-aura.webp"):
             self.assertIn(name, page)
             path = ROOT / "radar" / name
             self.assertEqual(path.read_bytes()[8:12], b"WEBP")
@@ -341,8 +341,8 @@ class PublishTest(unittest.TestCase):
         self.assertIn(".sel{--c:var(--hot)", page)
         # スマホの小さな計器(幅138px)でも、4桁の件数が中央の円(幅の約35%)に収まる大きさにする
         self.assertLessEqual(int(re.search(r"\.hub b\{font-size:(\d+)px", page)[1]) * 2.6, 138 * .35)
-        # 題名は画像なので、読み上げと検索のために文字でも持つ
-        self.assertRegex(page, r'<h1><img src="title\.webp" alt="開示レーダー" width="\d+" height="\d+"></h1>')
+        # 題名は図形なので、読み上げのために文字でも持つ
+        self.assertRegex(page, r'<h1><svg [^>]*role="img" aria-label="開示レーダー">')
         # オーラは文字より後ろ(前に出すと会社の件数や更新時刻の色が濁る)
         self.assertRegex(page, r"\.dial \.aura\{z-index:-1;")
         # 太すぎる文字を使わない(素人っぽく見える)
