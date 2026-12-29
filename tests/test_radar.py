@@ -34,7 +34,7 @@ def doc(doc_id="S1", kind="180", **extra):
 
 class FakeApi:
     def __init__(self, days, rows=(), broken=()):
-        self.days, self.rows, self.broken, self.read = days, list(rows), set(broken), []
+        self.days, self.rows, self.broken, self.read, self.text = days, list(rows), set(broken), [], ""
 
     def list_documents(self, day, key):
         if day in self.broken:
@@ -46,6 +46,11 @@ class FakeApi:
         if doc_id in self.broken:
             raise edinet.EdinetError("HTTP 500")
         return self.rows
+
+    def fetch_text(self, doc_id, key):
+        if "text" in self.broken:
+            raise edinet.EdinetError("HTTP 500")
+        return self.text
 
 
 def run(state, api, now="2026-12-28T16:00:00", **kw):
@@ -394,6 +399,34 @@ class PublishTest(unittest.TestCase):
             self.assertIn(word, status)
         self.assertIn("data.fetched_at", status)
 
+    def test_company_page_opens_by_url_and_returns_to_the_same_place(self):
+        page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
+        # 会社ページの目印(#c/コード)が、分類の目印(#holders など)とぶつからない
+        self.assertIn("location.hash.match(/^#c\\/([0-9A-Z]{4})$/)", page)
+        route = page[page.index("function route()"):page.index("const TITLE=")]
+        for part in ("left=scrollY", "scrollTo(0,left)", "document.title=TITLE"):
+            self.assertIn(part, route)
+        # スマホ用の「分類は1つずつ」「計器の内訳を隠す」指定が、会社ページまで隠していた(2026-12-29)
+        phone = page[page.index("@media(max-width:719px)"):page.index("@media(prefers-reduced-motion:reduce)")]
+        self.assertIn("main>section{display:none}main>section.on{display:block}", phone)
+        self.assertNotRegex(phone, r"(?<!main>)section\{display:none|(?m:^ \.stat,)|(?<!main )\.head h2,")
+        # 会社名と星は、行を開くボタンの外に置く(ボタンの中にボタンを入れない)
+        self.assertIn("face.append(b)", page)
+        self.assertIn("a.href='#c/'+i.code", page)
+        # 隠れている一覧と会社ページで、同じ書類の部品の番号(id)が重ならない
+        self.assertIn("fold.id=(firm?'f-':'d-')+i.id", page)
+        self.assertIn("if(!data||firm)return;", page)
+
+    def test_favorites_stay_in_this_browser(self):
+        page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
+        part = page[page.index("// お気に入り: "):page.index("// 会社別の画面")]
+        self.assertEqual(part.count("try{"), 2)  # 保存できない設定でも、画面は止めない
+        self.assertNotRegex(part, r"fetch\(|sendBeacon|XMLHttp")
+        self.assertEqual(len(re.findall(r"\bfetch\(", page)), 1)  # 通信はデータの読み込みだけ
+        # お気に入りだけを見ているとき、最初から選ばれている「総会の結果を除く」で隠さない
+        self.assertIn("(q||favOnly)&&c==='events'", page)
+        self.assertIn("登録はこのブラウザの中にだけ保存されます", part)
+
     def test_workflow_does_not_force_push_or_publish_from_a_pr(self):
         yml = (ROOT / ".github/workflows/radar.yml").read_text(encoding="utf-8")
         self.assertNotRegex(yml, r"push[^\n]*(--force|-f\b)")
@@ -461,6 +494,75 @@ class EventReadingTest(unittest.TestCase):
     def test_ifrs_sales_are_read(self):
         rows = [row("jpigp_cor:NetSalesIFRS", "CurrentYearDuration", "28292933000"), row("jpigp_cor:NetSalesIFRS", "Prior1YearDuration", "20000000000")]
         self.assertEqual(edinet.read_results(rows)["sales"], [28292933000, 20000000000])
+
+
+class FixTest(unittest.TestCase):
+    """訂正書類の「いつの書類の、どこを直したか」。文は2026年12月の実際の書類から(会社名は省略)。"""
+
+    def test_listed_places_and_original_date(self):
+        self.assertEqual(extract.read_fix("1【有価証券報告書の訂正報告書の提出理由】 2026年12月17日に提出いたしました第50期有価証券報告書の"
+            "「関係会社の状況」において記載漏れがありました。2【訂正事項】 第一部 企業情報 第1 企業の概況 4 関係会社の状況 "
+            "3【訂正箇所】 訂正箇所は下線を付して表示しております。(訂正前) 注記 貸借対照表"),
+            {"text": "関係会社の状況", "of": "2026-12-17"})
+
+    def test_board_date_is_not_taken_as_the_original_date(self):
+        got = extract.read_fix("【臨時報告書の訂正報告書の提出理由】 当社は、2026年12月1日開催の取締役会において決議し、臨時報告書を提出しました。"
+                               "2【訂正事項】 (7)提出会社が取得する手取金の総額並びに使途ごとの内容 3【訂正箇所】")
+        self.assertEqual(got, {"text": "調達額と使い道"})
+
+    def test_document_without_a_list_uses_headings_before_each_quote(self):
+        got = extract.read_fix("2026年11月26日付けで提出した臨時報告書を訂正します。【訂正箇所】 2.新株予約権の発行数 (訂正前) 7,044個 (訂正後) 6,814個 "
+                               "3.新株予約権の発行価格 (訂正前) 未定 (訂正後) 1円 発行価額の総額 (訂正前) 未定 (訂正後) 2円")
+        self.assertEqual(got["text"], "発行数、発行価格、発行の総額")
+
+    def test_words_inside_a_long_heading_are_not_reported(self):
+        # 実例: 見出しの引用の奥にある「代表者の氏名、事業の内容」を、直した所として出していた
+        got = extract.read_fix("【訂正箇所】 訂正箇所は下線を付して表示しております。(訂正前) (1)本株式移転において、提出会社の他に株式移転完全子会社となる会社が"
+                               "ある場合における当該他の株式移転完全子会社となる会社についての事項 商号、代表者の役職氏名、事業の内容 (訂正後) 同じ")
+        self.assertEqual(got, {})
+
+    def test_holder_report(self):
+        got = extract.read_fix("【訂正事項】 訂正される報告書名 変更報告書 No.3 訂正される報告書の報告義務発生日 2026年12月17日 訂正箇所 下記参照 "
+                               "(訂正前) 第2【提出者に関する事項】 (5)【最近60日間の取得又は処分の状況】 2026年12月14日 新株予約権 (訂正後) 省略", True)
+        self.assertEqual(got, {"text": "最近60日の売買"})  # 売買の日や基準日を、提出日と取り違えない
+
+    def test_quoted_headings_and_withdrawal(self):
+        # 実例: 1つ目の引用(最近60日)を見落とし、2つ目だけを出していた
+        got = extract.read_fix("【訂正事項】 訂正箇所 以下のとおり。(訂正前) 第2【提出者に関する事項】 1【提出者(大量保有者)/1】 (5)【最近60日間の取得又は処分の状況】 数量 "
+                               "(訂正後) 省略 (訂正前) 第2【提出者に関する事項】 (7)【保有株券等の取得資金】 1【取得資金の内訳】 0 (訂正後) 1", True)
+        self.assertEqual(got, {"text": "最近60日の売買、取得の資金"})
+        # 理由の文の「保有割合が増加」を、直した欄と取り違えない
+        got = extract.read_fix("【訂正事項】 訂正箇所 表紙 <訂正前> 提出書類 変更報告書 No.1 変更報告書提出事由 株券等保有割合が1%以上増加したため <訂正後> 省略", True)
+        self.assertEqual(got, {"text": "報告書の番号、提出の理由"})
+        got = extract.read_fix("【訂正事項】 訂正箇所 記載事項訂正のため、取り下げ", True)
+        self.assertEqual(got, {"gone": True})
+
+    def test_html_reader_skips_audit_report_and_full_text(self):
+        body = io.BytesIO()
+        with zipfile.ZipFile(body, "w") as z:
+            z.writestr("XBRL/PublicDoc/0101010.htm", "<title>x</title><p>2【訂正事項】</p>&nbsp;沿革")
+            z.writestr("XBRL/PublicDoc/0000000_header_ixbrl.htm", "全文")
+            z.writestr("XBRL/AuditDoc/0000001.htm", "監査")
+        text = edinet.fetch_text("S1", "k", get=lambda *a: body.getvalue())
+        self.assertEqual(extract.clean(text), "2【訂正事項】 沿革")
+
+    def test_original_document_date_wins_and_numbers_survive_a_missing_text(self):
+        rows = [row("jpdei_cor:IdentificationOfDocumentSubjectToAmendmentDEI", "FilingDateInstant", "S1")]
+        api = FakeApi({"2026-12-28": [doc("S2", "190")], "2026-12-25": [doc(submitDateTime="2026-12-25 15:00")]}, rows)
+        api.text = "2026年12月24日に提出した臨時報告書 【訂正事項】 沿革 【訂正箇所】"
+        got = {i["id"]: i for i in run({}, api)["items"]}
+        self.assertEqual(got["S2"]["fix"], {"text": "沿革", "of": "2026-12-25"})
+        self.assertNotIn("fix", got["S1"])
+        api.broken, state = {"text"}, {}
+        for _ in range(3):
+            state = run(state, api)
+        self.assertEqual([(i["state"], i.get("fix")) for i in state["items"] if i["id"] == "S2"], [("ok", {"of": "2026-12-25"})])
+
+    def test_page_shows_the_correction_first(self):
+        page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
+        self.assertIn("if(i.fixed)face.append(fixed(i));body(i,face)", page)
+        self.assertIn("if(i.fix?.gone)i.detail={}", page)  # 取り下げた書類の比率を、有効な数字のように出さない
+        self.assertIn("const end=i.period||i.title.match(", page)  # 何期も並ぶ訂正で、どの期かが分かる
 
 
 class ArchiveTest(unittest.TestCase):

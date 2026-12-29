@@ -39,6 +39,17 @@ def due(now, generated_at):
         return True
 
 
+def correction(api, item, key, sleep):
+    """訂正書類の本文。何度か取れなければ、数字だけでも出す(直した箇所は空のまま)。"""
+    sleep(GAP)
+    try:
+        return api.fetch_text(item["id"], key)
+    except edinet.EdinetError:
+        if item.get("tries", 0) + 1 < MAX_TRIES:
+            raise
+        return ""
+
+
 def update(state, key, now, api=edinet, sleep=time.sleep, limit=DETAILS_PER_RUN):
     """前回の内容に新しい提出を足す。取得できなかった日は前回の分を残し、errorsに載せる。"""
     today = now.astimezone(JST).date()
@@ -74,7 +85,11 @@ def update(state, key, now, api=edinet, sleep=time.sleep, limit=DETAILS_PER_RUN)
     failures = 0
     for item in [i for i in ordered if i["state"] == "wait"][:limit]:
         try:
-            edinet.fill(item, api.fetch_rows(item["id"], key))
+            rows = api.fetch_rows(item["id"], key)
+            text = correction(api, item, key, sleep) if item["fixed"] else None
+            edinet.fill(item, rows)
+            if item["fixed"]:
+                edinet.note_fix(item, rows, text, {i["id"]: i["at"] for i in ordered})
             item.pop("tries", None)
             failures = 0
         except edinet.EdinetError as e:

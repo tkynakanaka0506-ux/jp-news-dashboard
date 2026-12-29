@@ -58,7 +58,7 @@ a{color:inherit}p{margin:0}button,select,input{font:inherit;color:inherit}
 .list[data-augmented-ui].sel{--aug-inlay-bg:linear-gradient(rgba(22,74,102,.92),var(--panel) 240px)}
 .gauge[data-augmented-ui]{padding:20px 20px 12px;--aug-tl:18px;--aug-tr:18px;--aug-bl:18px;--aug-br:18px;--aug-t1:8px;--aug-t-extend1:34%;--aug-border-all:1.5px;--aug-border-bg:linear-gradient(120deg,#8becff,rgba(80,200,240,.32) 35%,rgba(80,200,240,.32) 65%,#5fd6f5);--aug-inlay-all:5px;--aug-inlay-bg:rgba(8,30,46,.74)}
 .gauge[data-augmented-ui].sel{--aug-border-bg:var(--hot);--aug-inlay-bg:rgba(18,64,88,.8)}
-@media(hover:hover){.hex:hover::before,button:hover>.hex::before{filter:brightness(1.75)}.hex:hover::after,button:hover>.hex::after{opacity:1;filter:brightness(1.4)}.item:hover::after{opacity:1}}
+@media(hover:hover){.hex:hover::before,button:hover>.hex::before{filter:brightness(1.75)}.hex:hover::after,button:hover>.hex::after{opacity:1;filter:brightness(1.4)}.item:hover::after{opacity:1}a.who:hover{color:var(--hot);text-decoration-color:var(--hot)}.star:hover .st{stroke:var(--hot)}}
 .gauge.sel,.lines .sel{--c:var(--hot)!important}
 
 header{max-width:1640px;margin:auto;padding:22px max(16px,2vw) 4px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between}
@@ -89,7 +89,9 @@ body:has(.status[data-s=bad]) .strip i{display:none}.strip i{font-style:normal;c
 @keyframes trace{from{stroke-dasharray:0 100}to{stroke-dasharray:100 0}}
 @keyframes open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes lift{from{clip-path:inset(0 0 100%);transform:translateY(38%)}to{clip-path:inset(0 0 -10%);transform:none}}
 .lead{margin-top:8px;font-size:14px;letter-spacing:.01em;color:#e4f0fa}
-.search{flex:0 1 400px}
+.tools{flex:0 1 590px;display:flex;gap:10px}.search{flex:1 1 auto}
+.fav{flex:none;padding:0 26px;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}.fav b{margin-left:6px;font:600 19px/1 var(--num)}
+.fav .st{margin:0 7px 3px 0}
 .search label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .search input{width:100%;height:100%;border:0;border-radius:0;outline-offset:-6px;padding:0 30px;font-size:16px;background:none}
 .search input::placeholder{color:#b6c9d8}
@@ -186,14 +188,22 @@ h2 span{display:block;transition:opacity .4s .35s,transform .5s .35s var(--ease)
 .item+.item{border-top:1px solid var(--line)}
 .item::after{content:"";position:absolute;inset:3px 5px;pointer-events:none;opacity:0;transition:opacity var(--fast);background:var(--sq) 0 0/4px 4px,var(--ln) 0 1.5px/34% 1px,var(--sq) 100% 0/4px 4px,var(--sq) 0 100%/4px 4px,var(--ln) 100% calc(100% - 1.5px)/34% 1px,var(--sq) 100% 100%/4px 4px;background-repeat:no-repeat}
 .item.open::after{opacity:1}
-.row{display:block;width:100%;border:0;background:none;padding:13px 16px 14px;text-align:left;cursor:pointer;outline-offset:-3px}
+/* 行のどこを押しても詳細が開く。会社名と星だけは、その上に重ねた別の押し先 */
+.face{position:relative;padding:13px 16px 14px}
+.row{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;outline-offset:-3px}
+.who,.star{position:relative;z-index:1}
+.who{margin-right:auto}a.who{color:inherit;text-decoration:underline rgba(98,216,255,.5) 1px;text-underline-offset:5px}
+.star{flex:none;align-self:flex-start;border:0;background:none;padding:0;height:23px;cursor:pointer}
+.star::before{content:"";position:absolute;inset:-10px -5px -11px -16px}
+.st{display:inline-block;width:18px;height:18px;vertical-align:middle;fill:none;stroke:var(--cyan);stroke-width:1.6;transition:fill var(--fast),stroke var(--fast)}
+[aria-pressed=true]>.st{fill:var(--hot);stroke:var(--hot);filter:drop-shadow(0 0 4px var(--cyan))}
 .name{display:flex;gap:10px;justify-content:space-between;font-weight:700;font-size:16px;line-height:1.45}
 .name span{flex:none;font:500 17px/1.4 var(--num);color:var(--dim)}
 .name span b{font-weight:600;color:var(--c)}
 .name i{display:inline-block;width:8px;height:8px;margin:0 2px 3px 9px;border:solid var(--c);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform var(--base) var(--ease)}
 .open .name i{transform:translateY(4px) rotate(225deg)}
 .sub{margin-top:3px;font-size:14px;color:var(--dim);line-height:1.55}
-.text{margin-top:2px;line-height:1.6}
+.text{margin-top:2px;line-height:1.6}.fixed{margin:3px 0 4px}
 .kind{display:inline-block;margin:5px 8px 0 0;padding:0 9px;background:var(--band);font-size:14px;font-weight:500;color:#d9f6ff}
 .flag{--k:var(--amber);display:inline-block;margin:4px 8px 0 0;padding:0 9px;background:color-mix(in srgb,var(--k) 20%,transparent);font-size:14px;font-weight:500;color:var(--k,var(--c))}
 .big{margin-top:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
@@ -215,6 +225,20 @@ td+td{font-size:16px;color:var(--dim);width:7.4em}
 .link,.more{display:flex;align-items:center;justify-content:center;width:100%;font-size:15px;font-weight:700;letter-spacing:.04em;color:#e6f9ff;text-decoration:none;cursor:pointer;transition:transform var(--fast)}
 .link{margin-top:12px}.more{width:calc(100% - 32px);margin:10px 16px 0}.list>div:last-child{padding-bottom:18px}
 .link:active,.more:active{transform:scale(.98)}
+/* お気に入りの会社の並び */
+.favs{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.favs[hidden]{display:none}
+.favs p{flex-basis:100%;font-size:14px;color:var(--dim)}
+.chip{--h:38px;display:inline-flex;align-items:center;max-width:100%;padding:0 26px;font-size:14px;font-weight:500;text-decoration:none}
+.chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chip b{flex:none;margin-left:9px;font:600 17px/1 var(--num);color:var(--hot)}
+/* 会社別の画面。開いている間は、計器と一覧を隠す */
+.firm{display:none;max-width:1240px;margin:auto;padding:14px max(16px,2vw) 40px;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;align-items:start}
+.at-firm .firm{display:grid}.at-firm :is(.cockpit,main,#tabs){display:none}
+.firm .back{grid-column:1/-1;justify-self:start}.firm .back button{padding:0 32px;font-size:15px;font-weight:700;cursor:pointer}
+.card .head{padding-bottom:22px}.card h2{outline:0}.card .code{margin:12px 0 0;font:600 34px/1.1 var(--num);color:#fff}.card .code small{margin-left:10px;font:400 14px var(--sans);color:var(--dim)}
+.card .stat{grid-template-columns:8em minmax(0,1fr) 2em;min-height:44px;--k:var(--cyan)}.card .stat[aria-pressed=true]{color:var(--hot);background:linear-gradient(90deg,rgba(98,216,255,.22),transparent)}
+.card .stat:disabled{cursor:default;color:var(--dim);background:none}
+.card .link{margin:16px 0 0}.card .link .st{margin-right:8px}
+.docs .head{padding-top:36px}.docs .head p{margin-top:8px}.docs>div:last-child{padding-bottom:18px}
 .empty{padding:22px 16px 26px;color:var(--dim)}
 footer{max-width:1640px;margin:auto;padding:0 max(16px,2vw) 50px;color:var(--dim);font-size:14px}
 footer p{margin:0 0 6px;max-width:75ch}
@@ -223,25 +247,28 @@ nav{display:none}
 @media(max-width:959px){.cockpit{grid-template:"core core" auto "a c" auto "d b" auto/1fr 1fr;gap:22px 36px}.lines{display:none}.gauge{min-height:0;align-self:start}.gname{border-bottom:1px solid var(--edge)}}
 @media(min-width:960px) and (max-width:1120px){.title{--s:calc(var(--w)*.148)}.gauge[data-augmented-ui]{padding:18px 14px 10px}.gname b{font-size:46px}.gname{font-size:15px;letter-spacing:.02em}.gname .hex{padding:0 18px}}
 @media(max-width:719px){
- header{padding:14px 14px 10px;gap:8px}.title{--w:min(84vw,330px);--h:56.3px;--s:calc(var(--w)*.126)}.scope{width:calc(var(--s)*1.35);stroke-width:1.1}.strip{letter-spacing:.13em}.lead{display:none}.search{flex-basis:100%}
+ header{padding:14px 14px 10px;gap:8px}.title{--w:min(84vw,330px);--h:56.3px;--s:calc(var(--w)*.126)}.scope{width:calc(var(--s)*1.35);stroke-width:1.1}.strip{letter-spacing:.13em}.lead{display:none}.tools{flex-basis:100%;gap:8px}.fav{padding:0 20px}.fav span{position:absolute;clip-path:inset(50%)}.fav .st{margin-right:0}
  .notice{margin:0 14px 10px}
  /* スマホ: 左にレーダー、右に4分類の件数。分類の切り替えは親指の届く下側 */
  .cockpit{margin:0 14px;padding:0;grid-template:"core a" auto "core c" auto "core d" auto "core b" auto/158px minmax(0,1fr);gap:0 16px}
- .stat,#aim{display:none}
+ .gauge .stat,#aim{display:none}
  .core{justify-content:center}.dial{width:138px;margin:4px 0 24px}.hub b{font-size:18px;font-weight:600}.hub span{font-size:12px;line-height:1.1;margin:0}
  .arc{stroke-width:14}.blip{r:4px}.cbot{font-size:14px;line-height:1.45;white-space:nowrap}.cbot .status{display:block;margin:0}
  .gauge{min-height:0;align-self:stretch}
  .gauge+.gauge .gname{border-top:1px solid var(--line)}
  .gname{min-height:46px;padding:0;align-items:center;border-bottom:0;font-size:15px;letter-spacing:.02em}.gname b{font-size:42px;line-height:1}.gname .hex{padding:0;height:auto}.gname .hex::before,.gname .hex::after,.gname small{display:none}
- main{display:block;padding:12px 14px 90px}section{display:none}section.on{display:block}
- .head h2,.head .tag,.head .note{display:none}.head{padding:20px 14px 14px}.list[data-augmented-ui]{--aug-tr1:14px;--aug-tr-extend1:22px}.pick{margin-top:6px}
- .row{padding:13px 14px 14px}.inner{padding:0 14px 14px}.day,.empty{padding-left:14px;padding-right:14px}.name{font-size:17px}
+ main{display:block;padding:12px 14px 90px}main>section{display:none}main>section.on{display:block}
+ main .head h2,main .head .tag,main .head .note{display:none}.head{padding:20px 14px 14px}.list[data-augmented-ui]{--aug-tr1:14px;--aug-tr-extend1:22px}.pick{margin-top:6px}
+ .face{padding:13px 14px 14px}.inner{padding:0 14px 14px}.day,.empty{padding-left:14px;padding-right:14px}.name{font-size:17px}
  nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:linear-gradient(rgba(2,7,13,.86),#02070d 40%);padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
  nav button{--h:46px;font-size:13.5px;white-space:nowrap;font-weight:500;line-height:1.2;padding:0;color:#b9cbd8;cursor:pointer;transition:color var(--fast)}
  nav button:not([aria-pressed=true])::after{opacity:.4}
  nav button:not([aria-pressed=true])::before{opacity:.6}
  nav button[aria-pressed=true]::before{filter:none!important;background:linear-gradient(#0e5570,#127a9c)}
  .search input{padding:0 26px;font-size:16px;letter-spacing:-.02em}
+ .favs{padding-bottom:14px}.chip{padding:0 22px}
+ .firm{grid-template-columns:minmax(0,1fr);padding:4px 14px 90px;gap:14px}
+ .firm .back{position:fixed;inset:auto 0 0;z-index:5;justify-self:stretch;background:linear-gradient(rgba(2,7,13,.86),#02070d 40%);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}.firm .back button{width:100%}
  .status{font-size:11px;letter-spacing:.04em}.status::before{margin-right:6px!important}
  nav button[aria-pressed=true]{color:#fff;font-weight:700}
  footer{padding-bottom:96px}
@@ -257,7 +284,7 @@ nav{display:none}
     <path pathLength="100" d="M20 3H44L61 20V29"/><path pathLength="100" d="M61 44L44 61H29"/><path pathLength="100" d="M14 55L3 44V20L9 14"/>
     <circle pathLength="100" cx="32" cy="32" r="15"/><path class="hot" pathLength="100" d="M32 32L50.4 13.6"/><path pathLength="100" d="M32 0V12M32 52V64M0 32H12M52 32H64M28 32H36M32 28V36"/><rect x="42" y="18" width="4" height="4"/></svg>
    <div class="lock"><div class="over" aria-hidden="true"><span class="sys">SYS-04 / JP-FSA</span><i class="ln a"></i></div><h1><span class="kj">開示</span><span class="kn">レーダー</span></h1><div class="under" aria-hidden="true"><span class="strip">EDINET DISCLOSURE RADAR <i>// LIVE</i></span><i class="ln c"></i></div><i class="ln b"></i><i class="ln v"></i><i class="ln d"></i></div></div><p class="lead">会社や大株主が国に出した書類を、4つに分けて新しい順に並べています。</p></div>
-  <div class="search hex"><label for="q">会社名・コード・株主名で探す</label><input id="q" type="search" autocomplete="off" placeholder="会社名・コード・株主名で探す"></div>
+  <div class="tools"><button class="hex fav" id="fav" type="button" aria-pressed="false"><span>お気に入り</span><b>0</b></button><div class="search hex"><label for="q">会社名・コード・株主名で探す</label><input id="q" type="search" autocomplete="off" placeholder="会社名・コード・株主名で探す"></div></div>
 </header>
 <p class="notice" id="notice" role="status" hidden></p>
 <div class="cockpit rest" id="cockpit">
@@ -268,7 +295,8 @@ nav{display:none}
   </div>
 </div>
 <nav id="tabs" aria-label="分類"></nav>
-<main id="main"></main>
+<main id="main"><div class="favs" id="favs" hidden></div></main>
+<div class="firm" id="firm"></div>
 <footer>
   <p>出典：<a href="https://disclosure2.edinet-fsa.go.jp/">EDINET閲覧（提出）サイト</a>（金融庁）。同サイトの書類の情報をもとに、開示レーダーが抜き出し・分類・計算をして作成しています。国や金融庁が作成したものではありません。</p>
   <p>テスト公開中です。自動で読み取っているため、誤りや抜けがあります。必ずリンク先の書類を確かめてください。投資の判断をすすめるものではありません。</p>
@@ -280,6 +308,7 @@ const CATS=[
  ['events','重要な出来事','出来事','代表者の交代や買収などの臨時の報告','MATERIAL EVENTS'],
  ['results','決算の数字','決算','有価証券報告書・半期報告書の主な数字','FINANCIAL RESULTS']];
 const FIRST=15,STEP=40,$=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
 let data=null,shown={},opened=new Set(),first=true;
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
@@ -358,7 +387,8 @@ function body(i,box){
   else if(i.state==='ok')box.append(el('p','sub','内容は書類で確かめてください。'));
  }else if(i.cat==='results'){
   const list=[['売上など',d.sales],['営業利益',d.operating],['純利益',d.profit]].filter(r=>r[1]);
-  box.append(el('p','sub',`${i.title.split('－')[0].split('-')[0].trim()}${i.period?`（${+i.period.slice(0,4)}年${+i.period.slice(5,7)}月${i.title.includes('半期')?'期の前半':'まで'}${d.basis?'・'+d.basis:''}）`:''}`));
+  const end=i.period||i.title.match(/\d{4}\/\d\d\/\d\d(?=[)）]\s*$)/)?.[0]; // 訂正書類は一覧に期間が無いので、書類の名前から読む
+  box.append(el('p','sub',`${i.title.split('－')[0].split('-')[0].trim()}${end?`（${+end.slice(0,4)}年${+end.slice(5,7)}月${i.title.includes('半期')?'期の前半':'まで'}${d.basis?'・'+d.basis:''}）`:''}`));
   if(list.length)box.append(rows(list.map(([n,v])=>[n,yen(v[0]),change(v)])));
  }else{
   if(d.retired)box.append(el('span','flag',`${stock(d.retired[0])}を消却`));
@@ -382,11 +412,22 @@ function detail(i){
  if(d.purpose)box.append(el('p','sub','目的：'+d.purpose));
  box.append(el('p','sub',`${i.title}${i.cat==='holders'||!i.filer||i.filer===i.company?'':'、提出 '+i.filer}、${day(i.at.slice(0,10))} ${i.at.slice(11,16)}に提出`));
  const a=el('a','link hex','EDINETで書類を開く');a.href=`https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?${encodeURIComponent(i.id)},,`;a.target='_blank';a.rel='noopener';
- box.append(a);return box}
+ box.append(a);
+ const n=i.code&&!firm?data.items.filter(x=>x.code===i.code).length:0;
+ if(n>1){const c=el('a','link hex',`この会社の書類 ${n}件`);c.href='#c/'+i.code;box.append(c)}
+ return box}
+// 訂正書類: 新しい決算や売買と見間違えないよう、いつの書類の何を直したかを先に出す
+function fixed(i){const f=i.fix||{},p=el('p','text fixed');
+ p.append(el('span','flag',f.gone?'取り下げ':'訂正'),`${f.of?date(f.of):'以前'}に出した書類の${f.gone?'取り下げ':'訂正'}です。${f.text?'直した所：'+f.text:''}`);return p}
 function item(i,dated){
- const box=el('article','item'),b=el('button','row'),fold=el('div','fold'),hold=el('div');b.type='button';fold.id='d-'+i.id;b.setAttribute('aria-controls',fold.id);
- const n=el('div','name',i.company||'（対象の会社を読み取れていません）'),m=el('span','');if(i.code)m.append(el('b','',i.code),' ');m.append(dated?`${+i.at.slice(5,7)}/${+i.at.slice(8,10)}`:(i.at||'').slice(11,16),el('i'));n.append(m);
- b.append(n);if(i.fixed)b.append(el('span','kind','訂正'));body(i,b);fold.append(hold);box.append(b,fold);
+ const box=el('article','item'),face=el('div','face'),b=el('button','row'),fold=el('div','fold'),hold=el('div'),label=CATS.find(c=>c[0]===i.cat)[1];b.type='button';fold.id=(firm?'f-':'d-')+i.id;b.setAttribute('aria-controls',fold.id);
+ b.setAttribute('aria-label',`${i.company||''} ${label}の詳細`);
+ const n=el('div','name'),m=el('span','');
+ if(firm)n.append(el('div','who',label));
+ else if(i.code){const a=el('a','who',i.company||i.code);a.href='#c/'+i.code;n.append(star(i.code,i.company),a)}
+ else n.append(i.company||'（対象の会社を読み取れていません）');
+ if(i.code&&!firm)m.append(el('b','',i.code),' ');m.append(dated?`${+i.at.slice(5,7)}/${+i.at.slice(8,10)}`:(i.at||'').slice(11,16),el('i'));n.append(m);
+ face.append(n);if(i.fixed)face.append(fixed(i));body(i,face);face.append(b);fold.append(hold);box.append(face,fold);
  const set=on=>{if(on&&!hold.firstChild)hold.append(detail(i));box.classList.toggle('open',on);b.setAttribute('aria-expanded',on);on?opened.add(i.id):opened.delete(i.id)};
  if(opened.has(i.id))set(true);else b.setAttribute('aria-expanded',false);
  b.onclick=()=>{const on=!box.classList.contains('open');if(on&&!hold.firstChild){hold.append(detail(i));void fold.offsetHeight}set(on)};
@@ -400,7 +441,7 @@ function kinds(){ // 出来事の種類は、届いている書類にあるも�
  box.value=[...box.options].some(o=>o.value===now)?now:VIEWS.events.show[0][0]}
 // only: 描き直す分類。move: 行を順番に出すか
 function draw(only,move){
- if(!data)return;
+ if(!data||firm)return; // 会社ページを開いている間は描かず、戻るときに描き直す
  const q=$('q').value.normalize('NFKC').trim().toLowerCase();
  for(const[c]of CATS){
   if(only&&only!==c)continue;
@@ -409,16 +450,62 @@ function draw(only,move){
   show.classList.toggle('set',show.selectedIndex>0);if(sort)sort.classList.toggle('set',sort.selectedIndex>0);
   // 言葉で探しているときは、出来事の「総会を除く」で隠れないようにする
   let hit=q?all.filter(i=>[i.company,i.code,i.filer].join(' ').toLowerCase().includes(q)):all;
-  if(keep&&!(q&&c==='events'&&show.selectedIndex===0))hit=hit.filter(keep);
+  if(favOnly)hit=hit.filter(i=>favs.has(i.code));
+  if(keep&&!((q||favOnly)&&c==='events'&&show.selectedIndex===0))hit=hit.filter(keep);
   if(by)hit=hit.map(i=>[by(i),i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
   const latest=all.length?all[0].at.slice(0,10):null;
   $(c+'-count').textContent=!latest?span(c)+'で0件':hit.length<all.length?`${all.length}件のうち${hit.length}件を表示`:`${day(latest)}に${all.filter(i=>i.at.startsWith(latest)).length}件、${span(c)}で${all.length}件`;
   let last='';const max=shown[c]||FIRST;
   for(const i of hit.slice(0,max)){const d=i.at.slice(0,10);if(!by&&d!==last){list.append(el('h3','day',day(d)));last=d}list.append(item(i,by))}
-  if(!hit.length)list.append(el('p','empty',all.length?'この条件に合う書類はありません。':data.errors.length?'取得できていない日があります。':`この${span(c)}に提出された書類はありません。`));
-  if(hit.length>max){const b=el('button','more hex',`続きを見る（あと${hit.length-max}件）`);b.onclick=()=>{shown[c]=max+STEP;draw(c);const added=[...list.querySelectorAll('.item')].slice(max);rise(added);grow(list,0);if(added[0])added[0].firstChild.focus({preventScroll:true})};list.append(b)}
+  if(!hit.length)list.append(el('p','empty',all.length?favOnly?'お気に入りの会社の書類はありません。':'この条件に合う書類はありません。':data.errors.length?'取得できていない日があります。':`この${span(c)}に提出された書類はありません。`));
+  if(hit.length>max){const b=el('button','more hex',`続きを見る（あと${hit.length-max}件）`);b.onclick=()=>{shown[c]=max+STEP;draw(c);const added=[...list.querySelectorAll('.item')].slice(max);rise(added);grow(list,0);if(added[0])added[0].querySelector('.row').focus({preventScroll:true})};list.append(b)}
   if(move){rise([...list.children]);grow(list,60)}
  }}
+// お気に入り: このブラウザの中にだけ保存する({証券コード: 会社名})。外へは送らない。保存できない設定でも、開いている間は使える
+const readFavs=()=>{try{return new Map(JSON.parse(localStorage.getItem('radar.favs')||'[]').filter(f=>/^[0-9A-Z]{4}$/.test(f[0])))}catch{return new Map()}};
+let favs=readFavs(),favOnly=false,firm=null,only=null,left=0;
+function mark(){const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','st');s.setAttribute('aria-hidden','true');p.setAttribute('d','M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.5l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z');s.append(p);return s}
+function star(code,name){const b=el('button','star');b.type='button';b.dataset.code=code;b.setAttribute('aria-label',`${name||code}をお気に入りに登録`);b.setAttribute('aria-pressed',favs.has(code));b.append(mark());b.onclick=()=>like(code,name);return b}
+function like(code,name){favs.has(code)?favs.delete(code):favs.set(code,name||code);
+ try{localStorage.setItem('radar.favs',JSON.stringify([...favs]))}catch{}
+ liked()}
+function liked(){
+ for(const b of document.querySelectorAll('.star'))b.setAttribute('aria-pressed',favs.has(b.dataset.code));
+ $('fav').querySelector('b').textContent=favs.size;$('fav').setAttribute('aria-label',`お気に入りの会社だけを表示、${favs.size}社`);$('fav').setAttribute('aria-pressed',favOnly);
+ if(firm)company();if(favOnly&&data){strip();draw()}}
+function strip(){const box=$('favs');box.hidden=!favOnly;if(!favOnly)return;
+ box.replaceChildren(el('p','',favs.size?'お気に入りの会社だけを表示しています。登録はこのブラウザの中にだけ保存されます。':'まだ登録がありません。会社名の左にある星を押すと登録できます。'));
+ for(const[code,name]of favs){const a=el('a','chip hex');a.href='#c/'+code;a.append(el('span','',name),el('b','',data.items.filter(i=>i.code===code).length));box.append(a)}}
+$('fav').prepend(mark());
+$('fav').onclick=()=>{if(!data)return;const back=!!firm;favOnly=back||!favOnly;if(back)leave();shown={};liked();strip();draw(null,true);if(favOnly){const y=$('main').getBoundingClientRect().top;scrollBy({top:y-12,behavior:calm.matches||back?'auto':'smooth'})}};
+addEventListener('storage',e=>{if(e.key==='radar.favs'){favs=readFavs();liked()}});
+
+// 会社別の画面(#c/証券コード)。4分類の書類を、新しい順に1つの流れで見せる
+function company(){
+ const all=data.items.filter(i=>i.code===firm),name=(all.find(i=>i.cat!=='holders')||all[0])?.company||favs.get(firm)||'証券コード '+firm,on=favs.has(firm);
+ document.title=name+'｜開示レーダー';
+ const back=el('div','back'),b=el('button','hex','一覧に戻る');b.type='button';b.onclick=()=>history.state?.inside?history.back():leave();back.append(b);
+ const card=el('section','list card'),head=el('div','head'),h=el('h2','mark'),code=el('p','code',firm),fav=el('button','link hex');h.tabIndex=-1;h.append(el('span','',name));
+ code.append(el('small','','証券コード'));head.classList.add('in');head.append(h,code);
+ for(const[c,label]of CATS){const n=all.filter(i=>i.cat===c).length,s=el('button','stat');s.type='button';s.disabled=!n;s.setAttribute('aria-pressed',only===c);s.append(el('span','',label),seg(all.length?n/all.length*100:0),el('b','',n));
+  s.setAttribute('aria-label',`${label}だけを表示、${n}件`);s.onclick=()=>{only=only===c?null:c;company();$('firm').querySelectorAll('.stat')[CATS.findIndex(x=>x[0]===c)].focus({preventScroll:true})};head.append(s)}
+ fav.type='button';fav.setAttribute('aria-pressed',on);fav.append(mark(),on?'お気に入りから外す':'お気に入りに登録');fav.onclick=()=>{like(firm,name);$('firm').querySelector('.card .link').focus({preventScroll:true})};head.append(fav);card.append(head);
+ const docs=el('section','list docs'),top=el('div','head in'),t=el('h2','mark'),list=el('div'),hit=all.filter(i=>!only||i.cat===only);t.append(el('span','','提出された書類'));
+ top.append(t,el('p','',only?`${CATS.find(c=>c[0]===only)[1]}の${hit.length}件を表示`:`直近2週間に出た書類（自社株買いは5週間）、${all.length}件`));
+ let last='';for(const i of hit){const d=i.at.slice(0,10);if(d!==last){list.append(el('h3','day',day(d)));last=d}list.append(item(i))}
+ if(!hit.length)list.append(el('p','empty','この期間に提出された書類はありません。'));
+ docs.append(top,list);card.dataset.augmentedUi=docs.dataset.augmentedUi='tl-clip tr-clip-x br-clip bl-clip b-clip-x both';
+ $('firm').replaceChildren(back,card,docs)}
+// 一覧へ戻るときは、元の位置に戻す
+function leave(){history.replaceState(null,'','#'+(document.querySelector('main>section.on')?.id||'holders'));route()}
+function route(){
+ const m=location.hash.match(/^#c\/([0-9A-Z]{4})$/),was=firm;firm=m?m[1]:null;if(firm===was)return;
+ if(firm&&!was)left=scrollY;only=null;
+ document.body.classList.toggle('at-firm',!!firm);
+ if(firm){if(data){company();rise([...$('firm').children].slice(1));grow($('firm'),60)}scrollTo(0,0);$('firm').querySelector('h2')?.focus({preventScroll:true})}
+ else{$('firm').replaceChildren();document.title=TITLE;if(data)draw();if(CATS.some(c=>'#'+c[0]===location.hash))tab(location.hash.slice(1));scrollTo(0,left)}}
+const TITLE=document.title;
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#c/')&&!history.state)history.replaceState({inside:true},'');route()});
 // 棒は0から伸ばす
 function grow(box,wait){if(calm.matches)return;box.classList.add('pre');void box.offsetWidth;setTimeout(()=>box.classList.remove('pre'),wait)}
 function tab(c,move){for(const[k]of CATS){$(k).classList.toggle('on',k===c);$('tab-'+k).setAttribute('aria-pressed',k===c)}if(move&&data){rise([...$(c+'-list').children]);grow($(c+'-list'),60)}}
@@ -452,7 +539,6 @@ function gauges(){
  }
  grow($('cockpit'),first?200:0)}
 
-const NS='http://www.w3.org/2000/svg';
 function svg(cls,parts,t){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-200 -200 400 400');s.setAttribute('class',cls);if(t)s.style.setProperty('--t',t);
  for(const[tag,a]of parts){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);s.append(e)}return s}
 const ring=(r,stroke,width,dash)=>['circle',{r,stroke,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})}];
@@ -506,7 +592,7 @@ for(const[c]of CATS){const g=$('g-'+c),mouse=(c)=>e=>{if(e.pointerType==='mouse'
 const NOTE=$('aim').textContent;
 function aim(o){if(o===near)return;near=o;$('dial').classList.toggle('hit',!!o);
  $('aim').textContent=o?`${o.i.at.slice(11,16)} ${o.i.company||'（対象の会社を読み取れていません）'}`:NOTE;
- if(o){const t=document.querySelector('.aim'),w=o.w*Math.PI/180;t.style.transform=`translate(${o.q*Math.cos(w)}px,${o.q*Math.sin(w)}px)`}}
+ if(o){const t=$('dial').querySelector('.aim'),w=o.w*Math.PI/180;t.style.transform=`translate(${o.q*Math.cos(w)}px,${o.q*Math.sin(w)}px)`}}
 $('dial').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
  const b=$('dial').getBoundingClientRect(),x=((e.clientX-b.left)/b.width-.5)*400,y=((e.clientY-b.top)/b.height-.5)*400;let best=null,d=20;
  for(const o of dots){if(!o.on)continue;const w=o.w*Math.PI/180,k=Math.hypot(x-o.q*Math.cos(w),y-o.q*Math.sin(w));if(k<d){d=k;best=o}}aim(best);
@@ -517,7 +603,7 @@ function jump(i){
  const c=i.cat,view=VIEWS[c].show,show=$(c+'-show'),keep=view[show.selectedIndex][1];
  if(keep&&!keep(i))show.selectedIndex=view.findIndex(v=>v[0]==='すべて');if($(c+'-sort'))$(c+'-sort').selectedIndex=0;
  $('q').value='';shown[c]=Math.max(FIRST,data.items.filter(x=>x.cat===c).indexOf(i)+5);opened.add(i.id);draw();tab(c);history.replaceState(null,'','#'+c);
- const row=$('d-'+i.id).parentNode;row.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'});row.firstChild.focus({preventScroll:true})}
+ const row=$('d-'+i.id).parentNode;row.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'});row.querySelector('.row').focus({preventScroll:true})}
 // 見えていないときは回転を止める
 let seen=true;const pause=()=>$('cockpit').classList.toggle('rest',!seen||document.hidden);
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;pause()}).observe($('dial'));document.addEventListener('visibilitychange',pause);
@@ -532,12 +618,13 @@ async function load(){
  try{
   const r=await fetch('data.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
   const next=await r.json();if(data&&data.generated_at===next.generated_at)return;
-  data=next;
-  notice(data.errors.length?`一部の情報を取得できませんでした（${data.errors.length}か所）。表示されていない書類があるかもしれません。`:'');kinds();status();gauges();core();draw();
+  data=next;for(const i of data.items)if(i.fix?.gone)i.detail={}; // 取り下げた書類の数字は、有効な数字に見えるので出さない
+  notice(data.errors.length?`一部の情報を取得できませんでした（${data.errors.length}か所）。表示されていない書類があるかもしれません。`:'');kinds();status();gauges();core();draw();liked();if(firm)company();
   if(first){rise([...document.querySelectorAll('main>section')]);first=false}
  }catch(e){notice('データを読み込めませんでした。少し待ってから開き直してください。');status();if(!data)$('stamp').textContent='最終取得 不明'}}
-$('q').addEventListener('input',()=>{shown={};draw()});
-load();setInterval(()=>{load();if(data)status()},6e5);
+$('q').addEventListener('input',()=>{if(firm){left=0;leave()}shown={};draw()});
+const hint=()=>$('q').placeholder=phone.matches?'会社名・コード・株主名':'会社名・コード・株主名で探す';hint();phone.addEventListener('change',hint);
+liked();route();load();setInterval(()=>{load();if(data)status()},6e5);
 </script>
 </body>
 </html>

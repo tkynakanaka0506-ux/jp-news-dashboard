@@ -7,6 +7,7 @@
 - CSVの読み方は jp-stock-dashboard の edinet.mjs(実データで確かめ済み)をもとにしている。
 """
 import csv
+import html
 import io
 import json
 import re
@@ -15,7 +16,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-from disclosure.extract import clean, cut, read_buyback, read_event
+from disclosure.extract import clean, cut, read_buyback, read_event, read_fix
 
 BASE = "https://api.edinet-fsa.go.jp/api/v2"
 TIMEOUT = 30
@@ -31,6 +32,7 @@ CATEGORY_BY_TYPE = {
 }
 # 読み取り方の版。中身の読み方を変えたら数字を上げると、取り込み済みの書類も読み直す
 READING = {HOLDERS: 1, BUYBACKS: 3, EVENTS: 3, RESULTS: 2}
+FIXES = 100  # 訂正書類の「何を直したか」の読み方の版(×100で上の版に足す)
 CORRECTIONS = {"360", "230", "190", "130", "150", "170"}
 
 
@@ -75,6 +77,22 @@ def fetch_rows(doc_id, key, get=_get):
         raise EdinetError("書類の中身を読めません") from None
 
 
+def fetch_text(doc_id, key, get=_get):
+    """訂正報告書の本文(画面表示用のHTML)を文字だけにして返す。直した理由と箇所はCSVに入っていない。"""
+    body = get(f"/documents/{doc_id}", {"type": 1}, key)
+    if not body.startswith(b"PK"):
+        raise EdinetError("書類の本文を取得できません")
+    try:
+        with zipfile.ZipFile(io.BytesIO(body)) as z:
+            # 監査報告書(AuditDoc)と、訂正後の全文(ixbrl)は読まない
+            names = sorted(n for n in z.namelist() if "PublicDoc/" in n and n.lower().endswith((".htm", ".html"))
+                           and "ixbrl" not in n)
+            pages = [z.read(n).decode("utf-8", "replace") for n in names]
+    except zipfile.BadZipFile:
+        raise EdinetError("書類の本文を読めません") from None
+    return html.unescape(re.sub(r"(?s)<(script|style|title)\b.*?</\1>|<[^>]+>", " ", " ".join(pages)))
+
+
 def parse_csv(raw):
     csv.field_size_limit(10 ** 8)
     reader = csv.reader(io.StringIO(raw.decode("utf-16")), delimiter="\t")
@@ -101,19 +119,23 @@ def to_item(doc):
         "period": doc.get("periodEnd"),
         "detail": {},
         "state": "wait" if str(doc.get("csvFlag")) == "1" else "none",
-        "v": READING[category],
     }
+    item["v"] = reading(item)
     return item
+
+
+def reading(item):
+    return READING[item["cat"]] + (FIXES if item["fixed"] else 0)
 
 
 def refresh(item):
     """古い読み方で取り込んだ書類を、読み直しの列に戻す。"""
-    if item.get("v", 1) != READING[item["cat"]]:
+    if item.get("v", 1) != reading(item):
         # 自社株買いは以前、中身を読まずに"none"としていた
         if item["state"] in ("ok", "error") or item["cat"] == BUYBACKS:
             item["state"] = "wait"
             item.pop("tries", None)
-        item["v"] = READING[item["cat"]]
+        item["v"] = reading(item)
     return item
 
 
@@ -126,6 +148,18 @@ def fill(item, rows):
         item["code"] = detail.pop("code")
     item["detail"] = {k: v for k, v in detail.items() if v is not None}
     item["state"] = "ok"
+    return item
+
+
+def note_fix(item, rows, text, submitted):
+    """訂正書類に「いつの書類の、どこを直したか」を足す。submitted: {書類の番号: 提出日時}"""
+    target = _first(rows, "IdentificationOfDocumentSubjectToAmendmentDEI")
+    fix = read_fix(text, item["cat"] == HOLDERS)
+    if submitted.get(target):
+        fix["of"] = submitted[target][:10]
+    if fix.get("of", "") > (item.get("at") or "")[:10]:
+        del fix["of"]  # 訂正より後の日付は、読み違い
+    item["fix"] = fix
     return item
 
 
