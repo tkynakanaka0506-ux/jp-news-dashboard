@@ -1,27 +1,67 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T14:31:26+09:00",
- "status": "updated",
- "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち3件は取得できませんでした。",
- "last_good_at": "2026-12-29T14:31:26+09:00",
+ "generated_at": "2026-12-29T15:01:37+09:00",
+ "status": "partial",
+ "level": "warn",
+ "status_message": "情報源55件のうち11件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2026-12-29T15:01:37+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 3,
+  "failed": 11,
   "news_total": 36,
-  "news_failed": 2,
+  "news_failed": 10,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
+    "name": "日銀 金融政策 金利",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "米商務省 輸出規制",
+    "name": "長期金利 国債利回り",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "輸出規制 経済安全保障 半導体",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "原油価格 OPEC 資源価格",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "半導体 AI 投資 増産",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "データセンター投資 GPU調達 AI インフラ",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "日本株 東証 株式市場",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "経済産業省 発表",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "訪日客 インバウンド 消費",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米エネルギー省 補助金 半導体",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -34,7 +74,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 9.4,
+ "duration_sec": 8.6,
  "trigger": "workflow_dispatch",
- "run_number": "1431"
+ "run_number": "1432"
 }
