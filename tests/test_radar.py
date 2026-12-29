@@ -332,7 +332,7 @@ class PublishTest(unittest.TestCase):
 
     def test_dial_images_exist_and_selection_color_is_not_a_change_color(self):
         page = (ROOT / "radar" / "index.html").read_text(encoding="utf-8")
-        for name in ("core.webp", "core-lights.webp", "core-aura.webp"):
+        for name in ("core.webp", "core-lights.webp", "core-aura.webp", "title.webp"):
             self.assertIn(name, page)
             path = ROOT / "radar" / name
             self.assertEqual(path.read_bytes()[8:12], b"WEBP")
@@ -341,8 +341,8 @@ class PublishTest(unittest.TestCase):
         self.assertIn(".sel{--c:var(--hot)", page)
         # スマホの小さな計器(幅138px)でも、4桁の件数が中央の円(幅の約35%)に収まる大きさにする
         self.assertLessEqual(int(re.search(r"\.hub b\{font-size:(\d+)px", page)[1]) * 2.6, 138 * .35)
-        # 題名は既製の書体で組む(自作の字形や画像にしない)
-        self.assertRegex(page, r'<h1 class="mark"><span class="ja"><span>開示レーダー</span></span></h1>')
+        # 題名は既製の書体をBlenderで仕上げた画像。読み上げと検索のために文字でも持つ
+        self.assertRegex(page, r'<h1 class="mark"><span class="ja"><img src="title\.webp" [^>]*alt="開示レーダー"></span></h1>')
         # オーラは文字より後ろ(前に出すと会社の件数や更新時刻の色が濁る)
         self.assertRegex(page, r"\.dial \.aura\{z-index:-1;")
         # 太すぎる文字を使わない(素人っぽく見える)
@@ -361,6 +361,10 @@ class PublishTest(unittest.TestCase):
         # 指で触ったあとに光が残らないよう、六角の板と行のhoverはカーソルのある機器だけにする
         outside = re.sub(r"@media\(hover:hover\)\{.*\n", "", css)
         self.assertNotRegex(outside, r"\.hex:hover|\.item:hover|button:hover>")
+        # パネルの枠はaugmented-ui。外のサイトから読み込まず同梱し、著作権の表示を残す(BSD-2-Clause)
+        self.assertIn('<link rel="stylesheet" href="augmented-ui.min.css">', page)
+        self.assertIn("Copyright (c) James0x57", (ROOT / "radar/augmented-ui.min.css").read_text(encoding="utf-8"))
+        self.assertIn("BSD 2-Clause", (ROOT / "radar/augmented-ui.LICENSE.txt").read_text(encoding="utf-8"))
         # 飾りの英字は読み上げない
         self.assertIn("tag.setAttribute('aria-hidden','true')", page)
         self.assertIn('<span class="tag" aria-hidden="true">', page)
