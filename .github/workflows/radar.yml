@@ -1,0 +1,55 @@
+name: Disclosure radar
+
+# 開示レーダー(radar/)のデータをEDINETから更新する。
+# 平日の日中は外部タイマー(timer.yml)が約1時間おきに起動する。scheduleは、合図が来ないときの予備。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 0-8 * * 1-5'  # 平日9:43〜17:43 JST
+  pull_request:
+    paths: ['disclosure/**', 'radar/**', '.github/workflows/radar.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+      - name: テスト
+        run: python3 -m unittest tests.test_radar
+      - name: EDINETから取得
+        env:
+          EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+        run: python3 -m disclosure.build
+      # PRでは本番に書かず、結果だけを残して確かめる
+      - name: 結果を保存(PRの確認用)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar
+          path: radar
+          retention-days: 3
+      - name: 公開
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add radar/data.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update disclosure radar"
+          # ニュースの更新も同じmainへpushする。触るファイルが違うので、重なったら積み直す
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+            sleep $((i * 3))
+          done
+          exit 1
