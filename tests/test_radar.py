@@ -531,12 +531,12 @@ class WatchTest(unittest.TestCase):
 
     def test_workflow_sends_one_mail_and_does_not_comment(self):
         yml = (ROOT / ".github/workflows/timer.yml").read_text(encoding="utf-8")
-        radar = yml[yml.index("\n  radar:"):yml.index("\n  stock:")]
+        # 更新の起動とは別のジョブにする。起動が失敗しても確認は行い、書き込みの権限も混ぜない
+        radar = yml[yml.index("\n  radar-watch:"):]
         self.assertIn("issues: write", radar)
+        self.assertNotIn("actions: write", radar)
         self.assertIn("python3 -m disclosure.watch", radar)
         self.assertNotIn("/comments", radar)
-        # 更新の起動そのものが失敗しても、確認と知らせは行う
-        self.assertEqual(radar.count("if: always()"), 3)
 
 
 class VerifyTest(unittest.TestCase):

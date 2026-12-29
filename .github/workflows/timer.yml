@@ -40,20 +40,16 @@ jobs:
         if: steps.plan.outputs.run == 'true'
         run: gh api -X POST "$WORKFLOW_API/dispatches" -f ref=main -f "inputs[mode]=${{ steps.plan.outputs.mode }}"
 
-  # 開示レーダー(radar/)。平日の日中、前回から50分以上たっていたら更新する。
-  # 3時間続けて届かなければ、Issueを1件作ってメールで知らせる
+  # 開示レーダー(radar/)。平日の日中、前回から50分以上たっていたら更新する
   radar:
     permissions:
       contents: read
       actions: write
-      issues: write
     runs-on: ubuntu-latest
     timeout-minutes: 3
     env:
       GH_TOKEN: ${{ github.token }}
       WORKFLOW_API: repos/${{ github.repository }}/actions/workflows/radar.yml
-      ISSUES_API: repos/${{ github.repository }}/issues
-      TITLE: 開示レーダーの更新が止まっています
     steps:
       - uses: actions/checkout@v5
         with:
@@ -66,28 +62,6 @@ jobs:
         run: |
           latest="$(gh api "$WORKFLOW_API/runs?branch=main&per_page=1" --jq '.workflow_runs[0].status // "completed"')"
           [ "$latest" != "completed" ] || gh api -X POST "$WORKFLOW_API/dispatches" -f ref=main
-      - name: 更新が続けて止まっていないかを確認
-        id: watch
-        if: always()
-        run: |
-          notice="$(gh api "$ISSUES_API?state=open&per_page=100" --jq "[.[] | select(.user.login == \"github-actions[bot]\" and .title == \"$TITLE\")][0] // empty | \"\(.number) \(.created_at)\"")"
-          echo "number=${notice%% *}" >> "$GITHUB_OUTPUT"
-          python3 -m disclosure.watch "${notice#* }" >> "$GITHUB_OUTPUT"
-      - name: お知らせを作る
-        if: always() && steps.watch.outputs.action == 'open'
-        env:
-          OWNER: ${{ github.repository_owner }}
-          RUNS: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/radar.yml
-          UPDATED: ${{ steps.watch.outputs.updated }}
-        run: |
-          body="$(printf '開示レーダーの更新が、3時間以上続けて届いていません。\n\n最後の更新: %s\n\n1. EDINETの休止なら、何もしなくても戻る\n2. 次の日も続くときは、Claudeに「開示レーダーが止まった」と伝える\n\n動作の記録: %s\n\n更新が届くと、このお知らせは自動で閉じる。閉じるまで、同じお知らせは届かない。' "$UPDATED" "$RUNS")"
-          gh api -X POST "$ISSUES_API" -f title="$TITLE" -f body="$body" -f "assignees[]=$OWNER" --jq .html_url
-      # コメントも付けるとメールが2通になるため、閉じるだけにする
-      - name: お知らせを閉じる
-        if: always() && steps.watch.outputs.action == 'close'
-        env:
-          NUMBER: ${{ steps.watch.outputs.number }}
-        run: gh api -X PATCH "$ISSUES_API/$NUMBER" -f state=closed --jq .state
 
   # 株ダッシュボード(jp-stock-dashboard)が止まっていたら、Issueを作ってメールで知らせる
   stock:
@@ -129,3 +103,40 @@ jobs:
         run: |
           gh api -X POST "$ISSUES_API/$NUMBER/comments" -f body="株価の更新が届きました($UPDATED)。" --jq .html_url
           gh api -X PATCH "$ISSUES_API/$NUMBER" -f state=closed --jq .state
+
+  # 開示レーダーが3時間続けて更新されなければ、Issueを1件作ってメールで知らせる
+  radar-watch:
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUES_API: repos/${{ github.repository }}/issues
+      TITLE: 開示レーダーの更新が止まっています
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: 更新が続けて止まっていないかを確認
+        id: watch
+        run: |
+          notice="$(gh api "$ISSUES_API?state=open&per_page=100" --jq "[.[] | select(.user.login == \"github-actions[bot]\" and .title == \"$TITLE\")][0] // empty | \"\(.number) \(.created_at)\"")"
+          echo "number=${notice%% *}" >> "$GITHUB_OUTPUT"
+          python3 -m disclosure.watch "${notice#* }" >> "$GITHUB_OUTPUT"
+      - name: お知らせを作る
+        if: steps.watch.outputs.action == 'open'
+        env:
+          OWNER: ${{ github.repository_owner }}
+          RUNS: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/radar.yml
+          UPDATED: ${{ steps.watch.outputs.updated }}
+        run: |
+          body="$(printf '開示レーダーの更新が、3時間以上続けて届いていません。\n\n最後の更新: %s\n\n1. EDINETの休止なら、何もしなくても戻る\n2. 次の日も続くときは、Claudeに「開示レーダーが止まった」と伝える\n\n動作の記録: %s\n\n更新が届くと、このお知らせは自動で閉じる。閉じるまで、同じお知らせは届かない。' "$UPDATED" "$RUNS")"
+          gh api -X POST "$ISSUES_API" -f title="$TITLE" -f body="$body" -f "assignees[]=$OWNER" --jq .html_url
+      # コメントも付けるとメールが2通になるため、閉じるだけにする
+      - name: お知らせを閉じる
+        if: steps.watch.outputs.action == 'close'
+        env:
+          NUMBER: ${{ steps.watch.outputs.number }}
+        run: gh api -X PATCH "$ISSUES_API/$NUMBER" -f state=closed --jq .state
