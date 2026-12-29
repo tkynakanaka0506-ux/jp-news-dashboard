@@ -47,6 +47,9 @@ def samples():
              detail={"sales": [8.2e9, 7.6e9], "operating": [1.5e9, -1.8e9], "profit": [1.2e9, 1.1e9], "basis": "連結"})]
     recent.sort(key=lambda i: (i["at"], i["id"]), reverse=True)
     recent += [item(f"M{n}", "1004", "株主の多い株式会社", at="2026-12-23 09:00", by=f"E1{n}", filer=f"投資{n}号", detail={"ratio": 5 + n, "on": f"2026-12-{10 + n}"}) for n in range(8)]
+    recent += [item(f"P{n:02}", "1006", "報告の多い株式会社", at=f"2026-12-{n + 1:02} 09:00", detail={"ratio": 30 - n, "before": 31 - n, "on": f"2026-12-{n + 1:02}"}) for n in range(14)]
+    recent += [item("L1", "1005", "間の抜けた株式会社", at="2026-12-20 09:00", detail={"ratio": 4.86, "before": 5.24, "on": "2026-12-10"}),
+               item("L2", "1005", "間の抜けた株式会社", at="2026-12-21 09:00", detail={"ratio": 7.65, "before": 8.17, "on": "2026-12-20"})]
     recent.sort(key=lambda i: (i["at"], i["id"]), reverse=True)
     old = [item("H1", "1001", name, at="2025-11-10 09:00", detail={"ratio": 5.1, "before": 4.0, "on": "2025-11-04"}),
            item("H2", "1001", name, at="2026-06-10 09:00", detail={"ratio": 6.2, "before": 5.1, "on": "2026-06-03"})]

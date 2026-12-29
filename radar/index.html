@@ -500,7 +500,7 @@ const tidy=items=>{for(const i of items)if(i.fix?.gone)i.detail={}}; // 取り�
 const file=()=>[...new Map([...(past.code===firm&&past.items||[]),...data.items.filter(i=>i.code===firm)].map(i=>[i.id,i])).values()].sort((a,b)=>a.at<b.at?1:a.at>b.at?-1:a.id<b.id?1:-1);
 // 比率の推移。横は比率が変わった日、縦はその株主の最小〜最大。点線は、最初の報告に書かれた「前回」(日付は分からない)
 function trend(t){
- const P=t.points,last=P[P.length-1],prev=P.length>1?P[P.length-2][1]:t.start,x=prev==null?null:last[1]-prev,same=x!=null&&Math.abs(x)<.005;
+ const P=t.points,last=P[P.length-1],gaps=t.gaps||{},prev=gaps[P.length-1]??(P.length>1?P[P.length-2][1]:t.start),x=prev==null?null:last[1]-prev,same=x!=null&&Math.abs(x)<.005;
  const box=el('article','item trend'),face=el('div','face'),b=el('button','row'),fold=el('div','fold'),hold=el('div'),inner=el('div','inner'),n=el('div','name',t.name||'（株主名なし）'),m=el('span','');
  m.append(el('b','',pct(last[1])),el('i'));n.append(m);face.append(n);
  const sub=el('p','sub',`${date(last[0])}時点`);if(x!=null)sub.append(' ',el('span',same?'':x>0?'up':'down',same?'前回と同じ':`${x>0?'▲ +':'▼ −'}${Math.abs(x).toFixed(2)}`));else sub.append('、初めての報告');face.append(sub);
@@ -509,9 +509,12 @@ function trend(t){
   const X=T.map(k=>P.length>1?a+(k-T[0])/(T[T.length-1]-T[0])*(z-a):a),c=el('div','chart'),s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('preserveAspectRatio','none');
   const line=(d,k)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);if(k)p.setAttribute('class',k);s.append(p)};
   if(t.start!=null)line(`M0 ${Y(t.start)}H${a}V${Y(P[0][1])}`,'was');
-  line(`M${X[0]} ${Y(P[0][1])}`+P.slice(1).map((p,k)=>`H${X[k+1]}V${Y(p[1])}`).join('')+'H100');c.append(s);
-  P.forEach((p,k)=>{const d=el('i');d.style.left=X[k]+'%';d.style.top=Y(p[1])+'%';d.title=`${date(p[0])} ${pct(p[1])}`;c.append(d)});c.setAttribute('aria-hidden','true');
+  // 間の報告が見つからない所は点線にする(1つ前から直接変わったのではない)
+  const step=k=>`M${X[k-1]} ${Y(P[k-1][1])}H${X[k]}V${Y(P[k][1])}`,solid=P.slice(1).map((p,k)=>gaps[k+1]==null?step(k+1):'').join(''),lost=P.slice(1).map((p,k)=>gaps[k+1]==null?'':step(k+1)).join('');
+  if(lost)line(lost,'was');line(`${solid}M${X[P.length-1]} ${Y(last[1])}H100`);c.append(s);
+  P.forEach((p,k)=>{if(P.length>12&&k<P.length-1)return;const d=el('i');d.style.left=X[k]+'%';d.style.top=Y(p[1])+'%';d.title=`${date(p[0])} ${pct(p[1])}`;c.append(d)});c.setAttribute('aria-hidden','true');
   const ends=el('p','ends');ends.append(el('span','',t.start!=null?`前回 ${pct(t.start)}`:`${date(P[0][0])} ${pct(P[0][1])}`),el('span','',P.length>1?`${P.length}回分`:''));face.append(c,ends)}
+ if(Object.keys(gaps).length)inner.append(el('p','sub','点線の所は、間の報告が見つかっていません。増減は、書類に書かれた前回の比率と比べています。'));
  inner.append(rows([...[...P].reverse().map(p=>[date(p[0]),pct(p[1])]),...(t.start!=null?[['それより前',pct(t.start)]]:[])]));hold.append(inner);fold.append(hold);
  b.type='button';b.setAttribute('aria-expanded',false);b.setAttribute('aria-label',`${t.name}の比率の推移を数字で見る`);b.onclick=()=>b.setAttribute('aria-expanded',box.classList.toggle('open'));face.append(b);box.append(face,fold);return box}
 const PANEL='tl-clip tr-clip-x br-clip bl-clip b-clip-x both';
