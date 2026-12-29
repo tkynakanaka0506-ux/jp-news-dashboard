@@ -17,6 +17,7 @@ from newssite import statefile
 JST = timezone(timedelta(hours=9))
 DATA_FILE = Path(__file__).resolve().parent.parent / "radar" / "data.json"
 KEEP_DAYS = 14          # 画面に残す日数
+KEEP_BUYBACKS = 35      # 自社株買いの報告は月に1回(翌月15日まで)なので、長めに残す
 DETAILS_PER_RUN = 600   # 1回に中身を読む書類の数。残りは次の回に回す
 MAX_TRIES = 3
 GAP = 0.3               # EDINETへの問い合わせの間隔(秒)
@@ -36,8 +37,13 @@ def due(now, generated_at):
 def update(state, key, now, api=edinet, sleep=time.sleep, limit=DETAILS_PER_RUN):
     """前回の内容に新しい提出を足す。取得できなかった日は前回の分を残し、errorsに載せる。"""
     today = now.astimezone(JST).date()
-    days = [(today - timedelta(days=n)).isoformat() for n in range(KEEP_DAYS)]
-    items = {i["id"]: i for i in state.get("items", []) if (i.get("at") or "")[:10] in days}
+    days = [(today - timedelta(days=n)).isoformat() for n in range(KEEP_BUYBACKS)]
+
+    def shown(item):
+        keep = KEEP_BUYBACKS if item["cat"] == edinet.BUYBACKS else KEEP_DAYS
+        return (item.get("at") or "")[:10] in days[:keep]
+
+    items = {i["id"]: i for i in state.get("items", []) if shown(i)}
     done = {d for d in state.get("done", []) if d in days}  # 日付が変わってから取り終えた日
     errors = []
 
@@ -53,7 +59,7 @@ def update(state, key, now, api=edinet, sleep=time.sleep, limit=DETAILS_PER_RUN)
             item = edinet.to_item(doc)
             if item is None:
                 items.pop(doc.get("docID"), None)  # 取り下げられた書類
-            elif item["id"] not in items:
+            elif item["id"] not in items and shown(item):
                 items[item["id"]] = item
         if day != days[0]:
             done.add(day)
@@ -81,7 +87,6 @@ def update(state, key, now, api=edinet, sleep=time.sleep, limit=DETAILS_PER_RUN)
         # 一覧を取れた最後の時刻。失敗が続くと、generated_atだけが新しくなって気づけないため分ける
         "fetched_at": state.get("fetched_at") if any(days[0] in e for e in errors)
         else now.astimezone(JST).isoformat(timespec="seconds"),
-        "from": days[-1], "to": days[0],
         "errors": errors, "done": sorted(done), "items": ordered,
     }
 
@@ -96,7 +101,7 @@ def main():
     if not key:
         print("::error::EDINET_API_KEY がありません", file=sys.stderr)
         return 1
-    result = update(state, key, now)
+    result = update(state, key, now, limit=int(os.environ.get("RADAR_LIMIT") or DETAILS_PER_RUN))
     statefile.save_json(DATA_FILE, result, separators=(",", ":"))
     for e in result["errors"]:
         print(f"::warning::{e}")

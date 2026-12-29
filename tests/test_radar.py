@@ -141,6 +141,11 @@ class UpdateTest(unittest.TestCase):
         self.assertEqual(gone["items"], [])
         self.assertEqual(run(state, FakeApi({}), "2027-01-20T10:00:00")["items"], [])
 
+    def test_monthly_buyback_reports_are_kept_longer(self):
+        docs = {"2026-12-01": [doc("B1", "220"), doc("E1", "180")]}
+        docs["2026-12-01"] = [{**d, "submitDateTime": "2026-12-01 10:00"} for d in docs["2026-12-01"]]
+        self.assertEqual([i["id"] for i in run({}, FakeApi(docs))["items"]], ["B1"])
+
     def test_due(self):
         self.assertTrue(due(at("2026-12-28T10:30:00"), "2026-12-28T09:30:00+09:00"))
         self.assertFalse(due(at("2026-12-28T10:00:00"), "2026-12-28T09:30:00+09:00"))

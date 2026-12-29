@@ -91,6 +91,7 @@ const FIRST=15,STEP=40,$=id=>document.getElementById(id);
 let data=null,shown={};
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const day=d=>{const t=new Date(d+'T00:00:00+09:00');return `${+d.slice(5,7)}月${+d.slice(8,10)}日（${'日月火水木金土'[new Date(t.getTime()+324e5).getUTCDay()]}）`};
+const span=c=>c==='buybacks'?'5週間':'2週間';
 const pct=n=>n.toFixed(2)+'%';
 function yen(n){const a=Math.abs(n),s=n<0?'−':'';
  if(a>=1e8){const v=a/1e8;return s+v.toLocaleString('ja-JP',{maximumFractionDigits:v>=100?0:1})+'億円'}
@@ -133,10 +134,10 @@ function draw(){
   const list=$(c+'-list');list.replaceChildren();
   const all=data.items.filter(i=>i.cat===c),hit=q?all.filter(i=>[i.company,i.code,i.filer].join(' ').toLowerCase().includes(q)):all;
   const latest=all.length?all[0].at.slice(0,10):null;
-  $(c+'-count').textContent=latest?`${day(latest)} ${all.filter(i=>i.at.startsWith(latest)).length}件 ／ 2週間で${all.length}件`:'2週間で0件';
+  $(c+'-count').textContent=latest?`${day(latest)} ${all.filter(i=>i.at.startsWith(latest)).length}件 ／ ${span(c)}で${all.length}件`:span(c)+'で0件';
   let last='';const max=shown[c]||FIRST;
   for(const i of hit.slice(0,max)){const d=i.at.slice(0,10);if(d!==last){list.append(el('h3','day',day(d)));last=d}list.append(item(i))}
-  if(!hit.length)list.append(el('p','empty',q?'この言葉に合う書類はありません。':data.errors.length?'取得できていない日があります。':'この2週間に提出された書類はありません。'));
+  if(!hit.length)list.append(el('p','empty',q?'この言葉に合う書類はありません。':data.errors.length?'取得できていない日があります。':`この${span(c)}に提出された書類はありません。`));
   if(hit.length>max){const b=el('button','more',`続きを見る（あと${hit.length-max}件）`);b.onclick=()=>{shown[c]=max+STEP;draw()};list.append(b)}
  }}
 function tab(c){for(const[k]of CATS){$(k).classList.toggle('on',k===c);$('tab-'+k).setAttribute('aria-pressed',k===c)}}
