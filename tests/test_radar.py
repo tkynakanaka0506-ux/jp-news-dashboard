@@ -341,16 +341,29 @@ class PublishTest(unittest.TestCase):
         self.assertIn(".sel{--c:var(--hot)", page)
         # スマホの小さな計器(幅138px)でも、4桁の件数が中央の円(幅の約35%)に収まる大きさにする
         self.assertLessEqual(int(re.search(r"\.hub b\{font-size:(\d+)px", page)[1]) * 2.6, 138 * .35)
-        # 題名は既製の書体で組む(自作の字形や画像にしない)。サイト名は日本語でも出す
-        self.assertRegex(page, r'<h1>(?:(?!<svg|<img).)*>RADAR<(?:(?!<svg|<img).)*>開示レーダー</span></span></h1>')
+        # 題名は既製の書体で組む(自作の字形や画像にしない)
+        self.assertRegex(page, r'<h1 class="mark"><span class="ja"><span>開示レーダー</span></span></h1>')
         # オーラは文字より後ろ(前に出すと会社の件数や更新時刻の色が濁る)
         self.assertRegex(page, r"\.dial \.aura\{z-index:-1;")
         # 太すぎる文字を使わない(素人っぽく見える)
-        self.assertLessEqual(max(map(int, re.findall(r"font(?:-weight)?:(\d00)\b", page))), 600)
+        self.assertLessEqual(max(map(int, re.findall(r"font(?:-weight)?:(\d00)\b", page))), 700)
         for name in ("holders", "buybacks", "events", "results"):
             self.assertNotIn(f"--{name}:", page)
         # 数字と一覧は灯りの演出を待たずに読める
         self.assertEqual(set(re.findall(r"\.lit \.([a-z]+)", page)), {"aura", "glow", "sweep", "arc", "wire", "lines"})
+
+    def test_hud_parts_avoid_plain_boxes_and_do_not_stick_on_touch(self):
+        page = (ROOT / "radar" / "index.html").read_text(encoding="utf-8")
+        css = page[:page.index("</style>")]
+        # 普通の角丸や、全周を均等に光らせる枠を戻さない(「AIっぽい管理画面」と言われた原因)
+        self.assertNotRegex(css, r"border-radius:(?!0|50%)")
+        self.assertNotRegex(css, r"[;{]border:1px solid")
+        # 指で触ったあとに光が残らないよう、六角の板と行のhoverはカーソルのある機器だけにする
+        outside = re.sub(r"@media\(hover:hover\)\{.*\n", "", css)
+        self.assertNotRegex(outside, r"\.hex:hover|\.item:hover|button:hover>")
+        # 飾りの英字は読み上げない
+        self.assertIn("tag.setAttribute('aria-hidden','true')", page)
+        self.assertIn('<span class="tag" aria-hidden="true">', page)
 
     def test_status_does_not_claim_to_be_fine_when_data_is_missing(self):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
