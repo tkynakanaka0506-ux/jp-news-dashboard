@@ -4,12 +4,14 @@
 import io
 import json
 import re
+import tempfile
 import unittest
 import zipfile
 from datetime import datetime
 from pathlib import Path
 
-from disclosure import edinet, extract
+from newssite import statefile
+from disclosure import archive, edinet, extract, verify, watch
 from disclosure.build import JST, due, update
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -398,7 +400,101 @@ class PublishTest(unittest.TestCase):
         publish = yml[yml.index("- name: 公開"):]
         self.assertIn("github.event_name != 'pull_request'", publish)
         self.assertNotIn("group: update-dashboard", yml)  # ニュースの更新の順番待ちに入り込まない
-        self.assertTrue(re.search(r"git add radar/data\.json\n", publish))
+        self.assertTrue(re.search(r"git add radar/data\.json disclosure/archive\n", publish))
+
+
+class ArchiveTest(unittest.TestCase):
+    """画面から消える前の書類を、消さずに残す(後から取り直すのは手間がかかる)。"""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        self.path = self.folder / "2026-12" / "2026-12-28.jsonl"
+
+    def item(self, doc_id, state="ok"):
+        return {"id": doc_id, "at": "2026-12-28 15:00", "state": state}
+
+    def test_keeps_old_documents_and_updates_reread_ones(self):
+        days = ["2026-12-28"]
+        self.assertEqual(archive.save([self.item("A", "wait"), self.item("B")], days, self.folder), 1)
+        archive.save([self.item("A")], days, self.folder)  # Bは画面のデータから消え、Aは読み直された
+        self.assertEqual({k: v["state"] for k, v in archive.load(self.path).items()}, {"A": "ok", "B": "ok"})
+        archive.save([], days, self.folder)
+        self.assertEqual(len(archive.load(self.path)), 2)
+
+    def test_writes_only_finished_days_and_only_when_changed(self):
+        self.assertEqual(archive.save([self.item("A")], [], self.folder), 0)  # 取り終えていない日(今日)
+        self.assertFalse(self.path.exists())
+        archive.save([self.item("A")], ["2026-12-28"], self.folder)
+        self.assertEqual(archive.save([self.item("A")], ["2026-12-28"], self.folder), 0)
+
+    def test_broken_file_is_not_overwritten(self):
+        self.path.parent.mkdir()
+        self.path.write_text('{"id":"A"', encoding="utf-8")
+        with self.assertRaises(statefile.StateFileError):
+            archive.save([self.item("B")], ["2026-12-28"], self.folder)
+        self.assertEqual(self.path.read_text(encoding="utf-8"), '{"id":"A"')
+
+
+class WatchTest(unittest.TestCase):
+    """本当に続けて止まったときだけ、1通だけ知らせる。"""
+
+    def test_tells_only_after_three_hours_of_working_time(self):
+        for now, updated, expected in (
+                ("2026-12-28T13:00", "2026-12-28T11:10", "none"),   # 1回抜けただけ
+                ("2026-12-28T14:09", "2026-12-28T11:10", "none"),
+                ("2026-12-28T14:10", "2026-12-28T11:10", "open"),   # 3時間続けて届かない
+                ("2026-12-28T12:00", "2026-12-25T18:00", "none"),   # 週明けの朝。土日の分は数えない
+                ("2026-12-28T12:20", "2026-12-25T18:00", "open"),
+                ("2026-12-28T23:50", "2026-12-28T17:20", "none"),   # 夜は更新しない時間
+                ("2026-12-27T15:00", "2026-12-25T18:00", "none")):  # 日曜
+            self.assertEqual(watch.decide(at(now), at(updated)), expected, now)
+
+    def test_no_second_notice_and_closes_when_recovered(self):
+        notice = at("2026-12-28T14:10")
+        self.assertEqual(watch.decide(at("2026-12-29T15:00"), at("2026-12-28T11:10"), notice), "none")
+        self.assertEqual(watch.decide(at("2026-12-28T15:00"), at("2026-12-28T14:55"), notice), "close")
+
+    def test_failure_to_read_documents_does_not_count_as_an_update(self):
+        class Broken:
+            @staticmethod
+            def list_documents(day, key):
+                return [doc(f"S{n}{day}") for n in range(6)] if day == "2026-12-28" else []
+
+            @staticmethod
+            def fetch_rows(doc_id, key):
+                raise edinet.EdinetError("HTTP 500")
+        now = at("2026-12-28T15:00")
+        before = {"ok_at": "2026-12-28T10:00:00+09:00"}
+        self.assertEqual(update(before, "k", now, api=Broken, sleep=lambda s: None)["ok_at"], before["ok_at"])
+
+    def test_workflow_sends_one_mail_and_does_not_comment(self):
+        yml = (ROOT / ".github/workflows/timer.yml").read_text(encoding="utf-8")
+        radar = yml[yml.index("\n  radar:"):yml.index("\n  stock:")]
+        self.assertIn("issues: write", radar)
+        self.assertIn("python3 -m disclosure.watch", radar)
+        self.assertNotIn("/comments", radar)
+        # 更新の起動そのものが失敗しても、確認と知らせは行う
+        self.assertEqual(radar.count("if: always()"), 3)
+
+
+class VerifyTest(unittest.TestCase):
+    """元の書類のPDFとの照合が、違いを見逃さない。"""
+
+    def test_results_need_the_previous_year_next_to_this_year(self):
+        item = {"cat": edinet.RESULTS, "detail": {"sales": [5432100000.0, 4321000000.0], "operating": [-12345000.0, 1000000.0],
+                                                  "profit": [1.0, None]}}
+        text = "売上高(千円)4,321,0005,432,100営業利益又は営業損失(△)1,000△12,345"
+        self.assertEqual([ok for _, ok, _ in verify.check(item, text)][:2], [True, True])
+        self.assertFalse(verify.check(item, text.replace("5,432,100", "5,432,900"))[0][1])
+
+    def test_holder_uses_the_last_total(self):
+        item = {"cat": edinet.HOLDERS, "company": "A社", "code": "7203", "detail": {"ratio": 5.01}}
+        text = "A社7203上記提出者の株券等保有割合(%)(V/(U+T)×100)2.00上記提出者の株券等保有割合(%)(V/(U+T)×100)5.01"
+        self.assertTrue(all(ok for _, ok, _ in verify.check(item, text)))
+        item["detail"]["ratio"] = 2.0
+        self.assertFalse(verify.check(item, text)[0][1])
 
 
 if __name__ == "__main__":

@@ -36,13 +36,17 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
-        run: python3 -m disclosure.sample
+        run: |
+          python3 -m disclosure.sample
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          python3 -m disclosure.verify 25 S100ZQVV S100ZOG2 S100ZQFY S100ZPEM S100ZQMB S100ZOFD S100ZPM0 S100ZQ05 S100ZQQQ S100ZNNY S100ZPZH S100ZPV5
+          python3 -m disclosure.tmp_raw
       - name: 公開
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add radar/data.json
+          git add radar/data.json disclosure/archive
           git diff --cached --quiet && exit 0
           git commit -m "Update disclosure radar"
           # ニュースの更新も同じmainへpushする。触るファイルが違うので、重なったら積み直す

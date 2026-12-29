@@ -11,7 +11,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from disclosure import edinet
+from disclosure import archive, edinet
 from newssite import statefile
 
 JST = timezone(timedelta(hours=9))
@@ -21,12 +21,17 @@ KEEP_BUYBACKS = 35      # 自社株買いの報告は月に1回(翌月15日ま�
 DETAILS_PER_RUN = 600   # 1回に中身を読む書類の数。残りは次の回に回す
 MAX_TRIES = 3
 GAP = 0.3               # EDINETへの問い合わせの間隔(秒)
+OPENS, CLOSES = 9 * 60 + 20, 18 * 60 + 10  # 更新する時間帯(0時からの分)
+
+
+def at_minute(now, minutes):
+    return now.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(minutes=minutes)
 
 
 def due(now, generated_at):
     """平日9:20〜18:10に、前回から50分以上たっていれば更新する。"""
     now = now.astimezone(JST)
-    if now.weekday() >= 5 or not 9 * 60 + 20 <= now.hour * 60 + now.minute <= 18 * 60 + 10:
+    if now.weekday() >= 5 or not OPENS <= now.hour * 60 + now.minute <= CLOSES:
         return False
     try:
         return now - datetime.fromisoformat(generated_at) >= timedelta(minutes=50)
@@ -82,11 +87,14 @@ def update(state, key, now, api=edinet, sleep=time.sleep, limit=DETAILS_PER_RUN)
                 break
         sleep(GAP)
 
+    stamp = now.astimezone(JST).isoformat(timespec="seconds")
     return {
-        "generated_at": now.astimezone(JST).isoformat(timespec="seconds"),
+        "generated_at": stamp,
         # 一覧を取れた最後の時刻。失敗が続くと、generated_atだけが新しくなって気づけないため分ける
         "fetched_at": state.get("fetched_at") if any(days[0] in e for e in errors)
-        else now.astimezone(JST).isoformat(timespec="seconds"),
+        else stamp,
+        # 一覧も中身も失敗なく取れた最後の時刻。停止のお知らせ(watch.py)が使う
+        "ok_at": state.get("ok_at") if errors else stamp,
         "errors": errors, "done": sorted(done), "items": ordered,
     }
 
@@ -103,6 +111,7 @@ def main():
         return 1
     result = update(state, key, now, limit=int(os.environ.get("RADAR_LIMIT") or DETAILS_PER_RUN))
     statefile.save_json(DATA_FILE, result, separators=(",", ":"))
+    print(f"[radar] 蓄積: {archive.save(result['items'], result['done'])}日分を保存")
     for e in result["errors"]:
         print(f"::warning::{e}")
     for cat in (edinet.HOLDERS, edinet.BUYBACKS, edinet.EVENTS, edinet.RESULTS):
