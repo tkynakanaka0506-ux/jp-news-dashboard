@@ -100,9 +100,10 @@ disclosure/extract.py        文章や表から、自社株買いの金額・株
 disclosure/build.py          radar/data.json の更新(直近14日分)。--due で更新が必要かを判断
 radar/index.html             画面(計器盤の見た目)。手で編集する。data.json を読んで表示するだけ。
                              主役は中央の計器1つ。色は水色が基本で、琥珀=注意、緑・赤=増減だけに使う
-                             (分類は色で分けない)。飾りの枠や発光を足さない。文字は太さ600まで(大きい字ほど細く)
+                             (分類は色で分けない)。背景は黒が主役で、光は計器の周りのオーラに集める。飾りの枠を足さない。文字は太さ600まで(大きい字ほど細く)
                              数え上げるのは件数だけ。会社名・金額・要約は出たあと動かさない
-radar/core*.webp             中央の計器の絵。design/radar_core.py で描いたもの(作り方は design/README.md)
+radar/core*.webp・title.webp 中央の計器・オーラ・題名の絵。design/radar_*.py で描いたもの(作り方は design/README.md)
+                             オーラと題名の光はCSSのぼかしで作らない(作り物に見える)。光の計算で描いた画像を使う
 radar/data.json              自動生成(手で編集しない)。書き込むのは radar.yml だけ
 .github/workflows/radar.yml  取得と公開。timer.yml の radar ジョブが平日の日中、約1時間おきに起動する
 ```

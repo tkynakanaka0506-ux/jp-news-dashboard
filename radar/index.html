@@ -13,27 +13,38 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@200..600&family=Saira:wght@200..500&display=swap" rel="stylesheet">
 <style>
 /* 色の役割: 水色=計器の地の色、明るい水色=選んだもの、琥珀=注意だけ、緑と赤=増減だけ。分類は色ではなく位置と名前で見分ける */
-:root{--bg:#040912;--panel:rgba(7,19,36,.84);--ink:#eef7ff;--dim:#a3b8cd;--line:rgba(92,190,235,.2);--edge:rgba(72,205,255,.42);
+:root{--bg:#040912;--panel:rgba(4,14,28,.88);--ink:#eef7ff;--dim:#a3b8cd;--line:rgba(92,190,235,.2);--edge:rgba(72,205,255,.42);
  --cyan:#62d8ff;--hot:#b9f4ff;--emerald:#3be8a4;--amber:#ffbd4a;--red:#ff6b7d;
  --sans:Saira,"M PLUS 1","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;--mono:var(--sans);
  --ease:cubic-bezier(.2,.8,.2,1);--fast:.16s;--base:.28s;--slow:.9s;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-padding-top:16px}
-body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.6 var(--sans);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-/* 計器の後ろだけがほのかに明るい背景。文字の後ろに固定し、動かさない */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 560px at 50% 340px,#0a2744,transparent 74%),var(--bg)}
+html{overflow-x:clip}body{margin:0;overflow-x:clip;min-height:100vh;color:var(--ink);font:15px/1.6 var(--sans);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+/* 背景: 黒の中に水色の光が斜めに差す。文字の後ろに固定し、動かさない。いちばん上の細かい粒は、なだらかな色の段差を消すため */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .9 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+ radial-gradient(36% 44% at 50% 38%,rgba(40,150,220,.2),transparent 100%),
+ radial-gradient(34% 46% at 106% -10%,rgba(58,186,246,.42),transparent 100%),
+ radial-gradient(40% 44% at -10% 110%,rgba(34,150,222,.4),transparent 100%),
+ linear-gradient(118deg,#000102 14%,#03111f 36%,#000206 54%,#041b2e 76%,#000102 94%)}
 a{color:inherit}p{margin:0}button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 .mono{font-family:var(--mono);letter-spacing:.02em}
 
 /* 一覧: 枠で囲まず、上の線と淡い明かりだけで区切る */
-.list{--c:var(--cyan);background:linear-gradient(rgba(16,44,72,.62),var(--panel) 190px);border-top:2px solid var(--edge)}
+.list{--c:var(--cyan);background:linear-gradient(rgba(10,40,68,.8),var(--panel) 190px);border-top:2px solid var(--edge)}
 .list.sel{border-color:var(--hot)}
 .gauge.sel,.lines .sel{--c:var(--hot)!important}
 
 header{max-width:1640px;margin:auto;padding:20px max(16px,2vw) 6px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between}
 /* 文字: 太さは600まで。大小の差は太さではなく、大きさ・細さ・字間で付ける(大=細く広く、小=普通の太さ) */
-h1{margin:0;font-size:clamp(46px,4.7vw,74px);font-weight:200;line-height:1.1;letter-spacing:.12em;color:#fff}
+/* 題名: 形から起こした文字を金属の立体で描いた画像(design/radar_title.py)。周りの光のぶんだけ外へはみ出させる */
+h1{position:relative;margin:-38px 0 -34px -26px;width:clamp(520px,45vw,700px);pointer-events:none;line-height:0}
+h1 img{width:100%;height:auto;animation:ignite 1.5s linear both}
+/* 灯る瞬間に一度だけ、光が文字の上を通る */
+h1::after{content:"";position:absolute;inset:0;-webkit-mask:url(title.webp) 0 0/100% 100%;mask:url(title.webp) 0 0/100% 100%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 130% 0/260% 100% no-repeat;opacity:0;animation:gleam 1.4s 1.5s cubic-bezier(.45,0,.4,1) both}
+@keyframes ignite{0%{opacity:.28}18%{opacity:.28}22%{opacity:.8}27%{opacity:.36}44%{opacity:.42}50%,100%{opacity:1}}
+@keyframes gleam{0%{opacity:1;background-position:130% 0}99%{opacity:1;background-position:-30% 0}100%{opacity:0}}
 .lead{margin-top:6px;font-size:15px;font-weight:300;letter-spacing:.04em;color:#cfe0ee}
 .search{flex:0 1 380px}
 .search label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -65,17 +76,20 @@ h1{margin:0;font-size:clamp(46px,4.7vw,74px);font-weight:200;line-height:1.1;let
 
 .core{grid-area:core;display:flex;flex-direction:column;align-items:center;--c:var(--cyan)}
 .hot .core{--c:#8be9ff}
-.status{--k:var(--cyan);font-weight:500;color:var(--k)}
+.status{--k:var(--cyan);font-weight:500;color:color-mix(in srgb,var(--k) 56%,#fff)}
 .status::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--k);box-shadow:0 0 8px var(--k)}
 .status[data-s=ok]{--k:var(--emerald)}.status[data-s=warn]{--k:var(--amber)}.status[data-s=bad]{--k:var(--red)}
-.dial{position:relative;width:min(91%,400px);aspect-ratio:1;margin:20px 0 26px}
+.dial{position:relative;width:min(91%,400px);aspect-ratio:1;margin:20px 0 44px}
 .dial>*{position:absolute;inset:0;width:100%;height:100%}
 .dial svg{overflow:visible;fill:none}
 /* 金属とガラスの本体(core.webp)と、灯りが金属に回った分だけの型(core-lights.webp)。どちらもdesign/radar_core.pyで描いたもの */
 .dial .body,.dial .glow{inset:-5%;width:110%;height:110%}
-.dial .body{filter:drop-shadow(0 22px 26px rgba(0,0,0,.65))}
+/* 光のオーラ: 裏の照明が壁に反射し、もやに散る様子を計算して描いた画像(design/radar_aura.py)。文字より後ろに置く */
+.dial .aura{z-index:-1;inset:-87.5%;width:275%;height:275%;pointer-events:none;opacity:0;transition:opacity 1.6s cubic-bezier(.3,0,.2,1)}
+.aura img{position:absolute;inset:0;width:100%;height:100%}
+.lit .aura{opacity:1}
 .glow{opacity:0;will-change:opacity;background:var(--c);-webkit-mask:url(core-lights.webp) center/100% 100%;mask:url(core-lights.webp) center/100% 100%;transition:opacity .5s ease-out,background-color var(--base)}
-.lit .glow{opacity:1}
+.lit .glow{opacity:.72}
 /* カーソルの向きに、金属の照り返しがわずかに動く */
 .sheen{border-radius:50%;overflow:hidden}
 .sheen::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,rgba(220,242,255,.16),transparent 42%);opacity:0;transform:translate(calc(var(--px,0)*28%),calc(var(--py,0)*28%));transition:opacity var(--base),transform .3s var(--ease)}
@@ -96,7 +110,7 @@ h1{margin:0;font-size:clamp(46px,4.7vw,74px);font-weight:200;line-height:1.1;let
 .hub b{font:200 50px/1 var(--mono);letter-spacing:-.03em;color:#fff}
 .hub{pointer-events:none;display:grid;place-content:center;text-align:center}.hub>div{display:grid;justify-items:center}
 .hub span{margin-top:2px;font-size:15px;font-weight:300;color:#cfe0ee}
-.cbot{width:100%;text-align:center;font-size:15px;color:var(--dim)}
+.cbot{width:100%;text-align:center;font-size:15px;color:#d3e6f3}
 .cbot .status{margin-right:12px}
 .hit+.cbot em{color:var(--ink);font-weight:500}
 .cbot em{display:block;font-style:normal;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -159,12 +173,12 @@ nav{display:none}
 @media(max-width:1240px){.cockpit{grid-template-columns:minmax(0,1fr) 350px minmax(0,1fr);column-gap:36px}main{grid-template-columns:repeat(2,minmax(0,1fr))}.gname{font-size:19px}.gname b{font-size:62px}.gname small{display:none}.stat{grid-template-columns:8em minmax(0,1fr) 2.4em;gap:8px}}
 @media(max-width:959px){.cockpit{grid-template:"core core" auto "a c" auto "d b" auto/1fr 1fr;gap:22px 36px}.lines{display:none}.gauge{min-height:0;align-self:start}.gname{border-bottom:1px solid var(--edge)}}
 @media(max-width:719px){
- header{padding:14px 14px 10px;gap:8px}h1{font-size:43px}.lead{display:none}.search{flex-basis:100%}
+ header{padding:14px 14px 10px;gap:8px}h1{width:min(100vw,440px);margin:-22px 0 -18px -16px}.lead{display:none}.search{flex-basis:100%}
  .notice{margin:0 14px 10px}
  /* スマホ: 左にレーダー、右に4分類の件数。分類の切り替えは親指の届く下側 */
  .cockpit{margin:0 14px;padding:0;grid-template:"core a" auto "core c" auto "core d" auto "core b" auto/158px minmax(0,1fr);gap:0 16px}
  .stat,#aim{display:none}
- .core{justify-content:center}.dial{width:142px;margin:8px 0 14px}.dial .body{filter:none}.hub b{font-size:17px;font-weight:400;letter-spacing:-.02em}.hub span{font-size:12px;line-height:1.1;margin:0}
+ .core{justify-content:center}.dial{width:138px;margin:4px 0 24px}.hub b{font-size:17px;font-weight:400;letter-spacing:-.02em}.hub span{font-size:12px;line-height:1.1;margin:0}
  .arc{stroke-width:14}.blip{r:4px}.cbot{font-size:14px;line-height:1.45;white-space:nowrap}.cbot .status{display:block;margin:0}
  .gauge{min-height:0;align-self:stretch}
  .gauge+.gauge .gname{border-top:1px solid var(--line)}
@@ -178,12 +192,12 @@ nav{display:none}
  footer{padding-bottom:96px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-@media(max-width:374px){.cockpit{grid-template-columns:134px minmax(0,1fr);gap:0 12px}.dial{width:120px}.hub b{font-size:15px}.gname{font-size:14px;letter-spacing:0;gap:4px}.gname b{font-size:32px}.cbot{font-size:13px}h1{font-size:38px}}
+@media(max-width:374px){.cockpit{grid-template-columns:134px minmax(0,1fr);gap:0 12px}.dial{width:120px}.hub b{font-size:15px}.gname{font-size:14px;letter-spacing:0;gap:4px}.gname b{font-size:32px}.cbot{font-size:13px}}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>開示レーダー</h1><p class="lead">会社や大株主が国に出した書類を、4つに分けて新しい順に並べています。</p></div>
+  <div><h1><img src="title.webp" alt="開示レーダー" width="1500" height="398"></h1><p class="lead">会社や大株主が国に出した書類を、4つに分けて新しい順に並べています。</p></div>
   <div class="search"><label for="q">会社名・コード・株主名で探す</label><input id="q" type="search" autocomplete="off" placeholder="会社名・コード・株主名で探す"></div>
 </header>
 <p class="notice" id="notice" role="status" hidden></p>
@@ -384,7 +398,8 @@ function core(){
  if(!box.firstChild){
   const sweep=el('div','sweep spin');sweep.style.setProperty('--t','7s');
   const hub=el('div','hub'),mid=el('div'),body=el('img','body');body.src='core.webp';body.alt='';mid.append(el('b','','0'),el('span','','件'));hub.append(mid);
-  box.append(body,el('div','glow'),el('div','sheen'),sweep,svg('spin',[ring(172,'rgba(214,244,255,.8)',1.5,'70 470.4')],'40s'),svg('fixed',[]),hub)}
+  const aura=el('div','aura');const haze=el('img');haze.src='core-aura.webp';haze.alt='';aura.append(haze);
+  box.append(aura,body,el('div','glow'),el('div','sheen'),sweep,svg('spin',[ring(172,'rgba(214,244,255,.8)',1.5,'70 470.4')],'40s'),svg('fixed',[]),hub)}
  dots=[];
  for(const[c]of CATS){ // 直近の提出日の書類を点にする。半径は提出時刻(9時=内側、18時=外側)
   const all=data.items.filter(i=>i.cat===c),last=all.length?all[0].at.slice(0,10):'';
@@ -408,7 +423,7 @@ function place(){
 function focus(c){if(!data||c===mode)return;mode=c;aim(null);
  $('cockpit').classList.toggle('hot',!!c);for(const[k]of CATS)for(const id of['g-','l-',''])$(id+k)?.classList.toggle('sel',k===c);place()}
 // 輪の区間と左右の数字を線で結ぶ。線はそのまま見出しの下線になる
-for(const[c]of CATS){const g=document.createElementNS(NS,'g');g.id='l-'+c;g.style.setProperty('--c','var(--cyan)');for(const t of['path','circle'])g.append(document.createElementNS(NS,t));g.firstChild.setAttribute('pathLength',1);g.lastChild.setAttribute('r',2.5);$('lines').append(g)}
+for(const[c]of CATS){const g=document.createElementNS(NS,'g');g.id='l-'+c;g.style.setProperty('--c','var(--hot)');for(const t of['path','circle'])g.append(document.createElementNS(NS,t));g.firstChild.setAttribute('pathLength',1);g.lastChild.setAttribute('r',2.5);$('lines').append(g)}
 function wires(){
  const o=$('cockpit').getBoundingClientRect(),d=$('dial').getBoundingClientRect(),x=d.left+d.width/2-o.left,y=d.top+d.height/2-o.top,R=d.width*.525;
  for(const[c]of CATS){const g=$('l-'+c),b=$('g-'+c).querySelector('.gname')?.getBoundingClientRect(),ok=b&&home[c]&&home[c][1]>0;g.style.display=ok?'':'none';if(!ok)continue;
