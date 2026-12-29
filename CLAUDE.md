@@ -107,9 +107,9 @@ radar/index.html             画面(計器盤の見た目)。手で編集する�
                              数え上げるのは件数だけ。会社名・金額・要約は出たあと動かさない
 radar/core*.webp             中央の計器・オーラの絵。design/radar_*.py で描いたもの(作り方は design/README.md)
                              オーラはCSSのぼかしで作らない(作り物に見える)。光の計算で描いた画像を使う
-                             radar/title.webp は題名の画像(design/radar_title.py。書体は WDXL Lubrifont JP N)
                              書体は 和文=Zen Kaku Gothic New、数字=Rajdhani、英字の札=Orbitron。太さは700まで(700は題名・見出し・会社名だけ)
-                             題名は既製の書体の丸い角を直角にしたもの(利用者の希望は「カクカク」)。一から自作しない(自作の字形・立体・傾きは「ダサい」と却下済み)。面取りと光はBlenderで計算し、CSSで立体風にしない
+                             題名は1つのロゴ塊(.title: 照準のSVG・技術ラベル・IBM Plex Sans JP 700の文字・ティールの帯・途切れた線と四角)。
+                             文字をぼかして光らせない・囲わない・虹色にしない・動くのは開いたとき約0.6秒だけ。高さは固定(下の配置を動かさない)
 radar/data.json              自動生成(手で編集しない)。書き込むのは radar.yml だけ
 .github/workflows/radar.yml  取得と公開。timer.yml の radar ジョブが平日の日中、約1時間おきに起動する
 ```

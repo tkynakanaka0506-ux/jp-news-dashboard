@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Rajdhani:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@700&display=block&text=%E9%96%8B%E7%A4%BA%E3%83%AC%E3%83%BC%E3%83%80" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&display=swap&text=SY-04%20%2FJPFA" rel="stylesheet">
 <link rel="stylesheet" href="augmented-ui.min.css">
 <style>
 /* 色の役割: 水色=計器の地の色、明るい水色=選んだもの、琥珀=注意だけ、緑と赤=増減だけ。分類は色ではなく位置と名前で見分ける */
@@ -62,17 +64,30 @@ a{color:inherit}p{margin:0}button,select,input{font:inherit;color:inherit}
 header{max-width:1640px;margin:auto;padding:22px max(16px,2vw) 4px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between}
 /* 文字: 和文 Zen Kaku Gothic New、数字 Rajdhani、英字の札 Orbitron。太さは700まで(700は題名・見出し・会社名だけ)。字形を自作しない */
 /* 題名: 線と四角が伸びてから、文字が立ち上がる。動くのは開いたときの一度だけ */
-h1{width:clamp(300px,30vw,480px);max-width:100%;margin:0}
-h1.mark{padding:16px 6px 15px}
-h1 .ja{display:block;position:relative;overflow:hidden}
-h1 img{display:block;width:100%;height:auto;animation:rise .7s .55s var(--ease) both}
-/* 文字が出たあと、表面を光が一度だけ横切る */
-h1 .ja::after{content:"";position:absolute;inset:0;-webkit-mask:url(title.webp) 0/100% 100%;mask:url(title.webp) 0/100% 100%;background:linear-gradient(105deg,transparent 42%,#fff 50%,transparent 58%) 160% 0/250% 100% no-repeat;opacity:.9;animation:glint 1.1s 1.35s ease-in-out both}
-@keyframes glint{from{background-position:160% 0}to{background-position:-60% 0}}
-h1::before,h1::after{animation:draw .9s .1s var(--ease) both}h1::after{animation-delay:.25s}
-.title .tag{margin:7px 0 0 auto;animation:wipe .6s .8s var(--ease) both}
-.title{width:max-content;max-width:100%}
-@keyframes rise{from{transform:translateY(105%)}}@keyframes draw{from{clip-path:inset(-8px 100% -8px -8px)}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+/* 題名のロゴ: 照準・技術ラベル・文字・ティールの帯・途切れた線と光る四角で1つの塊。--w は高さの基準(下の配置を動かさないため高さを固定) */
+.title{--w:clamp(300px,30vw,480px);--h:57.8px;--s:calc(var(--w)*.165);display:grid;grid-template-columns:auto auto;gap:calc(var(--s)*.26);align-content:center;width:max-content;max-width:100%;height:calc(var(--w)*.2273 + var(--h))}
+.scope{width:calc(var(--s)*1.5);height:auto;align-self:center;fill:none;stroke:var(--cyan);stroke-width:.65;overflow:visible}
+.scope .hot{stroke:var(--hot)}.scope rect{fill:var(--hot);stroke:none;filter:drop-shadow(0 0 3px var(--cyan))}.scope .beam{fill:rgba(92,214,255,.2);stroke:none}
+.lock{position:relative;padding-bottom:calc(var(--s)*.1)}
+.sys{display:block;font:600 calc(7px + var(--s)*.055)/1.3 "Chakra Petch",var(--en);letter-spacing:.2em;color:#8fdcf5;white-space:nowrap}
+h1{margin:calc(var(--s)*.1) 0 calc(var(--s)*.13);font:700 var(--s)/1.06 "IBM Plex Sans JP",var(--sans);white-space:nowrap;letter-spacing:.1em;margin-right:-.1em;background:linear-gradient(#fff 40%,#bfd9ea 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .kn{font-size:1.05em;letter-spacing:.05em;margin-left:.02em} /* かなは漢字より小さく見えるので、わずかに大きく詰めて並べる */
+.strip{flex:none;padding:calc(var(--s)*.055) calc(var(--s)*.42) calc(var(--s)*.055) calc(var(--s)*.14);background:linear-gradient(90deg,rgba(34,150,176,.6),rgba(28,120,146,.24));font:500 calc(4.6px + var(--s)*.085)/1.5 var(--en);letter-spacing:.24em;color:#e2f8ff;white-space:nowrap}
+body:has(.status[data-s=bad]) .strip i{display:none}.strip i{font-style:normal;color:var(--hot)} /* 更新が止まっているときは LIVE と書かない */
+.ln{position:absolute;height:1px;background:var(--cyan);transform-origin:0 50%}
+.ln::after{content:"";position:absolute;right:-2px;top:-1.5px;width:4px;height:4px;background:var(--hot);box-shadow:0 0 6px var(--cyan)}
+.over{display:flex;align-items:center;gap:calc(var(--s)*.3)}.ln.a{position:relative;flex:0 1 calc(var(--s)*2.1)}
+.ln.b{left:calc(100% - var(--s)*.62);right:calc(var(--s)*-.2);top:calc(var(--s)*.09 + 3px)}
+.ln.v{left:calc(100% + var(--s)*.2 - 1px);width:1px;height:42%;top:calc(var(--s)*.09 + 3px);transform-origin:50% 0}.ln.v::after{display:none}
+.under{display:flex;align-items:center}.ln.c{position:relative;flex:1;margin-right:calc(var(--s)*-.42)}
+.ln.d{left:0;right:74%;bottom:0;transform-origin:100% 50%}.ln.d::after{right:auto;left:-2px}
+/* 開いた瞬間だけ、線と四角が伸び、帯と文字が立ち上がる(約0.6秒)。その後は動かさない */
+.ln{animation:line .34s cubic-bezier(.6,0,.1,1) both}.ln.b,.ln.c{animation-delay:.08s}.ln.v{animation-name:drop;animation-delay:.2s}
+.scope :is(path,circle){animation:trace .5s cubic-bezier(.5,0,.1,1) both}.scope .beam,.scope rect,.sys{animation:show .25s .32s both}
+.strip{animation:open .3s .14s cubic-bezier(.6,0,.1,1) both}h1{animation:lift .42s .2s cubic-bezier(.16,1,.3,1) both}
+@keyframes line{from{transform:scaleX(0)}}@keyframes drop{from{transform:scaleY(0)}}@keyframes show{from{opacity:0}}
+@keyframes trace{from{stroke-dasharray:0 100}to{stroke-dasharray:100 0}}
+@keyframes open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes lift{from{clip-path:inset(0 0 100%);transform:translateY(38%)}to{clip-path:inset(0 0 -10%);transform:none}}
 .lead{margin-top:8px;font-size:14px;letter-spacing:.01em;color:#e4f0fa}
 .search{flex:0 1 400px}
 .search label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -206,9 +221,9 @@ footer p{margin:0 0 6px;max-width:75ch}
 nav{display:none}
 @media(max-width:1240px){.cockpit{grid-template-columns:minmax(0,1fr) 350px minmax(0,1fr);column-gap:36px}main{grid-template-columns:repeat(2,minmax(0,1fr))}.gname{font-size:17px}.gname .hex{padding:0 21px}.gname b{font-size:70px}.gname small{display:none}.stat{grid-template-columns:8em minmax(0,1fr) 2.4em;gap:8px}}
 @media(max-width:959px){.cockpit{grid-template:"core core" auto "a c" auto "d b" auto/1fr 1fr;gap:22px 36px}.lines{display:none}.gauge{min-height:0;align-self:start}.gname{border-bottom:1px solid var(--edge)}}
-@media(min-width:960px) and (max-width:1120px){.gauge[data-augmented-ui]{padding:18px 14px 10px}.gname b{font-size:46px}.gname{font-size:15px;letter-spacing:.02em}.gname .hex{padding:0 18px}}
+@media(min-width:960px) and (max-width:1120px){.title{--s:calc(var(--w)*.148)}.gauge[data-augmented-ui]{padding:18px 14px 10px}.gname b{font-size:46px}.gname{font-size:15px;letter-spacing:.02em}.gname .hex{padding:0 18px}}
 @media(max-width:719px){
- header{padding:14px 14px 10px;gap:8px}h1{width:min(84vw,330px)}.title .tag{font-size:10px;letter-spacing:.16em}.lead{display:none}.search{flex-basis:100%}
+ header{padding:14px 14px 10px;gap:8px}.title{--w:min(84vw,330px);--h:56.3px;--s:calc(var(--w)*.126)}.scope{width:calc(var(--s)*1.35);stroke-width:1.1}.strip{letter-spacing:.13em}.lead{display:none}.search{flex-basis:100%}
  .notice{margin:0 14px 10px}
  /* スマホ: 左にレーダー、右に4分類の件数。分類の切り替えは親指の届く下側 */
  .cockpit{margin:0 14px;padding:0;grid-template:"core a" auto "core c" auto "core d" auto "core b" auto/158px minmax(0,1fr);gap:0 16px}
@@ -237,7 +252,11 @@ nav{display:none}
 </head>
 <body>
 <header>
-  <div><div class="title"><h1 class="mark"><span class="ja"><img src="title.webp" width="1280" height="291" alt="開示レーダー"></span></h1><span class="tag" aria-hidden="true">EDINET DISCLOSURE RADAR</span></div><p class="lead">会社や大株主が国に出した書類を、4つに分けて新しい順に並べています。</p></div>
+  <div><div class="title">
+   <svg class="scope" viewBox="0 0 64 64" aria-hidden="true"><path class="beam" d="M32 32L50.4 13.6A26 26 0 0 0 32 6z"/>
+    <path pathLength="100" d="M20 3H44L61 20V29"/><path pathLength="100" d="M61 44L44 61H29"/><path pathLength="100" d="M14 55L3 44V20L9 14"/>
+    <circle pathLength="100" cx="32" cy="32" r="15"/><path class="hot" pathLength="100" d="M32 32L50.4 13.6"/><path pathLength="100" d="M32 0V12M32 52V64M0 32H12M52 32H64M28 32H36M32 28V36"/><rect x="42" y="18" width="4" height="4"/></svg>
+   <div class="lock"><div class="over" aria-hidden="true"><span class="sys">SYS-04 / JP-FSA</span><i class="ln a"></i></div><h1><span class="kj">開示</span><span class="kn">レーダー</span></h1><div class="under" aria-hidden="true"><span class="strip">EDINET DISCLOSURE RADAR <i>// LIVE</i></span><i class="ln c"></i></div><i class="ln b"></i><i class="ln v"></i><i class="ln d"></i></div></div><p class="lead">会社や大株主が国に出した書類を、4つに分けて新しい順に並べています。</p></div>
   <div class="search hex"><label for="q">会社名・コード・株主名で探す</label><input id="q" type="search" autocomplete="off" placeholder="会社名・コード・株主名で探す"></div>
 </header>
 <p class="notice" id="notice" role="status" hidden></p>
