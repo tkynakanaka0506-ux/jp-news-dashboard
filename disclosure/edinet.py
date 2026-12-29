@@ -8,6 +8,7 @@
 """
 import csv
 import html
+import http.client
 import io
 import json
 import re
@@ -48,7 +49,7 @@ def _get(path, params, key):
             return res.read()
     except urllib.error.HTTPError as e:
         raise EdinetError(f"HTTP {e.code}") from None
-    except (urllib.error.URLError, OSError) as e:
+    except (urllib.error.URLError, http.client.HTTPException, OSError) as e:  # HTTPExceptionは、受信の途中で切れたとき
         raise EdinetError(f"通信エラー({type(getattr(e, 'reason', e)).__name__})") from None
 
 

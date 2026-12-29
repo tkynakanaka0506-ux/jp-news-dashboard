@@ -17,7 +17,7 @@ import tempfile
 import time
 import unicodedata
 
-from disclosure import edinet
+from disclosure import archive, edinet
 from disclosure.build import DATA_FILE, GAP
 
 
@@ -80,7 +80,12 @@ def check(item, text):
 def main():
     key, count = os.environ["EDINET_API_KEY"], int(sys.argv[1]) if len(sys.argv) > 1 else 10
     named = set(sys.argv[2:])
-    items = [i for i in json.loads(DATA_FILE.read_text(encoding="utf-8"))["items"] if i["state"] == "ok"]
+    items = json.loads(DATA_FILE.read_text(encoding="utf-8"))["items"]
+    if "--past" in named:  # あとから足した過去の書類だけを照合する
+        recent = {i["id"] for i in items}
+        items = [i for p in sorted(archive.FOLDER.glob("*/*.jsonl")) for i in archive.load(p).values()
+                 if i["cat"] == edinet.HOLDERS and i["id"] not in recent]
+    items = [i for i in items if i["state"] == "ok"]
     for cat in (edinet.HOLDERS, edinet.BUYBACKS, edinet.EVENTS, edinet.RESULTS):
         rows = [i for i in items if i["cat"] == cat]
         good = total = clean = seen = 0

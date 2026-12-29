@@ -1,0 +1,50 @@
+name: Past disclosures
+
+# 過去1年分の大株主の書類を、EDINETから少しずつ足す。続きから再開できる(disclosure/backfill.py)。
+# 1回で終わらなければ、自分で次の回を起動する。途中で失敗したときも、もう一度動かせば続きから始まる。
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['disclosure/backfill.py', '.github/workflows/backfill.yml']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: backfill-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+      - run: python3 -m unittest tests.test_radar tests.test_backfill
+      - name: 試し読み(PRだけ。保存しない)
+        if: github.event_name == 'pull_request'
+        run: python3 -m disclosure.backfill --only 2025-12-29,2026-05-20
+      - name: 続きから取り込む
+        if: github.event_name != 'pull_request'
+        id: fill
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python3 -m disclosure.backfill --minutes 325
+      - name: 次の回を起動
+        if: steps.fill.outputs.finished == 'false'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/backfill.yml/dispatches" -f ref=main
+      - name: 会社別の履歴に反映
+        if: steps.fill.outputs.finished == 'true'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/radar.yml/dispatches" -f ref=main
+      - name: 元の書類(PDF)との照合
+        if: github.event_name == 'pull_request' || steps.fill.outputs.finished == 'true'
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          python3 -m disclosure.verify 40 --past

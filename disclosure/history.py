@@ -83,7 +83,7 @@ def build(items, folder=FOLDER, source=archive.FOLDER):
     written = 0
     for code, rows in firms.items():
         rows.sort(key=lambda i: (i["at"], i["id"]), reverse=True)
-        text = json.dumps({"code": code, "since": since, "trends": trends(rows), "items": rows},
+        text = json.dumps({"code": code, "since": since, "holders": first.get("holders"), "trends": trends(rows), "items": rows},
                           ensure_ascii=False, separators=(",", ":")) + "\n"
         path = Path(folder) / f"{code}.json"
         if not path.exists() or path.read_text(encoding="utf-8") != text:

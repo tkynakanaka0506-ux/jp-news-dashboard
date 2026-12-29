@@ -525,20 +525,22 @@ function company(){
   s.setAttribute('aria-label',`${label}だけを表示、${n}件`);s.onclick=()=>{only=only===c?null:c;company();$('firm').querySelectorAll('.stat')[CATS.findIndex(x=>x[0]===c)].focus({preventScroll:true})};head.append(s)}
  fav.type='button';fav.setAttribute('aria-pressed',on);fav.append(mark(),on?'お気に入りから外す':'お気に入りに登録');fav.onclick=()=>{like(firm,name);$('firm').querySelector('.card .link').focus({preventScroll:true})};head.append(fav);card.append(head);
  const docs=el('section','list docs'),top=el('div','head in'),t=el('h2','mark'),list=el('div'),year=new Date().getFullYear()+'',max=shown.firm||FIRST*2,hit=all.filter(i=>!only||i.cat===only);t.append(el('span','','提出された書類'));
- top.append(t,el('p','',only?`${CATS.find(c=>c[0]===only)[1]}の${hit.length}件を表示`:past.state==='ok'&&past.since?`${date(past.since)}から集めた書類、${all.length}件`:`直近2週間に出た書類（自社株買いは5週間）、${all.length}件`));
+ top.append(t,el('p','',only?`${CATS.find(c=>c[0]===only)[1]}の${hit.length}件を表示`:past.state==='ok'&&past.since?`${past.holders<past.since?`大株主の動きは${date(past.holders)}、ほかは`:''}${date(past.since)}から集めた書類、${all.length}件`:`直近2週間に出た書類（自社株買いは5週間）、${all.length}件`));
  if(past.state==='error')top.append(el('p','','これまでの書類を読み込めませんでした。少し待ってから開き直してください。'));
  let last='';for(const i of hit.slice(0,max)){const d=i.at.slice(0,10);if(d!==last){list.append(el('h3','day',(d.startsWith(year)?'':+d.slice(0,4)+'年')+day(d)));last=d}list.append(item(i))}
  if(hit.length>max){const m=el('button','more hex',`続きを見る（あと${hit.length-max}件）`);m.type='button';m.onclick=()=>{shown.firm=max+STEP;company();$('firm').querySelectorAll('.docs .row')[max]?.focus({preventScroll:true})};list.append(m)}
  if(!hit.length)list.append(el('p','empty','この期間に提出された書類はありません。'));
  docs.append(top,list);card.dataset.augmentedUi=docs.dataset.augmentedUi=PANEL;
  const side=el('div','side'),T=past.code===firm&&past.trends||[];side.append(card);
- if(T.length){const s=el('section','list trends'),h=el('div','head in'),q=el('h2','mark'),l=el('div');q.append(el('span','','大株主の比率の推移'));h.append(q,el('p','','比率が変わった日で並べています。押すと数字が開きます。'));l.append(...T.map(trend));s.append(h,l);s.dataset.augmentedUi=PANEL;side.append(s)}
+ if(T.length){const s=el('section','list trends'),h=el('div','head in'),q=el('h2','mark'),l=el('div');q.append(el('span','','大株主の比率の推移'));h.append(q,el('p','','比率が変わった日で並べています。押すと数字が開きます。'));const n=shown.trend||5;l.append(...T.slice(0,n).map(trend));
+  if(T.length>n){const m=el('button','more hex',`ほかの大株主も見る（あと${T.length-n}）`);m.type='button';m.onclick=()=>{shown.trend=T.length;company();$('firm').querySelectorAll('.trends .row')[n]?.focus({preventScroll:true})};l.append(m)}
+  s.append(h,l);s.dataset.augmentedUi=PANEL;side.append(s)}
  $('firm').replaceChildren(back,side,docs)}
 // 一覧へ戻るときは、元の位置に戻す
 function leave(){history.replaceState(null,'','#'+(document.querySelector('main>section.on')?.id||'holders'));route()}
 function route(){
  const m=location.hash.match(/^#c\/([0-9A-Z]{4})$/),was=firm;firm=m?m[1]:null;if(firm===was)return;
- if(firm&&!was)left=scrollY;only=null;delete shown.firm;
+ if(firm&&!was)left=scrollY;only=null;delete shown.firm;delete shown.trend;
  document.body.classList.toggle('at-firm',!!firm);
  if(firm){if(data){company();recall();rise([...$('firm').children].slice(1));grow($('firm'),60)}scrollTo(0,0);$('firm').querySelector('h2')?.focus({preventScroll:true})}
  else{$('firm').replaceChildren();document.title=TITLE;if(data)draw();if(CATS.some(c=>'#'+c[0]===location.hash))tab(location.hash.slice(1));scrollTo(0,left)}}
