@@ -48,7 +48,8 @@ def changed(item):
 
 
 def trends(items):
-    """大株主ごとの比率の推移 [{by, name, points: [[日付, 比率], …], start: 最初の報告に書かれた前回の比率}]。"""
+    """大株主ごとの比率の推移 [{by, name, points: [[日付, 比率], …], start: 最初の報告に書かれた前回の比率,
+    gaps: {点の番号: 書類に書かれた前回の比率}}]。gapsは、1つ前の点と「前回」が合わない所(間の報告が見つからない)。"""
     groups = {}
     for item in current([i for i in items if i["cat"] == "holders"]):
         ratio = item["detail"].get("ratio")
@@ -61,7 +62,13 @@ def trends(items):
         for i in rows:
             points[changed(i)] = i["detail"]["ratio"]  # 同じ日の報告は、最後の値
         start = rows[0]["detail"].get("before")
+        gaps, days = {}, list(points)
+        for n in range(1, len(days)):
+            told = [i["detail"]["before"] for i in rows if changed(i) == days[n] and i["detail"].get("before") is not None]
+            if told and all(abs(b - points[days[n - 1]]) > .011 for b in told):
+                gaps[n] = told[-1]
         found.append({"by": by, "name": max(rows, key=lambda i: i["at"])["filer"], "points": [list(p) for p in points.items()],
+                      **({"gaps": gaps} if gaps else {}),
                       **({"start": start} if start is not None and start <= 100 else {})})
     return sorted(found, key=lambda t: (t["points"][-1][0], t["points"][-1][1]), reverse=True)
 

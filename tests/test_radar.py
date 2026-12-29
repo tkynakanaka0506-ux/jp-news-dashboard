@@ -577,6 +577,17 @@ class HistoryTest(unittest.TestCase):
         self.assertEqual(got[0]["points"], [["2026-10-01", 19.85], ["2026-12-20", 16.58]])
         self.assertEqual(got[0]["start"], 19.99)
 
+    def test_missing_report_between_two_is_marked(self):
+        # 実例(2026-12-30): 4.86%の次に集めた報告は「前回8.17%→7.65%」。1つ前と比べると、減ったのに「増」と出る
+        rows = [holding("A", "2026-03-05 10:00", 4.86, 5.24, "2026-02-27"), holding("B", "2026-08-20 11:00", 7.65, 8.17, "2026-08-14")]
+        self.assertEqual(history.trends(rows)[0]["gaps"], {1: 8.17})
+        rows[1]["detail"]["before"] = 4.86
+        self.assertNotIn("gaps", history.trends(rows)[0])
+
+    def test_reports_of_the_same_day_are_not_a_gap(self):
+        rows = [holding("A", "2026-03-05 10:00", 10, 11, "2026-03-01"), holding("B", "2026-03-06 10:00", 9, 10, "2026-03-05"), holding("C", "2026-03-06 10:01", 8, 9, "2026-03-05")]
+        self.assertNotIn("gaps", history.trends(rows)[0])
+
     def test_a_date_after_the_filing_is_a_typo(self):
         self.assertEqual(history.trends([holding("A", "2026-12-25 16:07", 5, on="2027-12-20")])[0]["points"], [["2026-12-25", 5]])
 
