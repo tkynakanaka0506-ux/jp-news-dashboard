@@ -238,7 +238,7 @@ td+td{font-size:16px;color:var(--dim);width:7.4em}
 .card .stat{grid-template-columns:8em minmax(0,1fr) 2em;min-height:44px;--k:var(--cyan)}.card .stat[aria-pressed=true]{color:var(--hot);background:linear-gradient(90deg,rgba(98,216,255,.22),transparent)}
 .card .stat:disabled{cursor:default;color:var(--dim);background:none}
 .card .link{margin:16px 0 0}.card .link .st{margin-right:8px}
-.docs .head{padding-top:36px}.docs>div:last-child{padding-bottom:18px}
+.docs .head{padding-top:36px}.docs .head p{margin-top:8px}.docs>div:last-child{padding-bottom:18px}
 .empty{padding:22px 16px 26px;color:var(--dim)}
 footer{max-width:1640px;margin:auto;padding:0 max(16px,2vw) 50px;color:var(--dim);font-size:14px}
 footer p{margin:0 0 6px;max-width:75ch}
@@ -419,7 +419,7 @@ function detail(i){
 function fixed(i){const f=i.fix||{},p=el('p','text fixed');
  p.append(el('span','flag','訂正'),`${f.of?date(f.of):'以前'}に出した書類の訂正です。${f.text?'直した所：'+f.text:''}`);return p}
 function item(i,dated){
- const box=el('article','item'),face=el('div','face'),b=el('button','row'),fold=el('div','fold'),hold=el('div'),label=CATS.find(c=>c[0]===i.cat)[1];b.type='button';fold.id='d-'+i.id;b.setAttribute('aria-controls',fold.id);
+ const box=el('article','item'),face=el('div','face'),b=el('button','row'),fold=el('div','fold'),hold=el('div'),label=CATS.find(c=>c[0]===i.cat)[1];b.type='button';fold.id=(firm?'f-':'d-')+i.id;b.setAttribute('aria-controls',fold.id);
  b.setAttribute('aria-label',`${i.company||''} ${label}の詳細`);
  const n=el('div','name'),m=el('span','');
  if(firm)n.append(el('div','who',label));
@@ -440,7 +440,7 @@ function kinds(){ // 出来事の種類は、届いている書類にあるも�
  box.value=[...box.options].some(o=>o.value===now)?now:VIEWS.events.show[0][0]}
 // only: 描き直す分類。move: 行を順番に出すか
 function draw(only,move){
- if(!data)return;
+ if(!data||firm)return; // 会社ページを開いている間は描かず、戻るときに描き直す
  const q=$('q').value.normalize('NFKC').trim().toLowerCase();
  for(const[c]of CATS){
   if(only&&only!==c)continue;

@@ -413,6 +413,9 @@ class PublishTest(unittest.TestCase):
         # 会社名と星は、行を開くボタンの外に置く(ボタンの中にボタンを入れない)
         self.assertIn("face.append(b)", page)
         self.assertIn("a.href='#c/'+i.code", page)
+        # 隠れている一覧と会社ページで、同じ書類の部品の番号(id)が重ならない
+        self.assertIn("fold.id=(firm?'f-':'d-')+i.id", page)
+        self.assertIn("if(!data||firm)return;", page)
 
     def test_favorites_stay_in_this_browser(self):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")

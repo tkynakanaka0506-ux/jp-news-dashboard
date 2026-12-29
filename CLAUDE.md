@@ -97,6 +97,7 @@ EDINETの書類を4分類(大株主の動き・自社株買い・重要な出来
 disclosure/edinet.py         一覧と中身(CSV)の取得・読み取り。株価は扱わない
 disclosure/extract.py        文章や表から、自社株買いの金額・株数と、出来事の種類・要約を抜き出す。
                              読み方を変えたら edinet.py の READING を上げる(取り込み済みの書類も読み直す)
+                             訂正書類の「いつの書類の、どこを直したか」は read_fix。CSVに無いので本文のHTML(type=1)から読む。読み方の版は FIXES
 disclosure/build.py          radar/data.json の更新(直近14日分)。--due で更新が必要かを判断
 disclosure/archive.py        取り込んだ書類を、消さずに disclosure/archive/年-月/日付.jsonl へ残す(1年で約20MBの見込み)。
                              推移を見せる機能の材料で、画面はまだ読まない。中のファイルは手で編集・削除しない
@@ -110,6 +111,8 @@ radar/index.html             画面(計器盤の見た目)。手で編集する�
                              ②六角の板(.hex)=左右を45度に落とし、光るのは左右の<>だけ。押せるもの。角丸の箱は使わない
                              一覧と上の数字のパネルの枠だけは augmented-ui(同梱。利用者の了承済み。ほかの部品は増やさない)
                              数え上げるのは件数だけ。会社名・金額・要約は出たあと動かさない
+                             会社別の画面は同じファイルの中(#c/証券コード)。お気に入りはブラウザの中(localStorage)だけに保存し、外へ送らない
+                             スマホ用の指定で section や .stat を丸ごと隠さない(会社別の画面まで消える)。main> や .gauge を付けて範囲を絞る
 radar/core*.webp             中央の計器・オーラの絵。design/radar_*.py で描いたもの(作り方は design/README.md)
                              オーラはCSSのぼかしで作らない(作り物に見える)。光の計算で描いた画像を使う
                              書体は 和文=Zen Kaku Gothic New、数字=Rajdhani、英字の札=Orbitron。太さは700まで(700は題名・見出し・会社名だけ)
