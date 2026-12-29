@@ -1,17 +1,16 @@
-import json,os,re,collections
-from disclosure import edinet,extract
+import io,json,os,re,zipfile,html,urllib.request,concurrent.futures as cf
 from disclosure.build import DATA_FILE
 key=os.environ["EDINET_API_KEY"]
 I=[i for i in json.loads(DATA_FILE.read_text())["items"] if i["fixed"]]
-names=collections.Counter()
-for cat,n in (("holders",30),("buybacks",7),("events",21),("results",48)):
-    for i in [i for i in I if i["cat"]==cat][:n]:
-        try: rows=edinet.fetch_rows(i["id"],key)
-        except Exception as e: print("ERR",i["id"],e); continue
-        hit={}
-        for r in rows:
-            k=r.get("要素ID","");v=extract.clean(r.get("値")) or ""
-            if re.search("Amend|Correct",k) or "訂正" in (r.get("項目名") or "") or ("CoverPage" not in k and re.match(r".{0,40}(?:訂正|提出理由)",v)):
-                hit.setdefault(k.split(":")[-1]+"|"+(r.get("項目名") or ""),v[:500]); names[cat+" "+k.split(":")[-1]]+=1
-        print("FIX",json.dumps({"id":i["id"],"c":i["company"],"cat":cat,"t":i["title"],"rows":len(rows),"hit":hit},ensure_ascii=False))
-print("NAMES",names.most_common(60))
+def one(i):
+    try:
+        with urllib.request.urlopen(f"https://api.edinet-fsa.go.jp/api/v2/documents/{i['id']}?type=1&Subscription-Key={key}",timeout=60) as r: raw=r.read()
+        z=zipfile.ZipFile(io.BytesIO(raw)); names=[n for n in z.namelist() if n.lower().endswith((".htm",".html"))]
+        t=""
+        for n in sorted(names)[:3]:
+            x=z.read(n).decode("utf-8","replace"); x=re.sub(r"(?s)<(script|style|title|ix:header).*?</\1>"," ",x)
+            t+=f"\n<<{n.split('/')[-1]}>> "+re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",x)))[:2600]
+        return {"id":i["id"],"c":i["company"],"cat":i["cat"],"t":i["title"],"kb":len(raw)//1024,"n":len(names),"text":t}
+    except Exception as e: return {"id":i["id"],"err":str(e).replace(key,"*")}
+with cf.ThreadPoolExecutor(4) as p:
+    for d in p.map(one,I): print("FIX",json.dumps(d,ensure_ascii=False))
