@@ -52,6 +52,8 @@ def pair(text):
     if len(tokens) != 1 or "-" in text.strip("- ") or re.fullmatch(NUMBER, tokens[0]):
         return None
     joined = tokens[0]
+    if joined == "00":
+        return [0, 0]  # 0株と0円
     if "," not in joined:
         return None  # 手がかりのカンマが無い
     ways = [(joined[:n], joined[n:]) for n in range(1, len(joined))

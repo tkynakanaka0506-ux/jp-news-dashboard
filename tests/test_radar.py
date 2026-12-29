@@ -128,7 +128,7 @@ class BuybackTest(unittest.TestCase):
     def test_written_variations(self):
         for text, want in [("10,000,000(上限)50,000,000,000(上限)", [10000000, 50000000000]),
                            ("1,200,000株を上限とする5,000,000,000円を上限とする", [1200000, 5000000000]),
-                           ("―――", [0, 0]), (" ――", [0, 0]), ("3001,357,300", [300, 1357300])]:
+                           ("―――", [0, 0]), (" ――", [0, 0]), ("―00", [0, 0]), ("3001,357,300", [300, 1357300])]:
             self.assertEqual(extract.pair(extract.clean(text)), want, text)
 
     def test_ambiguous_or_missing_numbers_are_not_guessed(self):
