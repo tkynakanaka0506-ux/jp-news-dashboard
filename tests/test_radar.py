@@ -577,6 +577,14 @@ class HistoryTest(unittest.TestCase):
         self.assertEqual(got[0]["points"], [["2026-10-01", 19.85], ["2026-12-20", 16.58]])
         self.assertEqual(got[0]["start"], 19.99)
 
+    def test_a_date_after_the_filing_is_a_typo(self):
+        self.assertEqual(history.trends([holding("A", "2026-12-25 16:07", 5, on="2027-12-20")])[0]["points"], [["2026-12-25", 5]])
+
+    def test_collection_start_is_when_every_category_is_complete(self):
+        with tempfile.TemporaryDirectory() as d:
+            history.build([holding("A", "2026-12-16 10:00", 5), {**holding("B", "2026-11-25 10:00", None), "cat": "buybacks"}], Path(d) / "h", Path(d))
+            self.assertEqual(json.loads((Path(d) / "h/1001.json").read_text(encoding="utf-8"))["since"], "2026-12-16")
+
     def test_corrections_replace_and_withdrawals_remove(self):
         a, b = holding("A", "2026-12-01 10:00", 10, on="2026-11-30"), holding("B", "2026-12-02 10:00", 9, on="2026-11-30", fix={"id": "A"})
         c = holding("C", "2026-12-03 10:00", 8, on="2026-11-30", fix={"id": "A"})

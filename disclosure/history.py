@@ -42,6 +42,11 @@ def current(items):
     return [i for i in alive.values() if i]
 
 
+def changed(item):
+    """比率が変わった日。無いときと、提出日より後になっている書き間違いは、提出日で代える。"""
+    return min(item["detail"].get("on") or "9999", item["at"][:10])
+
+
 def trends(items):
     """大株主ごとの比率の推移 [{by, name, points: [[日付, 比率], …], start: 最初の報告に書かれた前回の比率}]。"""
     groups = {}
@@ -51,10 +56,10 @@ def trends(items):
             groups.setdefault(item.get("by") or item["filer"], []).append(item)
     found = []
     for by, rows in groups.items():
-        rows.sort(key=lambda i: (i["detail"].get("on") or i["at"][:10], i["at"], i["id"]))
+        rows.sort(key=lambda i: (changed(i), i["at"], i["id"]))
         points = {}
         for i in rows:
-            points[i["detail"].get("on") or i["at"][:10]] = i["detail"]["ratio"]  # 同じ日の報告は、最後の値
+            points[changed(i)] = i["detail"]["ratio"]  # 同じ日の報告は、最後の値
         start = rows[0]["detail"].get("before")
         found.append({"by": by, "name": max(rows, key=lambda i: i["at"])["filer"], "points": [list(p) for p in points.items()],
                       **({"start": start} if start is not None and start <= 100 else {})})
@@ -66,8 +71,11 @@ def build(items, folder=FOLDER, source=archive.FOLDER):
     merged = {}
     for path in sorted(Path(source).glob("*/*.jsonl")):
         merged.update(archive.load(path))
-    since = min((i["at"][:10] for i in merged.values()), default=None)
     merged.update({i["id"]: i for i in items})
+    first = {}
+    for i in merged.values():
+        first[i["cat"]] = min(first.get(i["cat"], "9999"), i["at"][:10])
+    since = max(first.values(), default=None)  # 4分類がすべてそろっている最初の日(自社株買いだけは、もっと前からある)
     firms = {}
     for item in merged.values():
         if CODE.fullmatch(item.get("code") or "") and (item["state"] != "wait" or item["detail"]):
