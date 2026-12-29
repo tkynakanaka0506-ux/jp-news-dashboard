@@ -4,12 +4,14 @@
 import io
 import json
 import re
+import tempfile
 import unittest
 import zipfile
 from datetime import datetime
 from pathlib import Path
 
-from disclosure import edinet, extract
+from newssite import statefile
+from disclosure import archive, edinet, extract, verify, watch
 from disclosure.build import JST, due, update
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -398,7 +400,161 @@ class PublishTest(unittest.TestCase):
         publish = yml[yml.index("- name: 公開"):]
         self.assertIn("github.event_name != 'pull_request'", publish)
         self.assertNotIn("group: update-dashboard", yml)  # ニュースの更新の順番待ちに入り込まない
-        self.assertTrue(re.search(r"git add radar/data\.json\n", publish))
+        self.assertTrue(re.search(r"git add radar/data\.json disclosure/archive\n", publish))
+
+
+class EventReadingTest(unittest.TestCase):
+    """元の書類との照合(2026-12-29、出来事470件)で見つかった読み違いを、二度と出さない。"""
+
+    def read(self, tag, body, reason="当社は、下記のとおり報告するものであります。"):
+        rows = [row("jpcrp-esr_cor:ReasonForFilingTextBlock", "FilingDateInstant", reason), row(f"jpcrp-esr_cor:{tag}TextBlock", "FilingDateInstant", body)]
+        return edinet.read_event(rows)
+
+    def test_wrong_tag_does_not_decide_the_kind(self):
+        got = self.read("ChangeInIndependentAuditors", "第1号議案 剰余金の処分の件 配当 第2号議案 取締役10名選任の件",
+                        "2026年12月23日開催の当社第72期定時株主総会において、決議事項が決議されましたので、提出するものであります。")
+        self.assertEqual((got["kind"], got["text"]), ("総会の結果", "剰余金の処分、取締役10名選任"))
+
+    def test_leader_names_and_role_changes(self):
+        got = self.read("ChangesInRepresentativeDirectors", "代表取締役でなくなる者氏名(生年月日)所有株式数平井 良典(1959年8月19日生)取締役"
+                        "代表取締役2027年3月30日49,640株倉田 英之(1961年11月11日生)―代表取締役16,095株")
+        self.assertEqual(got["text"], "平井 良典が代表を退任、倉田 英之が代表を退任")
+        got = self.read("ChangesInRepresentativeDirectors", "1 新任代表取締役 新たに代表取締役になる者氏名(生年月日)いちかわ しんじ市川 伸二(1979年9月28日)代表取締役社長8,000株"
+                        " 2 役職変更となる代表取締役氏名(生年月日)のぐち かずてる野口 和輝(1970年1月2日)代表取締役会長")
+        self.assertEqual(got["text"], "市川 伸二が代表に就任、野口 和輝は代表のまま役職を変更")
+
+    def test_impact_shows_both_gain_and_loss(self):
+        got = self.read("EventWithSignificantEffectsOnFinancialPosition", "(2)当該事象の内容 補助金を受領しました。(3)当該事象の損益に与える影響額 "
+                        "2027年3月期の個別決算において国庫補助金3,207百万円を特別利益として、固定資産圧縮損2,626百万円を特別損失として計上します。")
+        self.assertTrue(got["text"].startswith("国庫補助金 32億700万円(単体)、固定資産圧縮損 26億2,600万円(単体)"), got["text"])
+
+    def test_impact_amounts_in_mixed_units_and_order(self):
+        tag = "EventWithSignificantEffectsOnFinancialPosition"
+        for body, expected in (("契約損失引当金戻入額489億7百万円を特別利益に計上", "契約損失引当金戻入額 489億700万円"),
+                               ("退職給付信託返還益約162億円を特別利益に計上", "退職給付信託返還益 162億円"),
+                               ("1,268百万円の関係会社株式売却益を計上", "関係会社株式売却益 12億6,800万円")):
+            self.assertTrue(self.read(tag, "当該事象の損益に与える影響額 " + body)["text"].startswith(expected), body)
+
+    def test_no_effect_on_group_is_said_only_when_written(self):
+        tag = "EventWithSignificantEffectsOnFinancialPosition"
+        body = "当該事象の損益に与える影響額 個別決算において、受取配当金600百万円を営業外収益に計上します。"
+        self.assertNotIn("影響なし", self.read(tag, body)["text"])
+        self.assertIn("連結の業績には影響なし", self.read(tag, body + "なお、連結損益への影響はありません。")["text"])
+
+    def test_loan_amounts_and_breached_conditions(self):
+        tag = "FinancialCovenants"
+        for body, expected in (("(変更前)借入金額800百万円(変更後)借入金額775百万円", "元本7億7,500万円の借り入れに、財務の条件が付いた"),
+                               ("既存借入額3,000百万円を返済し、新たに9,500百万円の借入", "元本95億円の借り入れに、財務の条件が付いた"),
+                               ("社債の発行価額の総額 200,000,000円", "2億円の社債に、財務の条件が付いた"),
+                               ("借入金額 500百万円 (4) 財務上の特約に定める事由の発生があった場合の内容", "財務の条件に触れる事由が発生した(元本5億円の借り入れ)")):
+            self.assertEqual(self.read(tag, body, "財務上の特約が付された契約について報告します。")["text"], expected)
+
+    def test_auditor_without_predecessor_and_without_staff_names(self):
+        tag = "ChangeInIndependentAuditors"
+        self.assertEqual(self.read(tag, "選任する監査公認会計士等の名称あおい監査法人 (2)当該異動の年月日")["text"], "あおい監査法人を選任")
+        self.assertEqual(self.read(tag, "1 選任する監査公認会計士等の名称あおい監査法人 公認会計士 丸木 章道2 退任する監査公認会計士等の名称"
+                                        "監査法人やまぶき 公認会計士 森田 正俊 (2)当該異動の年月日")["text"], "監査法人やまぶきからあおい監査法人へ")
+
+    def test_long_text_is_cut_at_a_comma(self):
+        self.assertEqual(extract.cut("あ" * 80 + "、" + "い" * 80, 100), "あ" * 80 + "…")
+
+    def test_ifrs_sales_are_read(self):
+        rows = [row("jpigp_cor:NetSalesIFRS", "CurrentYearDuration", "28292933000"), row("jpigp_cor:NetSalesIFRS", "Prior1YearDuration", "20000000000")]
+        self.assertEqual(edinet.read_results(rows)["sales"], [28292933000, 20000000000])
+
+
+class ArchiveTest(unittest.TestCase):
+    """画面から消える前の書類を、消さずに残す(後から取り直すのは手間がかかる)。"""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        self.path = self.folder / "2026-12" / "2026-12-28.jsonl"
+
+    def item(self, doc_id, state="ok"):
+        return {"id": doc_id, "at": "2026-12-28 15:00", "state": state}
+
+    def test_keeps_old_documents_and_updates_reread_ones(self):
+        days = ["2026-12-28"]
+        self.assertEqual(archive.save([self.item("A", "wait"), self.item("B")], days, self.folder), 1)
+        archive.save([self.item("A")], days, self.folder)  # Bは画面のデータから消え、Aは読み直された
+        self.assertEqual({k: v["state"] for k, v in archive.load(self.path).items()}, {"A": "ok", "B": "ok"})
+        archive.save([], days, self.folder)
+        self.assertEqual(len(archive.load(self.path)), 2)
+
+    def test_writes_only_finished_days_and_only_when_changed(self):
+        self.assertEqual(archive.save([self.item("A")], [], self.folder), 0)  # 取り終えていない日(今日)
+        self.assertFalse(self.path.exists())
+        archive.save([self.item("A")], ["2026-12-28"], self.folder)
+        self.assertEqual(archive.save([self.item("A")], ["2026-12-28"], self.folder), 0)
+
+    def test_broken_file_is_not_overwritten(self):
+        self.path.parent.mkdir()
+        self.path.write_text('{"id":"A"', encoding="utf-8")
+        with self.assertRaises(statefile.StateFileError):
+            archive.save([self.item("B")], ["2026-12-28"], self.folder)
+        self.assertEqual(self.path.read_text(encoding="utf-8"), '{"id":"A"')
+
+
+class WatchTest(unittest.TestCase):
+    """本当に続けて止まったときだけ、1通だけ知らせる。"""
+
+    def test_tells_only_after_three_hours_of_working_time(self):
+        for now, updated, expected in (
+                ("2026-12-28T13:00", "2026-12-28T11:10", "none"),   # 1回抜けただけ
+                ("2026-12-28T14:09", "2026-12-28T11:10", "none"),
+                ("2026-12-28T14:10", "2026-12-28T11:10", "open"),   # 3時間続けて届かない
+                ("2026-12-28T12:00", "2026-12-25T18:00", "none"),   # 週明けの朝。土日の分は数えない
+                ("2026-12-28T12:20", "2026-12-25T18:00", "open"),
+                ("2026-12-28T23:50", "2026-12-28T17:20", "none"),   # 夜は更新しない時間
+                ("2026-12-27T15:00", "2026-12-25T18:00", "none")):  # 日曜
+            self.assertEqual(watch.decide(at(now), at(updated)), expected, now)
+
+    def test_no_second_notice_and_closes_when_recovered(self):
+        notice = at("2026-12-28T14:10")
+        self.assertEqual(watch.decide(at("2026-12-29T15:00"), at("2026-12-28T11:10"), notice), "none")
+        self.assertEqual(watch.decide(at("2026-12-28T15:00"), at("2026-12-28T14:55"), notice), "close")
+
+    def test_failure_to_read_documents_does_not_count_as_an_update(self):
+        class Broken:
+            @staticmethod
+            def list_documents(day, key):
+                return [doc(f"S{n}{day}") for n in range(6)] if day == "2026-12-28" else []
+
+            @staticmethod
+            def fetch_rows(doc_id, key):
+                raise edinet.EdinetError("HTTP 500")
+        now = at("2026-12-28T15:00")
+        before = {"ok_at": "2026-12-28T10:00:00+09:00"}
+        self.assertEqual(update(before, "k", now, api=Broken, sleep=lambda s: None)["ok_at"], before["ok_at"])
+
+    def test_workflow_sends_one_mail_and_does_not_comment(self):
+        yml = (ROOT / ".github/workflows/timer.yml").read_text(encoding="utf-8")
+        # 更新の起動とは別のジョブにする。起動が失敗しても確認は行い、書き込みの権限も混ぜない
+        radar = yml[yml.index("\n  radar-watch:"):]
+        self.assertIn("issues: write", radar)
+        self.assertNotIn("actions: write", radar)
+        self.assertIn("python3 -m disclosure.watch", radar)
+        self.assertNotIn("/comments", radar)
+
+
+class VerifyTest(unittest.TestCase):
+    """元の書類のPDFとの照合が、違いを見逃さない。"""
+
+    def test_results_need_the_previous_year_next_to_this_year(self):
+        item = {"cat": edinet.RESULTS, "detail": {"sales": [5432100000.0, 4321000000.0], "operating": [-12345000.0, 1000000.0],
+                                                  "profit": [1.0, None]}}
+        text = "売上高 (千円) 4,321,000 5,432,100 営業利益又は営業損失(△) 1,000 ※1 △12,345"
+        self.assertEqual([ok for _, ok, _ in verify.check(item, text)][:2], [True, True])
+        self.assertFalse(verify.check(item, text.replace("5,432,100", "5,432,900"))[0][1])
+
+    def test_holder_uses_the_last_total(self):
+        item = {"cat": edinet.HOLDERS, "company": "A社", "code": "7203", "detail": {"ratio": 5.01}}
+        text = "A社7203上記提出者の株券等保有割合(%)(V/(U+T)×100)2.00上記提出者の株券等保有割合(%)(V/(U+T)×100)5.01"
+        self.assertTrue(all(ok for _, ok, _ in verify.check(item, text)))
+        item["detail"]["ratio"] = 2.0
+        self.assertFalse(verify.check(item, text)[0][1])
 
 
 if __name__ == "__main__":

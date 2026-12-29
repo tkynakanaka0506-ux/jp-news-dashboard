@@ -14,7 +14,12 @@ def clean(text):
 
 
 def cut(text, limit):
-    return text if not text or len(text) <= limit else text[:limit].rstrip("、 ") + "…"
+    """長すぎる文を、できるだけ読点の所で切る。"""
+    if not text or len(text) <= limit:
+        return text
+    head = text[:limit]
+    at = head.rfind("、")
+    return (head[:at] if at >= limit * .6 else head.rstrip("、 ")) + "…"
 
 
 def blocks(rows):
@@ -144,7 +149,7 @@ WORDS = [  # 項目名で決まらないときに、提出理由の言葉で決�
     ("代表者の交代", r"代表取締役の異動|代表執行役の異動"),
     ("主要株主の異動", r"主要株主.{0,20}異動"),
     ("借り入れの条件", r"財務上の特約"),
-    ("監査法人の交代", r"監査公認会計士等の異動"),
+    ("監査法人の交代", r"監査公認会計士等の|会計監査人の(?:異動|概要)"),
     ("親会社・子会社の異動", r"特定子会社|親会社"),
     ("合併・再編", r"合併|会社分割|株式交換|株式移転|株式交付|事業譲"),
     ("株式・新株予約権", r"新株予約権|募集|売出し|譲渡制限付株式"),
@@ -164,28 +169,34 @@ def read_event(rows):
         if hit:
             kind, body = (loan if loan and name == "業績への影響" else name), hit[0]
             break
-    kind = kind or next((name for name, pattern in WORDS if re.search(pattern, reason or "")), None)
+    said = next((name for name, pattern in WORDS if re.search(pattern, reason or "")), None)
+    # 会社が項目名を付け間違えることがある(総会の結果に監査法人の交代の名前など)。中身に言葉が無ければ提出理由に従う
+    own = dict(WORDS).get(kind)
+    if not kind or (said and own and not re.search(own, (reason or "") + body)):
+        kind = said
+    if re.match(r".{0,20}子会社の?取得", body):
+        kind = "会社の買収"  # 買収とその資金の借り入れなどを、1つの書類で報告している
     writer = SUMMARIES.get(kind)
     text = (writer(body, reason) if writer else None) or shorten(reason)
     flag = "否決された議案あり" if kind == "総会の結果" and re.search(r"(?<!又は)(?<!または)(?<![・、/])否決", body + (reason or "")) else None
-    return {"kind": kind or "その他", "text": cut(text, 100), "flag": flag}
+    return {"kind": kind or "その他", "text": cut(text, 140), "flag": flag}
 
 
-def shorten(text, limit=90):
+def shorten(text, limit=130):
     """決まり文句(根拠の法律・略称の説明・開催日など)を除き、最初の文を短くする。"""
     if not text:
         return None
-    text = re.sub(r"[。、]?\s*以下、?(?:総称して)?「[^」]*」と(?:いいます|いう|総称します|総称する)。?", "", text)
     text = re.sub(r"\((?:以下|注)[^()]*(?:\([^()]*\)[^()]*)*\)", "", text)
+    text = re.sub(r"[。、]?\s*以下、?(?:総称して)?「[^」]*」と(?:いいます|いう|総称します|総称する)。?", "", text)
     text = re.sub(r"「?金融商品取引法」?第.*?(?:もの|こと|次第)で(?:あります|す)。?", "", text)
     text = re.sub(DATE + r"(?:付|開催)?の?(?:臨時|定例)?(?:当社)?(?:の)?取締役会(?:決議)?(?:において|に(?:て|おきまして))、?", "", text)
     text = re.sub(r"(?:当社|弊社)(?:は|が)、?\s*", "", text, count=1)
     text = re.sub(r"(?:いた|致)しま", "しま", text)
     text = re.sub(r"(?:について|ことを|旨を?)?決議しました(?:ので|ため|ことに伴い)?、?\s*$", "を決議しました。", text)
     text = re.sub(r"(?:ました|であります|ます)?(?:ので|ため)、?\s*$", lambda m: "ました。" if "ました" in m[0] else "。", text)
-    text = re.sub(r"(?<=[るうくすつぬぶむ])を決議しました", "ことを決議しました", re.sub(r"ことを決議", "を決議", text))
+    text = re.sub(r"(?<=[るうくすつぬぶむ])を決議し", "ことを決議し", re.sub(r"ことを決議", "を決議", text))
     text = re.sub(r"^[\d\s.()]+(?=[^\d年月])", "", text).strip("、 。")
-    first = re.sub(r"\(\s*\)|^本日、", "", text.split("。")[0])
+    first = re.sub(r"\(\s*\)|^本日、|^当社の、?", "", text.split("。")[0]).lstrip("、 ")
     # 「〜するため、」のような前置きは、後ろに本題が残るときだけ省く
     rest = re.sub(r"^.{12,}?(?:ため|ことから|目的として|目的に|一環として)、", "", first)
     first = re.sub(r"当社(?:が|の|は、?)", "", rest if len(rest) >= 14 else first)
@@ -193,10 +204,15 @@ def shorten(text, limit=90):
     return cut(first, limit) if len(first) >= 8 else None
 
 
+def alias(name, limit=30):
+    """長い名前の後ろに付く、英語名や代理人のかっこ書きを省く。"""
+    return re.sub(r"(?<=.)\s*\([^)]*\)?$", "", name) if len(name) > limit else name
+
+
 def _name(text, label):
     """「商号 : ○○」「② 名称 ○○」のような欄の中身。見出しの「商号、本店の…」は飛ばす。"""
-    m = re.search(label + r"(?!、|及び|又は|,)\s*:?\s*(.{2,40}?)\s*\d?\s*(?:\(?\d\)|本店|本社|住所|所在地|代表者|資本|$)", text)
-    return m[1].strip(" :、") if m else None
+    m = re.search(label + r"(?!、|及び|又は|,)\s*:?\s*(.{2,80}?)\s*\d?\s*(?:\(?\d\)|本店|本社|住所|所在地|代表者|資本|$)", text)
+    return alias(m[1].strip(" :、")) if m else None
 
 
 def _meeting(body, reason):
@@ -219,7 +235,7 @@ def _major(body, reason):
             # 複数の人の名前が区切りなしで続くことがある。後ろの表の名前と突き合わせて分ける
             if len(owners) > 1 and "".join(owners).replace(" ", "") == name.replace(" ", ""):
                 name = "、".join(owners)
-            parts.append(cut(name, 50) + end)
+            parts.append(cut(alias(name), 60) + end)
     rates = re.findall(r"異動前.{0,60}?(\d{1,3}\.\d+)\s*%.{0,12}?異動後.{0,60}?(\d{1,3}\.\d+)\s*%", body)
     if len(parts) == 1 and len(rates) == 1:
         parts[0] += f"({rates[0][0]}%→{rates[0][1]}%)"
@@ -227,16 +243,19 @@ def _major(body, reason):
 
 
 def _leader(body, reason):
-    text = re.sub(r"氏名\s*\(生年月日\)|(?:新|旧)?役職名|異動年月日|所有(?:する)?株式?数", " ", body)
+    text = re.sub(r"氏名\s*\(生年月日\)|(?:新|旧)?役職名|異動年月日|所有(?:する)?株式?数|(?<=\d)\s*株(?!式)", " ", body)
     parts, leaving = [], False
-    pattern = r"(でなくなる者|退任する|退任)|(新たに代表[^ ]{0,6}(?:に|と)なる者|(?<!なく)なる者)|([^\s\d(),、。:]{1,8} ?[^\s\d(),、。:]{1,8}) ?\((?:19|20)\d\d年"
+    pattern = r"(役職(?:の)?(?:変更|異動)と?な?る?代表)|(でなくなる者|退任する|退任)|(新たに代表[^ ]{0,6}(?:に|と)なる者|(?<!なく)なる者)|([^\s\d(),、。:]{1,8} ?[^\s\d(),、。:]{1,8}) ?\((?:19|20)\d\d年"
     for m in re.finditer(pattern, text):
         if m[1]:
-            leaving = True
+            leaving = None  # 代表のまま、肩書きだけが変わる人
         elif m[2]:
+            leaving = True
+        elif m[3]:
             leaving = False
         else:
-            parts.append(m[3].strip() + ("が代表を退任" if leaving else "が代表に就任"))
+            name = re.sub(r"^[ぁ-ん]+(?=[一-龥])", "", m[4].strip())  # 前に付いたふりがな
+            parts.append(name + {None: "は代表のまま役職を変更", True: "が代表を退任", False: "が代表に就任"}[leaving])
     return "、".join(dict.fromkeys(parts)) or None
 
 
@@ -253,21 +272,28 @@ def _group(body, reason):
     if not name:
         return None
     what = "親会社" if parent else "子会社"
-    value = r"(?:[\d,]+\s*個|-\s*個)?\s*([\d.]+(?=\s*%)|[-―—](?=\s*%?))"
-    m = re.search(r"議決権に対する割合[^異]{0,8}異動前[^\d\-―—]{0,3}" + value + r"\s*%?\s*(?:\([^)]*\))?\s*異動後[^\d\-―—]{0,3}" + value, body)
+    value = r"(?:[\d,]+\s*個|-\s*個)?\s*([\d.]+(?=\s*%)|[-−―—](?=\s*%?))"
+    m = re.search(r"(議決権|出資の総額)に対する割合[^異]{0,8}異動前[^\d\-−―—]{0,3}" + value + r"\s*%?\s*(?:\([^)]*\))?\s*異動後[^\d\-−―—]{0,3}" + value, body)
     if not m:
         return f"{name}({what})の異動"
-    before, after = [0 if not re.match(r"\d", v) else float(v) for v in m.groups()]
+    share = "議決権" if m[1] == "議決権" else "出資"
+    before, after = [0 if not re.match(r"\d", v) else float(v) for v in m.groups()[1:]]
     if not before and after:
-        return f"{name}が{what}になる(議決権{after:g}%)"
+        return f"{name}が{what}になる({share}{after:g}%)"
     if before and not after:
-        return f"{name}が{what}でなくなる(議決権{before:g}%→0%)"
-    return f"{name}({what})の議決権が{before:g}%→{after:g}%"
+        return f"{name}が{what}でなくなる({share}{before:g}%→0%)"
+    if before == after:
+        return f"{name}({what})の異動({share}は{after:g}%のまま)"
+    return f"{name}({what})の{share}が{before:g}%→{after:g}%"
 
 
-def yen(number_text, unit):
+MONEY = r"(?:([\d,]+)\s*億\s*)?([\d,.]*\d)\s*(百万円|万円|億円|千円|円)"  # 「489億7百万円」「24,910百万円」
+
+
+def yen(oku_text, number_text, unit):
     """「24,910百万円」→「249億1,000万円」。書いてある金額の単位をそろえるだけ。"""
-    value = round(float(number_text.replace(",", "")) * {"円": 1, "千円": 1e3, "百万円": 1e6, "億円": 1e8}[unit])
+    value = round(float(number_text.replace(",", "")) * {"円": 1, "千円": 1e3, "万円": 1e4, "百万円": 1e6, "億円": 1e8}[unit]
+                  + int((oku_text or "0").replace(",", "")) * 1e8)
     if value < 10000:
         return f"{value:,}円"
     oku, man = divmod(value // 10000, 10000)
@@ -275,16 +301,51 @@ def yen(number_text, unit):
 
 
 def _loan(body, reason):
-    amount = re.search(r"元本の額(?!及び|並びに|、)\D{0,14}?([\d,.]+)\s*(百万円|億円|千円|円)", body)
-    return f"元本{yen(*amount.groups())}の借り入れに、財務の条件が付いた" if amount else "財務の条件が付いた借り入れについての報告"
+    # 今回の借り入れの額。書かれ方が違うので、はっきり書いてあるものから順に探す
+    text = body[body.find("変更後)"):] if "変更後)" in body else body
+    for label, what in ((r"元本の額(?!及び|並びに|、)\D{0,14}?", "借り入れ"), (r"新たに\s*", "借り入れ"), (r"借入金額\s*:?\s*", "借り入れ"),
+                        (r"契約\s*\(総額\s*", "借り入れ枠"), (r"社債の(?:発行価額の)?総額\s*:?\s*", "社債"), (r"総額\s*:?\s*", "借り入れ")):
+        found = re.findall(label + MONEY, text)
+        if found:
+            amount = ("元本" if what == "借り入れ" else "") + yen(*found[0]) + ("など" if len(set(found)) > 1 else "")
+            break
+    else:
+        amount, what = "", "借り入れ"
+    if re.search(r"特約に定める事由(?:の発生|が発生)", body + (reason or "")):
+        return "財務の条件に触れる事由が発生した" + (f"({amount}の{what})" if amount else "")
+    return f"{amount}の{what}に、財務の条件が付いた" if amount else "財務の条件が付いた借り入れについての報告"
+
+
+ITEM = (r"(受取配当金|国庫補助金|和解金|[一-龥ァ-ヶー]{2,18}?(?:損失|利益|損|益|繰入額|戻入額))(?:収入)?(?!(?!約)[一-龥ァ-ヶー])"
+        r"(?:\([^)]*\))?(?:として|は|を|が|:)?、?\s*(?:約\s*)?" + MONEY)
+
+
+# 金額がどちらの決算のものか。「個別決算及び連結決算」のように並ぶときは両方なので、断りを付けない
+BASIS = r"(?:個別|単体)(?:決算)?(?:及び|並びに|・|と)連結|連結(?:決算)?(?:及び|並びに|・|と)(?:個別|単体)|個別|単体|連結(?=決算|業績|財務|損益|[)\]])"
 
 
 def _impact(body, reason):
     m = re.search(r"事象の内容\s*:?\s*(.+)", body)
-    text = shorten(re.split(r"\s*(?:\(\d\)|\d\.)\s*当該事象の(?:連結)?損益", m[1])[0]) if m else None
-    money = re.search(r"([一-龥ァ-ヶー]{2,18}(?:損失|利益|損|益))(?:\([^)]*\))?(?:として|は|を|が|:)?、?\s*(?:約\s*)?([\d,]+)\s*(百万円|千円|億円)", body)
+    text = shorten(re.split(r"\s*(?:\(\d\)|\d\.)\s*当該事象の(?:連結|個別)?(?:及び個別)?損益", m[1])[0]) if m else None
+    # 損益への影響の欄を先に見る。益と損の両方があるときに片方だけを出すと、逆の印象になるため並べる
+    effect = body[body.rfind("損益に与える影響"):] if "損益に与える影響" in body else ""
+    same = re.search(r"連結(?:業績|決算|損益|財務諸表)[^。]{0,30}影響は(?:ありません|ございません)", body)
+    money = {}
+    source = effect if re.search(ITEM, effect) else body
+    for m in re.finditer(ITEM, source):
+        scope = re.findall(BASIS, source[max(0, m.start() - 80):m.start()])
+        alone = not same and scope and re.fullmatch("個別|単体", scope[-1])
+        money.setdefault(m[1], yen(*m.groups()[1:]) + ("(単体)" if alone else ""))
+    after = None if money else re.search(MONEY + r"の([一-龥ァ-ヶー]{2,18}?(?:損失|利益|損|益))(?![一-龥ァ-ヶー])", source)
+    if after:  # 「1,268百万円の関係会社株式売却益」のように、金額が先に来る書き方
+        money[after[4]] = yen(*after.groups()[:3])
+    if len(money) > 1:  # 「特別利益」などの区分名は、具体的な名前があれば要らない
+        money = {k: v for k, v in money.items() if not re.fullmatch(r"(?:特別|営業外)(?:利益|損失)", k)} or money
     if money:
-        text = f"{money[1]} {yen(money[2], money[3])}。{cut(text, 55) if text else ''}"
+        lines = "、".join(f"{k} {v}" for k, v in list(money.items())[:3]) + ("など" if len(money) > 3 else "")
+        text = lines + (f"。{text}" if text and len(text) <= 70 else "")  # 途中で切れる長い説明は付けない
+    if text and same:
+        text += "(連結の業績には影響なし)"
     return text
 
 
@@ -294,7 +355,12 @@ def _stock(body, reason):
     count = f"({n[1]}株)" if n else ""
     if m:
         return f"{m[1].replace(' ', '')}を発行" + count.replace("(", "(対象")
-    return "譲渡制限付株式の割り当て" + count if "譲渡制限付株式" in (reason or "") + body else None
+    if "譲渡制限付株式" in (reason or "") + body:
+        return "譲渡制限付株式の割り当て" + count
+    if "株式ユニット" in (reason or ""):
+        return "株式ユニット(将来、株式を受け取る権利)の付与" + count
+    issued = re.search(r"発行数\s*(?:\([^)]*\))?\s*([\d,]{3,})\s*株", body)
+    return f"株式を割り当て({issued[1]}株)" if issued else None
 
 
 def _merge(body, reason):
@@ -305,9 +371,13 @@ def _merge(body, reason):
 
 
 def _audit(body, reason):
-    new = re.search(r"(?:選任|就任)する監査公認会計士等の(?:名称|氏名又は名称)\s*(.{3,40}?)\s*(?:\(?\d\)?\s*)?(?:退任する|\()", body)
-    old = re.search(r"退任する監査公認会計士等の(?:名称|氏名又は名称)\s*(.{3,40}?)\s*(?:\(\d\)|(?:\d\s*)?(?:選任|就任)する|$)", body)
-    return f"{old[1]}から{new[1]}へ" if new and old else None
+    def auditor(verb):
+        m = re.search(verb + r"する(?:監査公認会計士等|(?:一時)?会計監査人)の(?:概要\s*(?:\(?\d\)?)?\s*)?(?:名称|氏名又は名称)\s*:?\s*(.{3,40}?)\s*"
+                      r"(?:\(\d\)|\d?\s*(?:所在地|(?:選任|就任|退任)する)|\(|$)", body)
+        # 「○○監査法人 公認会計士 氏名」のように担当者が続くときは、法人の名前だけにする
+        return re.split(r"(?<=.)\s*公認会計士 ", m[1])[0] if m else None
+    new, old = auditor("(?:選任|就任)"), auditor("退任")
+    return f"{old}から{new}へ" if new and old else f"{new}を選任" if new else f"{old}が退任" if old else None
 
 
 def _credit(body, reason):

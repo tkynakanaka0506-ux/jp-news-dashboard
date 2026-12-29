@@ -372,6 +372,7 @@ function body(i,box){
   else if(i.state==='ok')box.append(el('p','sub','買い付けの金額を読み取れませんでした。書類で確かめてください。'));
  }
  if(i.state==='wait')box.append(el('p','sub','中身を読み取り中です'));
+ if(i.state==='none')box.append(el('p','sub','PDFだけで提出された書類です。自動では読み取れないため、書類で確かめてください。'));
  if(i.state==='error')box.append(el('p','sub','中身を読み取れませんでした'));
 }
 // 開いたときに出す詳細
