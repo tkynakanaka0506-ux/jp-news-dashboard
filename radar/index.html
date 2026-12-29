@@ -203,7 +203,7 @@ h2 span{display:block;transition:opacity .4s .35s,transform .5s .35s var(--ease)
 .name i{display:inline-block;width:8px;height:8px;margin:0 2px 3px 9px;border:solid var(--c);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform var(--base) var(--ease)}
 .open .name i{transform:translateY(4px) rotate(225deg)}
 .sub{margin-top:3px;font-size:14px;color:var(--dim);line-height:1.55}
-.text{margin-top:2px;line-height:1.6}
+.text{margin-top:2px;line-height:1.6}.fixed{margin:3px 0 4px}
 .kind{display:inline-block;margin:5px 8px 0 0;padding:0 9px;background:var(--band);font-size:14px;font-weight:500;color:#d9f6ff}
 .flag{--k:var(--amber);display:inline-block;margin:4px 8px 0 0;padding:0 9px;background:color-mix(in srgb,var(--k) 20%,transparent);font-size:14px;font-weight:500;color:var(--k,var(--c))}
 .big{margin-top:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
@@ -415,6 +415,9 @@ function detail(i){
  const n=i.code&&!firm?data.items.filter(x=>x.code===i.code).length:0;
  if(n>1){const c=el('a','link hex',`この会社の書類 ${n}件`);c.href='#c/'+i.code;box.append(c)}
  return box}
+// 訂正書類: 新しい決算や売買と見間違えないよう、いつの書類の何を直したかを先に出す
+function fixed(i){const f=i.fix||{},p=el('p','text fixed');
+ p.append(el('span','flag','訂正'),`${f.of?date(f.of):'以前'}に出した書類の訂正です。${f.text?'直した所：'+f.text:''}`);return p}
 function item(i,dated){
  const box=el('article','item'),face=el('div','face'),b=el('button','row'),fold=el('div','fold'),hold=el('div'),label=CATS.find(c=>c[0]===i.cat)[1];b.type='button';fold.id='d-'+i.id;b.setAttribute('aria-controls',fold.id);
  b.setAttribute('aria-label',`${i.company||''} ${label}の詳細`);
@@ -423,7 +426,7 @@ function item(i,dated){
  else if(i.code){const a=el('a','who',i.company||i.code);a.href='#c/'+i.code;n.append(star(i.code,i.company),a)}
  else n.append(i.company||'（対象の会社を読み取れていません）');
  if(i.code&&!firm)m.append(el('b','',i.code),' ');m.append(dated?`${+i.at.slice(5,7)}/${+i.at.slice(8,10)}`:(i.at||'').slice(11,16),el('i'));n.append(m);
- face.append(n);if(i.fixed)face.append(el('span','kind','訂正'));body(i,face);face.append(b);fold.append(hold);box.append(face,fold);
+ face.append(n);if(i.fixed)face.append(fixed(i));body(i,face);face.append(b);fold.append(hold);box.append(face,fold);
  const set=on=>{if(on&&!hold.firstChild)hold.append(detail(i));box.classList.toggle('open',on);b.setAttribute('aria-expanded',on);on?opened.add(i.id):opened.delete(i.id)};
  if(opened.has(i.id))set(true);else b.setAttribute('aria-expanded',false);
  b.onclick=()=>{const on=!box.classList.contains('open');if(on&&!hold.firstChild){hold.append(detail(i));void fold.offsetHeight}set(on)};
