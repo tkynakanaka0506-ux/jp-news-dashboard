@@ -332,21 +332,25 @@ class PublishTest(unittest.TestCase):
 
     def test_dial_images_exist_and_selection_color_is_not_a_change_color(self):
         page = (ROOT / "radar" / "index.html").read_text(encoding="utf-8")
-        for name in ("core.webp", "core-lights.webp"):
+        for name in ("core.webp", "core-lights.webp", "core-aura.webp", "title.webp"):
             self.assertIn(name, page)
             path = ROOT / "radar" / name
             self.assertEqual(path.read_bytes()[8:12], b"WEBP")
             self.assertLess(path.stat().st_size, 200_000)
         # 分類や選択の色に、増減の緑・赤や注意の琥珀を使わない
         self.assertIn(".sel{--c:var(--hot)", page)
-        # スマホの小さな計器(幅142px)でも、4桁の件数が中央の円(幅の約35%)に収まる大きさにする
-        self.assertLessEqual(int(re.search(r"\.hub b\{font-size:(\d+)px", page)[1]) * 2.6, 142 * .35)
+        # スマホの小さな計器(幅138px)でも、4桁の件数が中央の円(幅の約35%)に収まる大きさにする
+        self.assertLessEqual(int(re.search(r"\.hub b\{font-size:(\d+)px", page)[1]) * 2.6, 138 * .35)
+        # 題名は画像なので、読み上げと検索のために文字でも持つ
+        self.assertRegex(page, r'<h1><img src="title\.webp" alt="開示レーダー" width="\d+" height="\d+"></h1>')
+        # オーラは文字より後ろ(前に出すと会社の件数や更新時刻の色が濁る)
+        self.assertRegex(page, r"\.dial \.aura\{z-index:-1;")
         # 太すぎる文字を使わない(素人っぽく見える)
         self.assertLessEqual(max(map(int, re.findall(r"font(?:-weight)?:(\d00)\b", page))), 600)
         for name in ("holders", "buybacks", "events", "results"):
             self.assertNotIn(f"--{name}:", page)
         # 数字と一覧は灯りの演出を待たずに読める
-        self.assertEqual(set(re.findall(r"\.lit \.([a-z]+)", page)), {"glow", "sweep", "arc", "wire", "lines"})
+        self.assertEqual(set(re.findall(r"\.lit \.([a-z]+)", page)), {"aura", "glow", "sweep", "arc", "wire", "lines"})
 
     def test_status_does_not_claim_to_be_fine_when_data_is_missing(self):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
