@@ -65,8 +65,14 @@ def check(item, text):
             pattern = (money(before) + r"\)? (?:[※*(][^ ]{0,8} )*" if before else "") + money(now)
             out.append((k, bool(re.search(r"(?<![\d,])" + pattern + r"(?!,?\d)", spaced)), [now, before]))
     else:
-        words = re.findall(r"\d[\d,.]*\d", d.get("text") or "") if d.get("kind") != "総会の結果" else []
-        out = [(w, w in text, "") for w in words]
+        words = d.get("text") or "" if d.get("kind") != "総会の結果" else ""
+        amount = r"(?:([\d,]+)億)?(?:([\d,]+)万)?円"  # 単位をそろえて出した金額は、元の単位の書き方で探す
+        for oku, man in re.findall(amount, words):
+            value = sum(int(n.replace(",", "") or 0) * unit for n, unit in ((oku or "0", 10 ** 8), (man or "0", 10 ** 4)))
+            if value:
+                found = re.search(money(value), text) or f"{oku}億" in text
+                out.append((f"{oku}億{man}万円", bool(found), ""))
+        out += [(w, w in text, "") for w in re.findall(r"\d[\d,.]*\d", re.sub(amount, " ", words))]
     return out
 
 

@@ -336,6 +336,9 @@ def _impact(body, reason):
         scope = re.findall(BASIS, source[max(0, m.start() - 80):m.start()])
         alone = not same and scope and re.fullmatch("個別|単体", scope[-1])
         money.setdefault(m[1], yen(*m.groups()[1:]) + ("(単体)" if alone else ""))
+    after = None if money else re.search(MONEY + r"の([一-龥ァ-ヶー]{2,18}?(?:損失|利益|損|益))(?![一-龥ァ-ヶー])", source)
+    if after:  # 「1,268百万円の関係会社株式売却益」のように、金額が先に来る書き方
+        money[after[4]] = yen(*after.groups()[:3])
     if len(money) > 1:  # 「特別利益」などの区分名は、具体的な名前があれば要らない
         money = {k: v for k, v in money.items() if not re.fullmatch(r"(?:特別|営業外)(?:利益|損失)", k)} or money
     if money:
@@ -354,6 +357,8 @@ def _stock(body, reason):
         return f"{m[1].replace(' ', '')}を発行" + count.replace("(", "(対象")
     if "譲渡制限付株式" in (reason or "") + body:
         return "譲渡制限付株式の割り当て" + count
+    if "株式ユニット" in (reason or ""):
+        return "株式ユニット(将来、株式を受け取る権利)の付与" + count
     issued = re.search(r"発行数\s*(?:\([^)]*\))?\s*([\d,]{3,})\s*株", body)
     return f"株式を割り当て({issued[1]}株)" if issued else None
 

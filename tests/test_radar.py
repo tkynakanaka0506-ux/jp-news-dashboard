@@ -403,6 +403,66 @@ class PublishTest(unittest.TestCase):
         self.assertTrue(re.search(r"git add radar/data\.json disclosure/archive\n", publish))
 
 
+class EventReadingTest(unittest.TestCase):
+    """元の書類との照合(2026-12-29、出来事470件)で見つかった読み違いを、二度と出さない。"""
+
+    def read(self, tag, body, reason="当社は、下記のとおり報告するものであります。"):
+        rows = [row("jpcrp-esr_cor:ReasonForFilingTextBlock", "FilingDateInstant", reason), row(f"jpcrp-esr_cor:{tag}TextBlock", "FilingDateInstant", body)]
+        return edinet.read_event(rows)
+
+    def test_wrong_tag_does_not_decide_the_kind(self):
+        got = self.read("ChangeInIndependentAuditors", "第1号議案 剰余金の処分の件 配当 第2号議案 取締役10名選任の件",
+                        "2026年12月23日開催の当社第72期定時株主総会において、決議事項が決議されましたので、提出するものであります。")
+        self.assertEqual((got["kind"], got["text"]), ("総会の結果", "剰余金の処分、取締役10名選任"))
+
+    def test_leader_names_and_role_changes(self):
+        got = self.read("ChangesInRepresentativeDirectors", "代表取締役でなくなる者氏名(生年月日)所有株式数平井 良典(1959年8月19日生)取締役"
+                        "代表取締役2027年3月30日49,640株倉田 英之(1961年11月11日生)―代表取締役16,095株")
+        self.assertEqual(got["text"], "平井 良典が代表を退任、倉田 英之が代表を退任")
+        got = self.read("ChangesInRepresentativeDirectors", "1 新任代表取締役 新たに代表取締役になる者氏名(生年月日)いちかわ しんじ市川 伸二(1979年9月28日)代表取締役社長8,000株"
+                        " 2 役職変更となる代表取締役氏名(生年月日)のぐち かずてる野口 和輝(1970年1月2日)代表取締役会長")
+        self.assertEqual(got["text"], "市川 伸二が代表に就任、野口 和輝は代表のまま役職を変更")
+
+    def test_impact_shows_both_gain_and_loss(self):
+        got = self.read("EventWithSignificantEffectsOnFinancialPosition", "(2)当該事象の内容 補助金を受領しました。(3)当該事象の損益に与える影響額 "
+                        "2027年3月期の個別決算において国庫補助金3,207百万円を特別利益として、固定資産圧縮損2,626百万円を特別損失として計上します。")
+        self.assertTrue(got["text"].startswith("国庫補助金 32億700万円(単体)、固定資産圧縮損 26億2,600万円(単体)"), got["text"])
+
+    def test_impact_amounts_in_mixed_units_and_order(self):
+        tag = "EventWithSignificantEffectsOnFinancialPosition"
+        for body, expected in (("契約損失引当金戻入額489億7百万円を特別利益に計上", "契約損失引当金戻入額 489億700万円"),
+                               ("退職給付信託返還益約162億円を特別利益に計上", "退職給付信託返還益 162億円"),
+                               ("1,268百万円の関係会社株式売却益を計上", "関係会社株式売却益 12億6,800万円")):
+            self.assertTrue(self.read(tag, "当該事象の損益に与える影響額 " + body)["text"].startswith(expected), body)
+
+    def test_no_effect_on_group_is_said_only_when_written(self):
+        tag = "EventWithSignificantEffectsOnFinancialPosition"
+        body = "当該事象の損益に与える影響額 個別決算において、受取配当金600百万円を営業外収益に計上します。"
+        self.assertNotIn("影響なし", self.read(tag, body)["text"])
+        self.assertIn("連結の業績には影響なし", self.read(tag, body + "なお、連結損益への影響はありません。")["text"])
+
+    def test_loan_amounts_and_breached_conditions(self):
+        tag = "FinancialCovenants"
+        for body, expected in (("(変更前)借入金額800百万円(変更後)借入金額775百万円", "元本7億7,500万円の借り入れに、財務の条件が付いた"),
+                               ("既存借入額3,000百万円を返済し、新たに9,500百万円の借入", "元本95億円の借り入れに、財務の条件が付いた"),
+                               ("社債の発行価額の総額 200,000,000円", "2億円の社債に、財務の条件が付いた"),
+                               ("借入金額 500百万円 (4) 財務上の特約に定める事由の発生があった場合の内容", "財務の条件に触れる事由が発生した(元本5億円の借り入れ)")):
+            self.assertEqual(self.read(tag, body, "財務上の特約が付された契約について報告します。")["text"], expected)
+
+    def test_auditor_without_predecessor_and_without_staff_names(self):
+        tag = "ChangeInIndependentAuditors"
+        self.assertEqual(self.read(tag, "選任する監査公認会計士等の名称あおい監査法人 (2)当該異動の年月日")["text"], "あおい監査法人を選任")
+        self.assertEqual(self.read(tag, "1 選任する監査公認会計士等の名称あおい監査法人 公認会計士 丸木 章道2 退任する監査公認会計士等の名称"
+                                        "監査法人やまぶき 公認会計士 森田 正俊 (2)当該異動の年月日")["text"], "監査法人やまぶきからあおい監査法人へ")
+
+    def test_long_text_is_cut_at_a_comma(self):
+        self.assertEqual(extract.cut("あ" * 80 + "、" + "い" * 80, 100), "あ" * 80 + "…")
+
+    def test_ifrs_sales_are_read(self):
+        rows = [row("jpigp_cor:NetSalesIFRS", "CurrentYearDuration", "28292933000"), row("jpigp_cor:NetSalesIFRS", "Prior1YearDuration", "20000000000")]
+        self.assertEqual(edinet.read_results(rows)["sales"], [28292933000, 20000000000])
+
+
 class ArchiveTest(unittest.TestCase):
     """画面から消える前の書類を、消さずに残す(後から取り直すのは手間がかかる)。"""
 
