@@ -1,77 +1,32 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T05:01:35+09:00",
- "status": "partial",
- "level": "warn",
- "status_message": "情報源55件のうち13件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2026-12-30T05:01:35+09:00",
+ "generated_at": "2026-12-30T07:02:13+09:00",
+ "status": "updated",
+ "level": "ok",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち4件は取得できませんでした。",
+ "last_good_at": "2026-12-30T07:02:13+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 13,
+  "failed": 4,
   "news_total": 36,
-  "news_failed": 12,
+  "news_failed": 3,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "FRB FOMC 利上げ 利下げ",
+    "name": "円相場 為替 ドル円",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "関税 貿易摩擦 通商",
+    "name": "ウクライナ ロシア 停戦",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "台湾 中国 安全保障",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "エヌビディア 生成AI 決算",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "日本株 東証 株式市場",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "上方修正 業績予想 決算",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "自社株買い 増配 TOB 買収",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "経済対策 補正予算 政府",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "米国株 ダウ ナスダック",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "欧州委員会 規制 産業政策",
+    "name": "造船 海事 政策 支援 投資",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -84,7 +39,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 10.4,
+ "duration_sec": 9.6,
  "trigger": "workflow_dispatch",
- "run_number": "1440"
+ "run_number": "1441"
 }
