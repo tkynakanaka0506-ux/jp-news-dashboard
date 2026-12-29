@@ -9,7 +9,7 @@ import zipfile
 from datetime import datetime
 from pathlib import Path
 
-from disclosure import edinet
+from disclosure import edinet, extract
 from disclosure.build import JST, due, update
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -100,15 +100,101 @@ class ReadTest(unittest.TestCase):
         self.assertEqual(edinet.read_results(both), {"sales": [100, 80], "operating": None, "profit": None, "basis": "連結"})
         self.assertEqual(edinet.read_results(single)["basis"], "単体")
 
-    def test_event_reason(self):
-        rows = [row("jpcrp-esr_cor:ReasonForFilingTextBlock", "", "１【提出理由】 当社の代表取締役の異動がありましたので、報告する。")]
-        got = edinet.read_event(rows)
-        self.assertEqual(got["kind"], "代表者の交代")
-        self.assertTrue(got["reason"].startswith("当社の"))
-        self.assertIsNone(edinet.read_event([])["kind"])
-        tagged = [row("jpcrp-esr_cor:ReasonForFilingTextBlock", "", "インドに子会社を設立することを決議した。"),
-                  row("jpcrp-esr_cor:ChangesInParentCompaniesOrSpecifiedSubsidiariesTextBlock", "", "名称")]
-        self.assertEqual(edinet.read_event(tagged)["kind"], "子会社の取得・異動")
+
+def text_rows(**blocks):
+    return [row(f"jpcrp_cor:{name}TextBlock", "", value) for name, value in blocks.items()]
+
+
+BOARD = "AcquisitionsByResolutionOfBoardOfDirectorsMeeting"
+TABLE = ("（２）【取締役会決議による取得の状況】2026年11月30日現在 区分株式数（株）価額の総額（円）取締役会（2026年８月５日）での決議状況"
+         "（取得期間 2026年８月６日～2027年３月31日）{max}報告月における取得自己株式（取得日）{days}計－{month}"
+         "報告月末現在の累計取得自己株式{total}自己株式取得の進捗状況（％）55.678.2（注）")
+
+
+def buyback(limit="800,0001,200,000,000", days="11月２日4,6009,046,600 ", month="208,000454,496,000",
+            total="444,900938,635,400"):
+    return edinet.read_buyback(text_rows(**{BOARD: TABLE.format(max=limit, days=days, month=month, total=total)}))
+
+
+class BuybackTest(unittest.TestCase):
+    """表は区切りのない文字列で届く。書き方は2026年12月の実際の書類(56件)で確かめたもの。"""
+
+    def test_joined_table_is_split_into_shares_and_yen(self):
+        got = buyback()
+        self.assertEqual(got["asof"], "2026-11-30")
+        self.assertEqual(got["plans"], [{"from": "2026-08-06", "to": "2027-03-31", "max": [800000, 1200000000],
+                                         "month": [208000, 454496000], "total": [444900, 938635400]}])
+
+    def test_written_variations(self):
+        for text, want in [("10,000,000(上限)50,000,000,000(上限)", [10000000, 50000000000]),
+                           ("1,200,000株を上限とする5,000,000,000円を上限とする", [1200000, 5000000000]),
+                           ("―――", [0, 0]), (" ――", [0, 0]), ("―00", [0, 0]), ("3001,357,300", [300, 1357300])]:
+            self.assertEqual(extract.pair(extract.clean(text)), want, text)
+
+    def test_ambiguous_or_missing_numbers_are_not_guessed(self):
+        for text in ("", "123456", "1,2345,678x", "100200", "5,000"):
+            self.assertIsNone(extract.pair(text), text)
+
+    def test_numbers_that_contradict_each_other_are_dropped(self):
+        self.assertIsNone(buyback(month="900,0002,000,000,000")["plans"][0]["month"])  # 1か月分が累計より多い
+        self.assertIsNone(buyback(limit="1,0002,000,000")["plans"][0]["total"])  # 累計が上限を大きく超える
+
+    def test_one_day_purchase_and_two_plans(self):
+        one = TABLE.replace("2026年８月６日～2027年３月31日", "2026年11月10日").format(
+            max="30,00086,340,000", days="", month="30,00086,340,000", total="30,00086,340,000")
+        two = TABLE.format(max="800,0001,200,000,000", days="", month="－", total="444,900938,635,400")
+        got = edinet.read_buyback(text_rows(**{BOARD: one + two}))["plans"]
+        self.assertEqual([p["to"] for p in got], ["2027-03-31", "2026-11-10"])
+        self.assertEqual(got[1]["from"], "2026-11-10")
+
+    def test_nothing_to_report_is_not_zero_yen(self):
+        self.assertIsNone(edinet.read_buyback(text_rows(**{BOARD: "該当事項はありません。"}))["plans"])
+
+    def test_issued_shares_and_retired_shares(self):
+        got = edinet.read_buyback(text_rows(
+            HoldingOfTreasuryShares="報告月末日における保有状況株式数（株）発行済株式総数（自己株式を除く）18,791,215保有自己株式数341,329（注）",
+            DisposalsOfTreasuryShares="消却の処分を行った取得自己株式（消却日） 11月12日42,600,0006,700,991,719計－42,600,0006,700,991,719合併、株式交換"))
+        self.assertEqual((got["issued"], got["own"], got["retired"]), (18791215, 341329, [42600000, 6700991719]))
+
+
+LAW = "金融商品取引法第24条の５第４項及び企業内容等の開示に関する内閣府令第19条第２項第９号の規定に基づき、本臨時報告書を提出するものであります。"
+
+
+class EventTest(unittest.TestCase):
+    def event(self, reason="", **blocks):
+        return edinet.read_event(text_rows(ReasonForFiling="１【提出理由】 " + reason, **blocks))
+
+    def test_kind_comes_from_the_official_item_name(self):
+        got = self.event("当社は、契約を締結しましたので、" + LAW, FinancialCovenants="（3）債務の元本の額 24,910百万円 弁済期限")
+        self.assertEqual((got["kind"], got["text"]), ("借り入れの条件", "元本249億1,000万円の借り入れに、財務の条件が付いた"))
+
+    def test_legal_boilerplate_is_removed(self):
+        got = self.event("当社は、2026年12月22日開催の取締役会において、本社を移転することについて決議いたしましたので、" + LAW)
+        self.assertEqual(got["text"], "本社を移転することを決議しました")
+        self.assertEqual(got["kind"], "その他")
+        self.assertIsNone(edinet.read_event([])["text"])
+
+    def test_shareholder_change_shows_who_and_how_much(self):
+        body = ("(1)当該異動に係る主要株主の名称主要株主でなくなるもの 三菱商事株式会社 (2)当該異動の前後における当該主要株主の"
+                "所有議決権の数及びその総株主等の議決権に対する割合 所有議決権の数総株主等の議決権に対する割合"
+                "異動前(2026年９月30日)56,812個15.21％異動後０個0.00％")
+        self.assertEqual(self.event("", ChangesInMajorShareholder=body)["text"],
+                         "三菱商事株式会社が主要株主でなくなった(15.21%→0.00%)")
+
+    def test_subsidiary_direction(self):
+        body = ("特定子会社の名称、住所 ① 名称 ：株式会社オコジョ ② 住所 ：東京都 (2) 総株主等の議決権に対する割合 "
+                "異動前{0} 異動後{1} (3)")
+        tag = "ChangesInParentCompaniesOrSpecifiedSubsidiaries"
+        for before, after, want in (("：－", "：100％", "株式会社オコジョが子会社になる(議決権100%)"),
+                                    ("：100％", "：－％", "株式会社オコジョが子会社でなくなる(議決権100%→0%)")):
+            self.assertEqual(self.event("", **{tag: body.format(before, after)})["text"], want)
+
+    def test_rejected_proposal_is_flagged_but_boilerplate_is_not(self):
+        body = "第１号議案 定款一部変更の件 第２号議案 取締役５名選任の件 {}"
+        plain = self.event("", ResolutionOfShareholdersMeeting=body.format("決議事項の可決又は否決が明らかになったため"))
+        self.assertEqual((plain["kind"], plain["text"], plain["flag"]), ("総会の結果", "定款一部変更、取締役5名選任", None))
+        lost = self.event("", ResolutionOfShareholdersMeeting=body.format("第２号議案804,94546.90否決"))
+        self.assertEqual(lost["flag"], "否決された議案あり")
 
 
 class UpdateTest(unittest.TestCase):
@@ -130,6 +216,19 @@ class UpdateTest(unittest.TestCase):
             state = run(state, api)
         self.assertEqual(api.read, ["S1"] * 3)
         self.assertEqual(state["items"][0]["state"], "error")
+
+    def test_items_read_in_an_old_way_are_read_again_once(self):
+        # 自社株買いは以前、中身を読まずに"none"で保存していた。読み方を変えても取り込み済みの分が古いまま残らないこと
+        api = FakeApi({"2026-12-28": [doc("B1", "220"), doc("H1", "350"), doc("B2", "220", csvFlag="0")]})
+        state = run({}, api)
+        for i in state["items"]:
+            if i["id"] != "B2":
+                i.pop("v")
+                i["state"] = "none" if i["id"] == "B1" else "ok"
+        api.read.clear()
+        again = run(run(state, api), api)
+        self.assertEqual(api.read, ["B1"])
+        self.assertEqual({i["id"]: i["state"] for i in again["items"]}, {"B1": "ok", "H1": "ok", "B2": "none"})
 
     def test_yesterday_is_read_again_after_the_day_ends(self):
         api = FakeApi({"2026-12-28": []})
@@ -178,6 +277,11 @@ class PublishTest(unittest.TestCase):
         # 実例(2026-12-28): 書類の比率が314.55%。提出者の記入がおかしい値を、そのまま大きく出していた
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
         self.assertIn("d.ratio>100||d.before>100", page)
+
+    def test_page_tells_unread_from_nothing_bought(self):
+        page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
+        for text in ("は買っていません", "買い付けの金額を読み取れませんでした", "中身を読み取り中です", "中身を読み取れませんでした"):
+            self.assertIn(text, page)
 
     def test_workflow_does_not_force_push_or_publish_from_a_pr(self):
         yml = (ROOT / ".github/workflows/radar.yml").read_text(encoding="utf-8")

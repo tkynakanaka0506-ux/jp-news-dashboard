@@ -11,8 +11,8 @@ import os
 from disclosure import edinet
 from disclosure.build import DATA_FILE
 
-FIELDS = {"holders": ["ratio", "before", "purpose"], "events": ["kind", "reason"],
-          "results": ["sales", "operating", "profit"], "buybacks": []}
+FIELDS = {"holders": ["ratio", "before", "purpose"], "events": ["kind", "text"],
+          "results": ["sales", "operating", "profit"], "buybacks": ["plans", "issued", "own"]}
 
 
 def main():

@@ -10,11 +10,12 @@ import csv
 import io
 import json
 import re
-import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+
+from disclosure.extract import clean, cut, read_buyback, read_event
 
 BASE = "https://api.edinet-fsa.go.jp/api/v2"
 TIMEOUT = 30
@@ -28,6 +29,8 @@ CATEGORY_BY_TYPE = {
     "140": RESULTS, "150": RESULTS,                 # 四半期報告書・訂正
     "160": RESULTS, "170": RESULTS,                 # 半期報告書・訂正
 }
+# 読み取り方の版。中身の読み方を変えたら数字を上げると、取り込み済みの書類も読み直す
+READING = {HOLDERS: 1, BUYBACKS: 2, EVENTS: 2, RESULTS: 1}
 CORRECTIONS = {"360", "230", "190", "130", "150", "170"}
 
 
@@ -98,15 +101,25 @@ def to_item(doc):
         "period": doc.get("periodEnd"),
         "detail": {},
         "state": "wait" if str(doc.get("csvFlag")) == "1" else "none",
+        "v": READING[category],
     }
-    if category == BUYBACKS:
-        item["state"] = "none"  # 金額は表の中にあり、まだ読み取らない
+    return item
+
+
+def refresh(item):
+    """古い読み方で取り込んだ書類を、読み直しの列に戻す。"""
+    if item.get("v", 1) != READING[item["cat"]]:
+        # 自社株買いは以前、中身を読まずに"none"としていた
+        if item["state"] in ("ok", "error") or item["cat"] == BUYBACKS:
+            item["state"] = "wait"
+            item.pop("tries", None)
+        item["v"] = READING[item["cat"]]
     return item
 
 
 def fill(item, rows):
     """書類の中身から読めた項目をitemに足す。"""
-    reader = {HOLDERS: read_holder, EVENTS: read_event, RESULTS: read_results}[item["cat"]]
+    reader = {HOLDERS: read_holder, BUYBACKS: read_buyback, EVENTS: read_event, RESULTS: read_results}[item["cat"]]
     detail = reader(rows)
     if item["cat"] == HOLDERS:
         item["company"] = detail.pop("company")
@@ -114,10 +127,6 @@ def fill(item, rows):
     item["detail"] = {k: v for k, v in detail.items() if v is not None}
     item["state"] = "ok"
     return item
-
-
-def clean(text):
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text)).strip() if text else None
 
 
 def short_code(code):
@@ -165,35 +174,6 @@ def read_holder(rows):
     }
 
 
-# 臨時報告書の提出理由に出てくる言葉。上から順に、最初に合ったものを使う
-EVENT_KINDS = [
-    ("総会の結果", r"議決権の?行使(の)?結果|決議事項が決議|株主総会において"),
-    ("代表者の交代", r"代表取締役の異動|代表執行役の異動|代表者の異動"),
-    ("主要株主の異動", r"主要株主(である.{0,20})?の異動|主要株主に異動|親会社の異動"),
-    ("監査法人の交代", r"監査公認会計士等の異動"),
-    ("子会社の取得・異動", r"特定子会社の異動|子会社取得|子会社の取得"),
-    ("合併・再編", r"合併|会社分割|株式交換|株式移転|株式交付|事業譲"),
-    ("株式の発行", r"新株予約権|募集|売出し|株式報酬|譲渡制限付株式"),
-    ("業績への影響", r"財政状態.{0,30}経営成績.{0,40}影響|著しい影響"),
-]
-
-# 理由の文で決まらないときに使う、書類に付いている公式の項目名(実データで確認済みのもの)
-EVENT_TAGS = {
-    "ChangesInParentCompaniesOrSpecifiedSubsidiariesTextBlock": "子会社の取得・異動",
-    "DecisionOnAcquisitionOfSubsidiaryTextBlock": "子会社の取得・異動",
-}
-
-
-def read_event(rows):
-    reason = next((clean(r.get("値")) for r in rows
-                   if "ReasonForFiling" in r.get("要素ID", "") or "提出理由" in (r.get("項目名") or "")), None)
-    if reason:
-        reason = re.sub(r"^[\d\s.【】\[\]()]*提出理由[】\]\s]*", "", reason)
-    kind = next((name for name, pattern in EVENT_KINDS if re.search(pattern, reason or "")), None)
-    kind = kind or next((name for tag, name in EVENT_TAGS.items() if _first(rows, tag)), None)
-    return {"kind": kind, "reason": cut(reason, 160)}
-
-
 SALES = ["NetSalesSummaryOfBusinessResults", "RevenueIFRSSummaryOfBusinessResults",
          "RevenuesUSGAAPSummaryOfBusinessResults", "OperatingRevenue1SummaryOfBusinessResults",
          "OrdinaryIncomeSummaryOfBusinessResults", "GrossOperatingRevenueSummaryOfBusinessResults",
@@ -227,7 +207,3 @@ def read_results(rows):
         if any(found.values()):
             return {**found, "basis": basis}
     return {}
-
-
-def cut(text, limit):
-    return text if not text or len(text) <= limit else text[:limit].rstrip() + "…"

@@ -95,6 +95,8 @@ EDINETの書類を4分類(大株主の動き・自社株買い・重要な出来
 
 ```
 disclosure/edinet.py         一覧と中身(CSV)の取得・読み取り。株価は扱わない
+disclosure/extract.py        文章や表から、自社株買いの金額・株数と、出来事の種類・要約を抜き出す。
+                             読み方を変えたら edinet.py の READING を上げる(取り込み済みの書類も読み直す)
 disclosure/build.py          radar/data.json の更新(直近14日分)。--due で更新が必要かを判断
 radar/index.html             画面。手で編集する。data.json を読んで表示するだけ
 radar/data.json              自動生成(手で編集しない)。書き込むのは radar.yml だけ

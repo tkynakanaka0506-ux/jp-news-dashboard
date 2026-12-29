@@ -43,7 +43,7 @@ def update(state, key, now, api=edinet, sleep=time.sleep, limit=DETAILS_PER_RUN)
         keep = KEEP_BUYBACKS if item["cat"] == edinet.BUYBACKS else KEEP_DAYS
         return (item.get("at") or "")[:10] in days[:keep]
 
-    items = {i["id"]: i for i in state.get("items", []) if shown(i)}
+    items = {i["id"]: edinet.refresh(i) for i in state.get("items", []) if shown(i)}
     done = {d for d in state.get("done", []) if d in days}  # 日付が変わってから取り終えた日
     errors = []
 
