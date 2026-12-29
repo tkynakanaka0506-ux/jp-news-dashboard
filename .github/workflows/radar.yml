@@ -37,7 +37,7 @@ jobs:
         env:
           EDINET_API_KEY: ${{ secrets.EDINET_API_KEY }}
         run: |
-          python3 -m disclosure.sample
+          python3 -m disclosure.tmp_raw
           sudo apt-get install -y -qq poppler-utils > /dev/null
           python3 -m disclosure.verify
       - name: 公開
