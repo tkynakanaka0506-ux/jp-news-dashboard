@@ -1,20 +1,80 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T00:00:32+09:00",
- "status": "updated",
- "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
- "last_good_at": "2026-12-31T00:00:32+09:00",
+ "generated_at": "2026-12-31T02:01:41+09:00",
+ "status": "partial",
+ "level": "warn",
+ "status_message": "情報源55件のうち13件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2026-12-31T02:01:41+09:00",
  "consecutive_failures": 0,
- "news_count": 40,
+ "news_count": 39,
  "fetch_health": {
   "total": 55,
-  "failed": 1,
+  "failed": 13,
   "news_total": 36,
-  "news_failed": 0,
+  "news_failed": 12,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
+   {
+    "name": "為替介入 円安 円高",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "関税 貿易摩擦 通商",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中東情勢 原油 イスラエル イラン",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "ウクライナ ロシア 停戦",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "日経平均 急騰 急落",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "自社株買い 増配 TOB 買収",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "経済対策 補正予算 政府",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米国防総省 調達 契約",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "英国政府 産業戦略 投資",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "韓国政府 半導体 支援策",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "大学 研究開発 実用化 技術",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
    {
     "name": "経済産業省",
     "kind": "official",
@@ -24,7 +84,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 11.7,
- "trigger": "schedule",
- "run_number": "1462"
+ "duration_sec": 11.5,
+ "trigger": "workflow_dispatch",
+ "run_number": "1463"
 }
