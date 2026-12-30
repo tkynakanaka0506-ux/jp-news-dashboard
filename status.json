@@ -1,20 +1,50 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T20:13:17+09:00",
+ "generated_at": "2026-12-30T22:31:34+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
- "last_good_at": "2026-12-30T20:13:17+09:00",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち7件は取得できませんでした。",
+ "last_good_at": "2026-12-30T22:31:34+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 1,
+  "failed": 7,
   "news_total": 36,
-  "news_failed": 0,
+  "news_failed": 6,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
+   {
+    "name": "FRB FOMC 利上げ 利下げ",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "関税 貿易摩擦 通商",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "電力需要 データセンター 原発",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "半導体 AI 投資 増産",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "経済産業省 発表",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中国政府 産業政策 輸出管理",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
    {
     "name": "経済産業省",
     "kind": "official",
@@ -24,7 +54,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 9.3,
- "trigger": "schedule",
- "run_number": "1460"
+ "duration_sec": 10.9,
+ "trigger": "workflow_dispatch",
+ "run_number": "1461"
 }
