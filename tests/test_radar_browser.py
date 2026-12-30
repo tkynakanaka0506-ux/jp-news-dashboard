@@ -17,7 +17,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from disclosure import history
+from disclosure import feeds, history
 
 ROOT = Path(__file__).resolve().parent.parent
 CHROME = next((p for p in (shutil.which(n) for n in ("google-chrome", "chromium", "chrome")) if p), None) \
@@ -79,12 +79,14 @@ class ScreenTest(unittest.TestCase):
         assert CHROME, "公開前の検査に必要なChromeが見つかりません"
         cls.temp = tempfile.TemporaryDirectory()
         site = Path(cls.temp.name)
-        shutil.copytree(ROOT / "radar", site / "radar", ignore=shutil.ignore_patterns("data.json", "history"))
+        shutil.copytree(ROOT / "radar", site / "radar", ignore=shutil.ignore_patterns("data.json", "history", "rss"))
         shutil.copy(ROOT / "tests" / "radar_harness.html", site)
         recent, old = samples()
         (site / "archive/2025-11").mkdir(parents=True)
         (site / "archive/2025-11/2025-11-10.jsonl").write_text("".join(json.dumps(i) + "\n" for i in old), encoding="utf-8")
-        history.build(recent, site / "radar/history", site / "archive")
+        collected = history.collect(recent, site / "archive")
+        history.build(recent, site / "radar/history", collected=collected)
+        feeds.build(recent, collected[0], site / "radar/rss")
         (site / "radar/data.json").write_text(json.dumps({"generated_at": "2026-12-25T18:00:00+09:00", "fetched_at": "2026-12-25T18:00:00+09:00",
                                                           "errors": [], "items": recent}), encoding="utf-8")
         cls.site = site

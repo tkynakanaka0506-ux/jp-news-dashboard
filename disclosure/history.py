@@ -73,8 +73,8 @@ def trends(items):
     return sorted(found, key=lambda t: (t["points"][-1][0], t["points"][-1][1]), reverse=True)
 
 
-def build(items, folder=FOLDER, source=archive.FOLDER):
-    """全社分を作り、内容が変わったファイルだけを書く。書いた数を返す。"""
+def collect(items, source=archive.FOLDER):
+    """残した書類と直近の書類を、会社ごとに新しい順で並べる。({証券コード: 書類}, 集め始めた日)"""
     merged = {}
     for path in sorted(Path(source).glob("*/*.jsonl")):
         merged.update(archive.load(path))
@@ -87,10 +87,17 @@ def build(items, folder=FOLDER, source=archive.FOLDER):
     for item in merged.values():
         if CODE.fullmatch(item.get("code") or "") and (item["state"] != "wait" or item["detail"]):
             firms.setdefault(item["code"], []).append({k: v for k, v in item.items() if k not in ("v", "tries")})
+    for rows in firms.values():
+        rows.sort(key=lambda i: (i["at"], i["id"]), reverse=True)
+    return firms, {"since": since, "holders": first.get("holders")}
+
+
+def build(items, folder=FOLDER, source=archive.FOLDER, collected=None):
+    """全社分を作り、内容が変わったファイルだけを書く。書いた数を返す。"""
+    firms, start = collected or collect(items, source)
     written = 0
     for code, rows in firms.items():
-        rows.sort(key=lambda i: (i["at"], i["id"]), reverse=True)
-        text = json.dumps({"code": code, "since": since, "holders": first.get("holders"), "trends": trends(rows), "items": rows},
+        text = json.dumps({"code": code, **start, "trends": trends(rows), "items": rows},
                           ensure_ascii=False, separators=(",", ":")) + "\n"
         path = Path(folder) / f"{code}.json"
         if not path.exists() or path.read_text(encoding="utf-8") != text:

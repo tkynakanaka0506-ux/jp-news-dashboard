@@ -17,10 +17,11 @@ async function run(width){
   const ids=p.$$('[id]').map(e=>e.id);ok(new Set(ids).size===ids.length,`${where}: idが重ならない`);
   ok(!p.$('button button,button a,a button,a a'),`${where}: 押す部品が入れ子でない`);
   ok(p.$$('.row').every(e=>e.getAttribute('aria-controls')===null||p.d.getElementById(e.getAttribute('aria-controls'))),`${where}: 開く先がある`);
-  const cut=p.$$('.hex').filter(e=>seen(e)&&!e.querySelector('select,input')&&!(e.id==='fav'&&width<720)&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent);ok(!cut.length,`${where}: ボタンの文字がはみ出さない ${cut}`)};
+  const cut=p.$$('.hex').filter(e=>seen(e)&&!e.querySelector('select,input')&&!((e.id==='fav'&&width<720)||(e.id==='feed'&&width<1440))&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent);ok(!cut.length,`${where}: ボタンの文字がはみ出さない ${cut}`)};
  let p=await open(width);
  await until(()=>p.$('.item'),'一覧');sound(p,'一覧');
- ok(seen(p.$('main .item'))&&seen(p.$('.dial'))&&seen(p.$('#q'))&&seen(p.$('#fav')),'一覧: 計器・検索・お気に入り・書類が見える');
+ ok(seen(p.$('main .item'))&&seen(p.$('.dial'))&&seen(p.$('#q'))&&seen(p.$('#fav'))&&seen(p.$('#feed')),'一覧: 計器・検索・お気に入り・新着のボタン・書類が見える');
+ ok(!p.$('#feeds').open&&!seen(p.$('#feeds')),'新着: 押すまでガイドは出ない');
  // 行を開く
  const list=p.$$('main>section').find(seen),row=[...list.querySelectorAll('.item')].find(i=>i.querySelector('.who')?.textContent.includes('第一'));
  ok(row,'会社名のリンクがある');row.querySelector('.row').click();await sleep(20);ok(row.classList.contains('open')&&seen(row.querySelector('.link')),'行を押すと詳細が開く');
@@ -49,7 +50,28 @@ async function run(width){
  p=await open(width,'#c/9998');await until(()=>p.$('.docs .empty'),'書類の無い会社');await sleep(150);ok(!p.$('.docs').textContent.includes('読み込めません'),'履歴が無い会社を、失敗と言わない');
  p=await open(width,'#c/9999');await until(()=>p.$('.docs')?.textContent.includes('読み込めませんでした'),'履歴の失敗');ok(true,'履歴を読めないときは、そう言う');
  p=await open(width,'#c/1002');await until(()=>p.$('.docs .flag'),'取り下げ');ok(p.$('.docs').textContent.includes('取り下げ')&&![...p.$$('.docs .item')].find(i=>i.textContent.includes('取り下げ')).querySelector('.big'),'取り下げた書類の数字を出さない');
- p.w.localStorage.clear()}
+ p.w.localStorage.clear();await feeds(width,ok,sound)}
+// 新着の受け取り(RSS): ガイド・コピー・RSSから書類への移動
+async function feeds(width,ok,sound){
+ let p=await open(width);await until(()=>p.$('.item'),'一覧');const box=p.$('#feeds'),url=()=>p.$('#feeds-url').textContent,valid=async()=>{const r=await fetch(url());return r.ok&&new DOMParser().parseFromString(await r.text(),'text/xml').querySelector('rss>channel>title')?.textContent};let copied='';
+ Object.defineProperty(p.w.navigator,'clipboard',{configurable:true,value:{writeText:async t=>{copied=t}}});
+ p.$('#feed').click();ok(box.open&&url().endsWith('/radar/rss/all.xml'),'新着: 全社のURLが出る '+url());ok((await valid())==='全社の新着｜開示レーダー','新着: 全社のRSSを読める');
+ const r=box.getBoundingClientRect(),b=p.$('#feeds-shut').getBoundingClientRect();ok(r.left>=0&&r.right<=width&&r.top>=0&&r.bottom<=800&&b.bottom<=r.bottom&&b.top>0,'新着: ガイドが画面に収まり、閉じるボタンが見える');
+ ok(['RSSリーダー','Slack','Discord','会員登録はいりません'].every(t=>box.textContent.includes(t))&&p.$('#feeds-slack').textContent==='/feed subscribe '+url(),'新着: 使い方が出る');
+ ok([...box.querySelectorAll('.url')].every(e=>e.scrollWidth<=e.clientWidth)&&box.firstElementChild.scrollWidth<=box.firstElementChild.clientWidth,'新着: 長いURLがはみ出さない');
+ for(const o of [...p.$('#feeds-pick').options]){p.$('#feeds-pick').value=o.value;p.$('#feeds-pick').onchange();ok(url().endsWith(`/rss/${o.value}.xml`)&&await valid(),`新着: ${o.text}のRSSを読める`)}
+ ok(p.$('#feeds-pick').options.length===5,'新着: 全社と4分類の5つ');p.$('#feeds-copy').click();await sleep(20);ok(copied===url()&&p.$('#feeds-done').textContent==='コピーしました','新着: URLをコピーできる');sound(p,'新着のガイド');
+ Object.defineProperty(p.w.navigator,'clipboard',{configurable:true,value:undefined});p.d.execCommand=()=>false;p.$('#feeds-copy').click();await sleep(20);ok(p.$('#feeds-done').textContent.includes('コピーできません')&&p.w.getSelection().toString().trim()===url(),'新着: コピーできないときは、そう言ってURLを選んだ状態にする');
+ p.$('#feeds-shut').click();ok(!box.open,'新着: 閉じられる');
+ p=await open(width,'#c/1001');await until(()=>p.$('.trend'),'会社ページ');const f=[...p.$$('.card .link')];ok(f.length===2&&f[0].textContent.includes('お気に入り')&&f[1].textContent==='この会社の新着を受け取る','新着: 会社ページにボタンがある');
+ f[1].click();ok(p.$('#feeds').open&&p.$('#feeds-url').textContent.endsWith('/rss/1001.xml')&&p.$('#feeds-pick').options.length===6,'新着: その会社のURLが出る');const c=new DOMParser().parseFromString(await(await fetch(p.$('#feeds-url').textContent)).text(),'text/xml'),links=[...c.querySelectorAll('item>link')].map(e=>e.textContent);ok(links.length===5,'新着: 会社のRSSに書類がある');
+ // RSSの中のリンクで来ると、その書類が開いて見える。履歴だけにある古い書類(H1)も
+ for(const id of['H3','H1']){const hash=new URL(links.find(l=>l.endsWith('/'+id))).hash;p=await open(width,hash);await until(()=>p.$(`[aria-controls="f-${id}"]`)?.closest('.item.open'),'指定した書類 '+id);await until(()=>p.$('.trend'),'履歴');await sleep(60);
+  const q=p.$(`[aria-controls="f-${id}"]`),z=q.getBoundingClientRect();ok(z.top<800&&z.bottom>0&&p.d.activeElement===q&&p.$$('.docs .item.open').length===1,`新着: リンクで来ると書類が開いて見える(${id})`);sound(p,'書類を指定')}
+ p.w.location.hash='#c/1001/H4';await until(()=>p.$('[aria-controls="f-H4"]').closest('.item.open'),'同じ会社の別の書類');ok(p.d.activeElement===p.$('[aria-controls="f-H4"]'),'新着: 同じ会社の別の書類にも移れる');
+ p.$('.back button').click();await until(()=>seen(p.$('.cockpit')),'一覧へ');p=await open(width,'#c/1001/NOPE');await until(()=>p.$('.trend'),'無い書類');ok(p.$$('.docs .item').length===5&&!p.$('.docs .item.open'),'新着: 無い書類の番号でも、会社ページは出る');
+ p=await open(width,'#c/9998');await until(()=>p.$('.docs .empty'),'書類の無い会社');ok(p.$$('.card .link').length===1,'新着: 書類の無い会社には、RSSのボタンを出さない')}
+
 (async()=>{for(const w of JSON.parse(decodeURIComponent(location.hash.slice(1)))){try{await run(w)}catch(e){out.push([false,`${w}px ${e.message}`])}}
  await fetch('result',{method:'POST',body:JSON.stringify(out)})})()
 </script>

@@ -12,7 +12,7 @@ on:
   schedule:
     - cron: '43 0-8 * * 1-5'  # 平日9:43〜17:43 JST
   pull_request:
-    paths: ['disclosure/**', 'radar/**', 'tests/*radar*', '.github/workflows/radar.yml']
+    paths: ['disclosure/**', 'radar/**', 'tests/*radar*', 'tests/test_feeds.py', '.github/workflows/radar.yml']
 
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
         with:
           ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
       - name: テスト
-        run: python3 -m unittest tests.test_radar
+        run: python3 -m unittest tests.test_radar tests.test_feeds
       # 画面が変わるのはPRのときだけ。1時間ごとの更新では動かさず、ブラウザの不調でデータの更新を止めない
       - name: 画面を本物のChromeで動かすテスト(PRだけ)
         if: github.event_name == 'pull_request'
@@ -57,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add radar/data.json radar/history disclosure/archive
+          git add radar/data.json radar/history radar/rss disclosure/archive
           git diff --cached --quiet && exit 0
           git commit -m "Update disclosure radar"
           # ニュースの更新も同じmainへpushする。触るファイルが違うので、重なったら積み直す
