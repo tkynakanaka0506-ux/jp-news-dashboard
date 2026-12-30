@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T14:31:48+09:00",
+ "generated_at": "2026-12-30T15:02:08+09:00",
  "status": "updated",
  "level": "ok",
  "status_message": "40件のニュースを取得しました。情報源55件のうち3件は取得できませんでした。",
- "last_good_at": "2026-12-30T14:31:48+09:00",
+ "last_good_at": "2026-12-30T15:02:08+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
@@ -16,12 +16,12 @@
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "長期金利 国債利回り",
+    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "データセンター投資 GPU調達 AI インフラ",
+    "name": "大学 研究開発 実用化 技術",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -34,7 +34,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 26.9,
+ "duration_sec": 28.3,
  "trigger": "workflow_dispatch",
- "run_number": "1455"
+ "run_number": "1456"
 }
