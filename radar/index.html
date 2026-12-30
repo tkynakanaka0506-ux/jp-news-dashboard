@@ -632,21 +632,19 @@ function gauges(){
 function svg(cls,parts,t){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-200 -200 400 400');s.setAttribute('class',cls);if(t)s.style.setProperty('--t',t);
  for(const[tag,a]of parts){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);s.append(e)}return s}
 const ring=(r,stroke,width,dash)=>['circle',{r,stroke,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})}];
-// オーラを生きているように動かす。描いた画像(core-aura.webp)のもやを、計器のふちから外へ流し、炎のように伸び縮みさせる。
-// 使えない端末と、動きを減らす設定では、元の画像のまま。もやは細かくないので、小さめに描いて広げ、1秒30回に抑える
+// オーラを生きているように動かす。描いた画像(core-aura.webp)の光を、日食のコロナのように締め、明るい所をゆっくり巡らせる。もやの模様は流さない(湯気に見える)。
+// 使えない端末と、動きを減らす設定では、元の画像のまま。光は細かくないので、小さめに描いて広げ、1秒30回に抑える
 const FLOW=`precision highp float;varying vec2 u;uniform sampler2D s;uniform float t;
 float h(vec3 p){p=fract(p*vec3(.1031,.103,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);vec2 e=vec2(0,1);
  return mix(mix(mix(h(i),h(i+e.yxx),f.x),mix(h(i+e.xyx),h(i+e.yyx),f.x),f.y),mix(mix(h(i+e.xxy),h(i+e.yxy),f.x),mix(h(i+e.xyy),h(i+1.),f.x),f.y),f.z);}
-float w(vec3 p){return n(p)*.6+n(p*2.1+7.)*.27+n(p*4.3+3.)*.13;}
 vec2 turn(vec2 v,float a){return vec2(v.x*cos(a)-v.y*sin(a),v.x*sin(a)+v.y*cos(a));}
 void main(){vec2 p=u-.5;float R=.187,r=length(p),o=max(r-R,0.)/(.5-R);if(r<.17||r>.499){gl_FragColor=vec4(0);return;}
- vec2 d=p/r;vec3 q=vec3(turn(d,t*.05+o*.8)*2.1,o*2.6-t*.34);
- float a=w(q),b=w(q+vec3(5.2,1.3,8.1)),far=smoothstep(0.,.26,o);
- float reach=R+(r-R)/max(.5,1.+1.7*(a-.52));
- vec4 c=texture2D(s,.5+turn(d,t*.025+(b-.5)*1.3*o)*reach);
- float gain=mix(.94+.5*(n(vec3(d*1.4,t*.4))-.5),.22+1.15*smoothstep(.28,.74,w(q*1.7+a*1.5)),far)*(1.+.09*sin(t*.85));
- gl_FragColor=c*gain*(1.-smoothstep(.34,.495,r));}`;
+ vec2 d=p/r;float a=.5+.5*dot(d,turn(vec2(1,0),t*.3)),b=.5+.5*dot(d,turn(vec2(-.6,.8),t*-.17)),lead=a*a*a,low=b*b; // 明るい所が2つ、別々の速さで回る
+ float far=R+(r-R)*(1.5-.42*lead-.12*low-.05*sin(t*.55));vec4 c=vec4(0);
+ for(int k=0;k<10;k++)c+=texture2D(s,.5+turn(d,float(k)*.62832)*far)*.1; // 10方向の平均で、もやの模様を消す
+ float ray=1.+.34*(n(vec3(d*8.,t*.1))-.5)*smoothstep(.02,.2,o);
+ gl_FragColor=c*(.34+.86*lead+.26*low)*ray*(1.+.05*sin(t*.55))*(1.-smoothstep(.36,.495,r));}`;
 function breathe(img){
  if(calm.matches)return;const box=img.parentNode,cv=el('canvas'),gl=cv.getContext('webgl',{alpha:true,antialias:false,depth:false,powerPreference:'low-power'});if(!gl)return;
  const pr=gl.createProgram();for(const[kind,src]of[[gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=p*vec2(.5,-.5)+.5;gl_Position=vec4(p,0,1);}'],[gl.FRAGMENT_SHADER,FLOW]]){const sh=gl.createShader(kind);gl.shaderSource(sh,src);gl.compileShader(sh);gl.attachShader(pr,sh)}
