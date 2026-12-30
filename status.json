@@ -1,22 +1,62 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T13:31:47+09:00",
- "status": "updated",
- "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち2件は取得できませんでした。",
- "last_good_at": "2026-12-30T13:31:47+09:00",
+ "generated_at": "2026-12-30T14:01:43+09:00",
+ "status": "partial",
+ "level": "warn",
+ "status_message": "情報源55件のうち10件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2026-12-30T14:01:43+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 2,
+  "failed": 10,
   "news_total": 36,
-  "news_failed": 1,
+  "news_failed": 9,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "長期金利 国債利回り",
+    "name": "日銀 金融政策 金利",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "為替介入 円安 円高",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "輸出規制 経済安全保障 半導体",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "ウクライナ ロシア 停戦",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "原油価格 OPEC 資源価格",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "エヌビディア 生成AI 決算",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "訪日客 インバウンド 消費",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米エネルギー省 補助金 半導体",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中国政府 産業政策 輸出管理",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -29,7 +69,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 26.7,
+ "duration_sec": 26.6,
  "trigger": "workflow_dispatch",
- "run_number": "1453"
+ "run_number": "1454"
 }
