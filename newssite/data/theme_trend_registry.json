@@ -1053,7 +1053,7 @@
     "media": "2026-09-20",
     "research": "2026-09-20"
    },
-   "occurrences": 647,
+   "occurrences": 648,
    "signals": {
     "multi_source": "2026-09-20"
    }
@@ -2653,7 +2653,7 @@
    "milestones": {
     "government_jp": "2026-10-01"
    },
-   "occurrences": 99
+   "occurrences": 100
   },
   "inbound": {
    "events": [
@@ -4912,7 +4912,7 @@
     "government_jp": "2026-09-20",
     "media": "2026-09-20"
    },
-   "occurrences": 557,
+   "occurrences": 558,
    "signals": {
     "gov_policy": "2026-09-20",
     "gov_source": "2026-09-20",
@@ -5536,7 +5536,7 @@
     "government_jp": "2026-10-24",
     "media": "2026-10-28"
    },
-   "occurrences": 244
+   "occurrences": 245
   },
   "oil_down": {
    "events": [
@@ -6549,7 +6549,7 @@
     "corporate": "2026-10-23",
     "media": "2026-09-20"
    },
-   "occurrences": 428
+   "occurrences": 429
   },
   "rate_cut": {
    "events": [
@@ -8184,7 +8184,7 @@
     "media": "2026-09-24",
     "research": "2026-10-10"
    },
-   "occurrences": 658,
+   "occurrences": 659,
    "signals": {
     "capex": "2026-09-20"
    }
@@ -8321,7 +8321,7 @@
     "government_foreign": "2026-11-17",
     "media": "2026-11-17"
    },
-   "occurrences": 94
+   "occurrences": 95
   },
   "semi_regulation": {
    "events": [
@@ -9711,7 +9711,7 @@
     "media": "2026-10-08",
     "research": "2026-11-13"
    },
-   "occurrences": 420
+   "occurrences": 421
   },
   "shipbuilding_policy": {
    "events": [
@@ -9781,63 +9781,6 @@
   },
   "shipping_rate": {
    "events": [
-    {
-     "actor_types": [
-      "government_jp"
-     ],
-     "date": "2026-09-20",
-     "item_id": "74150d54ca0e",
-     "origin_region": "日本",
-     "regions": [],
-     "signals": [
-      "gov_source"
-     ],
-     "source": "防衛省",
-     "title": "北朝鮮籍船舶の「瀬取り」を含む違法な海上活動に対するオーストラリアによる警戒監視活動について"
-    },
-    {
-     "actor_types": [
-      "government_jp"
-     ],
-     "date": "2026-09-24",
-     "item_id": "1814cbaa27e1",
-     "origin_region": "日本",
-     "regions": [],
-     "signals": [
-      "gov_source"
-     ],
-     "source": "国土交通省(プレスリリース)",
-     "title": "メタノール又はエタノールを燃料とする船舶の安全基準の改訂案に合意〜国際海事機関（IMO）第12回貨物運送小委員会（CCC 12）の開催結果概要〜"
-    },
-    {
-     "actor_types": [
-      "government_jp"
-     ],
-     "date": "2026-09-24",
-     "item_id": "658ae6428016",
-     "origin_region": "日本",
-     "regions": [],
-     "signals": [
-      "gov_policy",
-      "gov_source"
-     ],
-     "source": "国土交通省(プレスリリース)",
-     "title": "第15回「繋離船作業に係る安全問題検討会」の開催〜船舶の更なる安全な離接岸の実現に向けて〜"
-    },
-    {
-     "actor_types": [
-      "government_jp"
-     ],
-     "date": "2026-09-29",
-     "item_id": "f738ba8207d0",
-     "origin_region": "日本",
-     "regions": [],
-     "signals": [
-      "gov_source"
-     ],
-     "source": "国土交通省(プレスリリース)",
-     "title": "内航船舶輸送統計月報の概要（令和8年6月分）"
-    },
     {
      "actor_types": [
       "government_jp"
@@ -9922,13 +9865,32 @@
      ],
      "source": "国土交通省(プレスリリース)",
      "title": "内航船舶輸送統計月報の概要（令和8年8月分）"
+    },
+    {
+     "actor_types": [
+      "government_foreign"
+     ],
+     "date": "2026-12-30",
+     "item_id": "c3821fbd6a77",
+     "origin_region": "米国",
+     "regions": [
+      "中国",
+      "台湾",
+      "米国"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "読売新聞",
+     "title": "中国軍事演習に揚陸機能のある新たな船舶、台湾上陸能力向上の可能性…米国防総省が警戒"
     }
    ],
    "first_seen": "2026-09-20",
    "milestones": {
+    "government_foreign": "2026-12-30",
     "government_jp": "2026-09-20"
    },
-   "occurrences": 55
+   "occurrences": 56
   },
   "space": {
    "events": [
@@ -12078,6 +12040,39 @@
      ],
      "source": "時事ドットコム",
      "title": "台湾統一は「望む時期に追求」 中国報告書で分析―米国防総省"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-30",
+     "item_id": "b04cf9604ebc",
+     "origin_region": null,
+     "regions": [
+      "台湾",
+      "日本"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "Yahoo!ニュース",
+     "title": "米軍がキューバ電撃空爆の波紋 米中にまさかの密約はあるのか 揺らぐ台湾・日本の安全保障（ブラジル日報）"
+    },
+    {
+     "actor_types": [
+      "government_foreign"
+     ],
+     "date": "2026-12-30",
+     "item_id": "c3821fbd6a77",
+     "origin_region": "米国",
+     "regions": [
+      "中国",
+      "台湾",
+      "米国"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "読売新聞",
+     "title": "中国軍事演習に揚陸機能のある新たな船舶、台湾上陸能力向上の可能性…米国防総省が警戒"
     }
    ],
    "first_seen": "2026-09-20",
@@ -12089,7 +12084,7 @@
     "media": "2026-09-26",
     "research": "2026-09-27"
    },
-   "occurrences": 525,
+   "occurrences": 526,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -17031,6 +17026,30 @@
      ],
      "source": "日本経済新聞",
      "title": "ロシア、年末停戦前に攻撃激化 キーウに弾道ミサイル"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-30",
+     "item_id": "f03c109cb728",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "Yahoo!ニュース",
+     "title": "ロシア軍 ウクライナ首都・キーウなど攻撃 年末年始の停戦入り前に攻勢（TBS NEWS DIG Powered by JNN）"
+    },
+    {
+     "actor_types": [],
+     "date": "2026-12-30",
+     "item_id": "d3710cc16f95",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "日テレNEWS NNN",
+     "title": "年末年始の停戦前に“ロシアがさらなる大規模攻撃を準備”ゼレンスキー大統領が警戒呼びかけ（2026年12月29日掲載）"
     }
    ],
    "first_seen": "2026-09-20",
@@ -17040,7 +17059,7 @@
     "international_org": "2026-09-24",
     "media": "2026-09-24"
    },
-   "occurrences": 587,
+   "occurrences": 588,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -21733,7 +21752,7 @@
     "government_foreign": "2026-12-11",
     "media": "2026-09-23"
    },
-   "occurrences": 641,
+   "occurrences": 642,
    "signals": {}
   },
   "yen_strong": {
@@ -22433,7 +22452,7 @@
     "media": "2026-09-24",
     "research": "2026-12-22"
    },
-   "occurrences": 492,
+   "occurrences": 493,
    "signals": {}
   }
  }
