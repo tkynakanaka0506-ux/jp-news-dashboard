@@ -8,6 +8,7 @@
 <title>開示レーダー（テスト公開）</title>
 <meta name="description" content="上場会社や大株主が国に出した書類を、4つに分けて一覧にするサイト">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23061120'/><path d='M16 16 27 9A13 13 0 0 0 16 3z' fill='%2338d9ff'/><circle cx='16' cy='16' r='9' fill='none' stroke='%2338d9ff' stroke-width='2'/></svg>">
+<link rel="alternate" type="application/rss+xml" title="開示レーダー：全社の新着" href="rss/all.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Rajdhani:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -89,9 +90,9 @@ body:has(.status[data-s=bad]) .strip i{display:none}.strip i{font-style:normal;c
 @keyframes trace{from{stroke-dasharray:0 100}to{stroke-dasharray:100 0}}
 @keyframes open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes lift{from{clip-path:inset(0 0 100%);transform:translateY(38%)}to{clip-path:inset(0 0 -10%);transform:none}}
 .lead{margin-top:8px;font-size:14px;letter-spacing:.01em;color:#e4f0fa}
-.tools{flex:0 1 590px;display:flex;gap:10px}.search{flex:1 1 auto}
+.tools{flex:0 1 750px;display:flex;gap:10px}.search{flex:1 1 auto}
 .fav{flex:none;padding:0 26px;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}.fav b{margin-left:6px;font:600 19px/1 var(--num)}
-.fav .st{margin:0 7px 3px 0}
+.fav .st{margin:0 7px 3px 0}.st.rss{stroke-width:2.6;stroke-linecap:square}
 .search label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .search input{width:100%;height:100%;border:0;border-radius:0;outline-offset:-6px;padding:0 30px;font-size:16px;background:none}
 .search input::placeholder{color:#b6c9d8}
@@ -248,14 +249,25 @@ td+td{font-size:16px;color:var(--dim);width:7.4em}
 .ends{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--dim)}
 .docs .head{padding-top:36px}.docs .head p{margin-top:8px}.docs>div:last-child{padding-bottom:18px}
 .empty{padding:22px 16px 26px;color:var(--dim)}
+/* 新着の受け取り方。RSSのURLと、登録のしかた */
+.feed{width:min(600px,calc(100vw - 20px));max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;color:inherit}
+.feed[data-augmented-ui]{--aug-inlay-bg:linear-gradient(#0c2f42,#050e18 240px)}.feed::backdrop{background:rgba(1,5,10,.86)}
+.feed>div{max-height:calc(100dvh - 104px);overflow:auto;overscroll-behavior:contain;padding:36px 22px 14px}
+.feed h2{outline:0}.feed p{font-size:15px;line-height:1.65}.feed .dim{font-size:14px;color:var(--dim)}.feed>div>p{margin-top:10px}
+.feed ol{list-style:none;margin:0;padding:0}.feed li{margin-top:18px}.feed h3{margin:0;font-size:16px;font-weight:700;color:var(--hot)}
+.feed .pick{grid-template-columns:1fr;margin:8px 0 6px}.feed .pick select{font-size:16px}
+.url{display:block;margin-top:8px;padding:9px 12px;background:var(--band);font:500 17px/1.4 var(--num);color:#fff;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.feed dl{margin:6px 0 0}.feed dt{margin-top:10px;font-weight:700}.feed dd{margin:0;font-size:15px;line-height:1.65}
+.feed .link+.dim{min-height:1.65em;margin-top:6px;text-align:center}.feed li:last-child{margin-top:2px}.feed .shut{width:calc(100% - 44px);margin:12px 22px 24px}
 footer{max-width:1640px;margin:auto;padding:0 max(16px,2vw) 50px;color:var(--dim);font-size:14px}
 footer p{margin:0 0 6px;max-width:75ch}
 nav{display:none}
 @media(max-width:1240px){.cockpit{grid-template-columns:minmax(0,1fr) 350px minmax(0,1fr);column-gap:36px}main{grid-template-columns:repeat(2,minmax(0,1fr))}.gname{font-size:17px}.gname .hex{padding:0 21px}.gname b{font-size:70px}.gname small{display:none}.stat{grid-template-columns:8em minmax(0,1fr) 2.4em;gap:8px}}
 @media(max-width:959px){.cockpit{grid-template:"core core" auto "a c" auto "d b" auto/1fr 1fr;gap:22px 36px}.lines{display:none}.gauge{min-height:0;align-self:start}.gname{border-bottom:1px solid var(--edge)}}
+@media(min-width:1101px) and (max-width:1439px){.tools{flex-basis:590px}#feed span{position:absolute;clip-path:inset(50%)}#feed{padding:0 19px}#feed .st{margin-right:0}}
 @media(min-width:960px) and (max-width:1120px){.title{--s:calc(var(--w)*.148)}.gauge[data-augmented-ui]{padding:18px 14px 10px}.gname b{font-size:46px}.gname{font-size:15px;letter-spacing:.02em}.gname .hex{padding:0 18px}}
 @media(max-width:719px){
- header{padding:14px 14px 10px;gap:8px}.title{--w:min(84vw,330px);--h:56.3px;--s:calc(var(--w)*.126)}.scope{width:calc(var(--s)*1.35);stroke-width:1.1}.strip{letter-spacing:.13em}.lead{display:none}.tools{flex-basis:100%;gap:8px}.fav{padding:0 20px}.fav span{position:absolute;clip-path:inset(50%)}.fav .st{margin-right:0}
+ header{padding:14px 14px 10px;gap:8px}.title{--w:min(84vw,330px);--h:56.3px;--s:calc(var(--w)*.126)}.scope{width:calc(var(--s)*1.35);stroke-width:1.1}.strip{letter-spacing:.13em}.lead{display:none}.tools{flex-basis:100%;gap:8px}.fav{padding:0 20px}.fav span{position:absolute;clip-path:inset(50%)}.fav .st{margin-right:0}#feed{padding:0 19px}
  .notice{margin:0 14px 10px}
  /* スマホ: 左にレーダー、右に4分類の件数。分類の切り替えは親指の届く下側 */
  .cockpit{margin:0 14px;padding:0;grid-template:"core a" auto "core c" auto "core d" auto "core b" auto/158px minmax(0,1fr);gap:0 16px}
@@ -292,7 +304,7 @@ nav{display:none}
     <path pathLength="100" d="M20 3H44L61 20V29"/><path pathLength="100" d="M61 44L44 61H29"/><path pathLength="100" d="M14 55L3 44V20L9 14"/>
     <circle pathLength="100" cx="32" cy="32" r="15"/><path class="hot" pathLength="100" d="M32 32L50.4 13.6"/><path pathLength="100" d="M32 0V12M32 52V64M0 32H12M52 32H64M28 32H36M32 28V36"/><rect x="42" y="18" width="4" height="4"/></svg>
    <div class="lock"><div class="over" aria-hidden="true"><span class="sys">SYS-04 / JP-FSA</span><i class="ln a"></i></div><h1><span class="kj">開示</span><span class="kn">レーダー</span></h1><div class="under" aria-hidden="true"><span class="strip">EDINET DISCLOSURE RADAR <i>// LIVE</i></span><i class="ln c"></i></div><i class="ln b"></i><i class="ln v"></i><i class="ln d"></i></div></div><p class="lead">会社や大株主が国に出した書類を、4つに分けて新しい順に並べています。</p></div>
-  <div class="tools"><button class="hex fav" id="fav" type="button" aria-pressed="false"><span>お気に入り</span><b>0</b></button><div class="search hex"><label for="q">会社名・コード・株主名で探す</label><input id="q" type="search" autocomplete="off" placeholder="会社名・コード・株主名で探す"></div></div>
+  <div class="tools"><button class="hex fav" id="fav" type="button" aria-pressed="false"><span>お気に入り</span><b>0</b></button><button class="hex fav" id="feed" type="button" aria-haspopup="dialog"><span>新着を受け取る</span></button><div class="search hex"><label for="q">会社名・コード・株主名で探す</label><input id="q" type="search" autocomplete="off" placeholder="会社名・コード・株主名で探す"></div></div>
 </header>
 <p class="notice" id="notice" role="status" hidden></p>
 <div class="cockpit rest" id="cockpit">
@@ -305,6 +317,19 @@ nav{display:none}
 <nav id="tabs" aria-label="分類"></nav>
 <main id="main"><div class="favs" id="favs" hidden></div></main>
 <div class="firm" id="firm"></div>
+<dialog class="list feed" id="feeds" aria-labelledby="feeds-title"><div>
+  <h2 class="mark" id="feeds-title" tabindex="-1" autofocus><span>新着を受け取る</span></h2>
+  <p>新しい書類が出ると、いつも使っているアプリに届きます（RSSというしくみ）。会員登録はいりません。</p>
+  <ol>
+    <li><h3>受け取る内容を選ぶ</h3><div class="pick"><span class="hex"><select id="feeds-pick" aria-label="受け取る内容"></select></span></div><p class="dim" id="feeds-note"></p></li>
+    <li><h3>このURLをコピーする</h3><code class="url" id="feeds-url"></code><button class="link hex" id="feeds-copy" type="button">URLをコピー</button><p class="dim" id="feeds-done" role="status"></p></li>
+    <li><h3>受け取りたいアプリに登録する</h3><dl>
+      <dt>RSSリーダー（Feedly、Inoreaderなど）</dt><dd>「フィードを追加」などの欄に、URLを貼り付けます。はじめての方はこちらが簡単です。</dd>
+      <dt>Slack</dt><dd>Slackに「RSS」アプリを追加し、受け取りたいチャンネルで次の1行を送ります。<code class="url" id="feeds-slack"></code></dd>
+      <dt>Discord</dt><dd>MonitoRSSなど、RSSに対応したボットをサーバーに追加し、そのボットにURLを登録します。</dd></dl></li>
+  </ol>
+  <p class="dim">平日の日中に、約1時間おきに更新しています。届くまでの時間は、使うアプリによって変わります。</p>
+</div><button class="link hex shut" id="feeds-shut" type="button">閉じる</button></dialog>
 <footer>
   <p>出典：<a href="https://disclosure2.edinet-fsa.go.jp/">EDINET閲覧（提出）サイト</a>（金融庁）。同サイトの書類の情報をもとに、開示レーダーが抜き出し・分類・計算をして作成しています。国や金融庁が作成したものではありません。</p>
   <p>テスト公開中です。自動で読み取っているため、誤りや抜けがあります。必ずリンク先の書類を確かめてください。投資の判断をすすめるものではありません。</p>
@@ -484,6 +509,21 @@ function strip(){const box=$('favs');box.hidden=!favOnly;if(!favOnly)return;
  box.replaceChildren(el('p','',favs.size?'お気に入りの会社だけを表示しています。登録はこのブラウザの中にだけ保存されます。':'まだ登録がありません。会社名の左にある星を押すと登録できます。'));
  for(const[code,name]of favs){const a=el('a','chip hex');a.href='#c/'+code;a.append(el('span','',name),el('b','',data.items.filter(i=>i.code===code).length));box.append(a)}}
 $('fav').prepend(mark());
+
+// 新着の受け取り(RSS)。URLは今開いている場所から作るので、サイトの場所が変わっても直さなくてよい
+const wave=()=>{const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','st rss');s.setAttribute('aria-hidden','true');p.setAttribute('d','M5 19h.1M5 12a7 7 0 0 1 7 7M5 5a14 14 0 0 1 14 14');s.append(p);return s};
+function feeds(code,name){
+ const pick=$('feeds-pick');pick.replaceChildren(...(code?[new Option(name,code)]:[]),new Option('全社の新着','all'),...CATS.map(([c,label])=>new Option(`${label}（全社）`,c)));
+ pick.onchange=()=>{
+  const v=pick.value,url=new URL(`rss/${v}.xml`,location.href).href,days={};for(const i of data?.items||[])if(v==='all'||i.cat===v){const d=i.at.slice(0,10);days[d]=(days[d]||0)+1}
+  $('feeds-url').textContent=url;$('feeds-slack').textContent='/feed subscribe '+url;$('feeds-done').textContent='';
+  $('feeds-note').textContent=v===code?'この会社の4分類の書類が、すべて届きます。':`多い日は、1日に${Math.max(0,...Object.values(days))}件ほど届きます。`};
+ pick.onchange();$('feeds').showModal();$('feeds').firstElementChild.scrollTop=0}
+$('feed').prepend(wave());$('feed').onclick=()=>feeds();$('feeds').dataset.augmentedUi='tl-clip tr-clip-x br-clip bl-clip b-clip-x both';
+$('feeds-shut').onclick=()=>$('feeds').close();$('feeds').onclick=e=>{if(e.target===$('feeds'))$('feeds').close()};
+$('feeds-copy').onclick=async()=>{let ok=true;
+ try{await navigator.clipboard.writeText($('feeds-url').textContent)}catch{getSelection().selectAllChildren($('feeds-url'));try{ok=document.execCommand('copy')}catch{ok=false}}
+ $('feeds-done').textContent=ok?'コピーしました':'コピーできませんでした。URLを長押しして写してください。'};
 $('fav').onclick=()=>{if(!data)return;const back=!!firm;favOnly=back||!favOnly;if(back)leave();shown={};liked();strip();draw(null,true);if(favOnly){const y=$('main').getBoundingClientRect().top;scrollBy({top:y-12,behavior:calm.matches||back?'auto':'smooth'})}};
 addEventListener('storage',e=>{if(e.key==='radar.favs'){favs=readFavs();liked()}});
 
@@ -495,7 +535,7 @@ async function recall(){
  if(past.code!==code)past={code,state:'load'};
  let next;try{const r=await fetch(`history/${code}.json?t=${encodeURIComponent(stamp)}`);if(r.status===404)next={state:'none'};else if(r.ok)next={state:'ok',...await r.json()};else throw new Error(r.status)}catch{next={...past,state:'error'}}
  if(firm!==code)return;
- past={...next,code,stamp};tidy(past.items||[]);company()}
+ past={...next,code,stamp};tidy(past.items||[]);company();point()}
 const tidy=items=>{for(const i of items)if(i.fix?.gone)i.detail={}}; // 取り下げた書類の数字は、有効な数字に見えるので出さない
 const file=()=>[...new Map([...(past.code===firm&&past.items||[]),...data.items.filter(i=>i.code===firm)].map(i=>[i.id,i])).values()].sort((a,b)=>a.at<b.at?1:a.at>b.at?-1:a.id<b.id?1:-1);
 // 比率の推移。横は比率が変わった日、縦はその株主の最小〜最大。点線は、最初の報告に書かれた「前回」(日付は分からない)
@@ -526,7 +566,8 @@ function company(){
  code.append(el('small','','証券コード'));head.classList.add('in');head.append(h,code);
  for(const[c,label]of CATS){const n=all.filter(i=>i.cat===c).length,s=el('button','stat');s.type='button';s.disabled=!n;s.setAttribute('aria-pressed',only===c);s.append(el('span','',label),seg(all.length?n/all.length*100:0),el('b','',n));
   s.setAttribute('aria-label',`${label}だけを表示、${n}件`);s.onclick=()=>{only=only===c?null:c;company();$('firm').querySelectorAll('.stat')[CATS.findIndex(x=>x[0]===c)].focus({preventScroll:true})};head.append(s)}
- fav.type='button';fav.setAttribute('aria-pressed',on);fav.append(mark(),on?'お気に入りから外す':'お気に入りに登録');fav.onclick=()=>{like(firm,name);$('firm').querySelector('.card .link').focus({preventScroll:true})};head.append(fav);card.append(head);
+ fav.type='button';fav.setAttribute('aria-pressed',on);fav.append(mark(),on?'お気に入りから外す':'お気に入りに登録');fav.onclick=()=>{like(firm,name);$('firm').querySelector('.card .link').focus({preventScroll:true})};head.append(fav);
+ if(all.some(i=>i.state!=='wait')){const f=el('button','link hex');f.type='button';f.setAttribute('aria-haspopup','dialog');f.append(wave(),'この会社の新着を受け取る');f.onclick=()=>feeds(firm,name);head.append(f)}card.append(head);
  const docs=el('section','list docs'),top=el('div','head in'),t=el('h2','mark'),list=el('div'),year=new Date().getFullYear()+'',max=shown.firm||FIRST*2,hit=all.filter(i=>!only||i.cat===only);t.append(el('span','','提出された書類'));
  top.append(t,el('p','',only?`${CATS.find(c=>c[0]===only)[1]}の${hit.length}件を表示`:past.state==='ok'&&past.since?`${past.holders<past.since?`大株主の動きは${date(past.holders)}、ほかは`:''}${date(past.since)}から集めた書類、${all.length}件`:`直近2週間に出た書類（自社株買いは5週間）、${all.length}件`));
  if(past.state==='error')top.append(el('p','','これまでの書類を読み込めませんでした。少し待ってから開き直してください。'));
@@ -541,14 +582,20 @@ function company(){
  $('firm').replaceChildren(back,side,docs)}
 // 一覧へ戻るときは、元の位置に戻す
 function leave(){history.replaceState(null,'','#'+(document.querySelector('main>section.on')?.id||'holders'));route()}
+// RSSから書類を指定して来たとき(#c/証券コード/書類番号)は、その書類を開いて見せる。古い書類は、履歴を読み終えてから見つかる
+let want=null;
+function point(){
+ if(!want||!firm)return;const at=file().findIndex(i=>i.id===want);
+ if(at>=0){opened.add(want);only=null;shown.firm=Math.max(shown.firm||FIRST*2,at+1);company();const r=$('firm').querySelector(`[aria-controls="f-${want}"]`);r.closest('.item').scrollIntoView({block:'center'});r.focus({preventScroll:true})}
+ if(past.code===firm&&past.state!=='load')want=null} // 履歴を読むと描き直すので、読み終えるまでは覚えておく
 function route(){
- const m=location.hash.match(/^#c\/([0-9A-Z]{4})$/),was=firm;firm=m?m[1]:null;if(firm===was)return;
+ const m=location.hash.match(/^#c\/([0-9A-Z]{4})(?:\/([0-9A-Z]+))?$/),was=firm;firm=m?m[1]:null;want=m?.[2]||null;$('feeds').close();if(firm===was){if(data)point();return}
  if(firm&&!was)left=scrollY;only=null;delete shown.firm;delete shown.trend;
  document.body.classList.toggle('at-firm',!!firm);
- if(firm){if(data){company();recall();rise([...$('firm').children].slice(1));grow($('firm'),60)}scrollTo(0,0);$('firm').querySelector('h2')?.focus({preventScroll:true})}
+ if(firm){if(data){company();recall();rise([...$('firm').children].slice(1));grow($('firm'),60)}scrollTo(0,0);$('firm').querySelector('h2')?.focus({preventScroll:true});if(data)point()}
  else{$('firm').replaceChildren();document.title=TITLE;if(data)draw();if(CATS.some(c=>'#'+c[0]===location.hash))tab(location.hash.slice(1));scrollTo(0,left)}}
 const TITLE=document.title;
-addEventListener('hashchange',()=>{if(location.hash.startsWith('#c/')&&!history.state)history.replaceState({inside:true},'');route()});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#c/')&&!history.state&&!firm)history.replaceState({inside:true},'');route()});
 // 棒は0から伸ばす
 function grow(box,wait){if(calm.matches)return;box.classList.add('pre');void box.offsetWidth;setTimeout(()=>box.classList.remove('pre'),wait)}
 function tab(c,move){for(const[k]of CATS){$(k).classList.toggle('on',k===c);$('tab-'+k).setAttribute('aria-pressed',k===c)}if(move&&data){rise([...$(c+'-list').children]);grow($(c+'-list'),60)}}
@@ -662,11 +709,11 @@ async function load(){
   const r=await fetch('data.json?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
   const next=await r.json();if(data&&data.generated_at===next.generated_at)return;
   data=next;tidy(data.items);
-  notice(data.errors.length?`一部の情報を取得できませんでした（${data.errors.length}か所）。表示されていない書類があるかもしれません。`:'');kinds();status();gauges();core();draw();liked();if(firm)recall();
+  notice(data.errors.length?`一部の情報を取得できませんでした（${data.errors.length}か所）。表示されていない書類があるかもしれません。`:'');kinds();status();gauges();core();draw();liked();if(firm){recall();point()}
   if(first){rise([...document.querySelectorAll('main>section')]);first=false}
  }catch(e){notice('データを読み込めませんでした。少し待ってから開き直してください。');status();if(!data)$('stamp').textContent='最終取得 不明'}}
 $('q').addEventListener('input',()=>{if(firm){left=0;leave()}shown={};draw()});
-const hint=()=>$('q').placeholder=phone.matches?'会社名・コード・株主名':'会社名・コード・株主名で探す';hint();phone.addEventListener('change',hint);
+const hint=()=>$('q').placeholder=phone.matches?'会社・株主名':'会社名・コード・株主名で探す';hint();phone.addEventListener('change',hint);
 liked();route();load();setInterval(()=>{load();if(data)status()},6e5);
 </script>
 </body>

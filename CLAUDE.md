@@ -104,6 +104,9 @@ disclosure/archive.py        取り込んだ書類を、消さずに disclosure/
 disclosure/history.py        会社ごとの履歴 radar/history/証券コード.json を作る(会社別ページが読む)。archiveと直近の書類から、いつでも作り直せる。
                              大株主の比率は提出日ではなく比率が変わった日(detail.on)で並べ、株主は名前でなく番号(by)で追う。
                              訂正(fix.id)は元の値と置き換え、取り下げは除く
+disclosure/feeds.py          新着のRSS radar/rss/ を作る(会社別=証券コード.xml、全社=all.xml、4分類)。届いたRSSは後から直せないので、
+                             読めていない書類(wait)は入れない。guidは書類番号のまま変えない(変えると全員に二重に届く)。
+                             作った時刻は書かない(毎時間すべてのファイルが変わるため)
 disclosure/backfill.py       過去1年分の大株主の書類をarchiveに足す(backfill.yml。手動で起動)。止まっても、もう一度動かせば続きから。
                              進み具合は archive/backfill.json。radar/には書かない(1時間ごとの更新とぶつからないため)
 disclosure/watch.py          平日の更新時間に3時間続けて届かないとき、timer.ymlがIssueを1件だけ作ってメールで知らせる
@@ -116,18 +119,18 @@ radar/index.html             画面(計器盤の見た目)。手で編集する�
                              ②六角の板(.hex)=左右を45度に落とし、光るのは左右の<>だけ。押せるもの。角丸の箱は使わない
                              一覧と上の数字のパネルの枠だけは augmented-ui(同梱。利用者の了承済み。ほかの部品は増やさない)
                              数え上げるのは件数だけ。会社名・金額・要約は出たあと動かさない
-                             会社別の画面は同じファイルの中(#c/証券コード)。お気に入りはブラウザの中(localStorage)だけに保存し、外へ送らない
+                             会社別の画面は同じファイルの中(#c/証券コード。RSSからは #c/証券コード/書類番号 で来て、その書類を開く。この形は変えない)。お気に入りはブラウザの中(localStorage)だけに保存し、外へ送らない
                              スマホ用の指定で section や .stat を丸ごと隠さない(会社別の画面まで消える)。main> や .gauge を付けて範囲を絞る
 radar/core*.webp             中央の計器・オーラの絵。design/radar_*.py で描いたもの(作り方は design/README.md)
                              オーラはCSSのぼかしで作らない(作り物に見える)。光の計算で描いた画像を使う
                              書体は 和文=Zen Kaku Gothic New、数字=Rajdhani、英字の札=Orbitron。太さは700まで(700は題名・見出し・会社名だけ)
                              題名は1つのロゴ塊(.title: 照準のSVG・技術ラベル・IBM Plex Sans JP 700の文字・ティールの帯・途切れた線と四角)。
                              文字をぼかして光らせない・囲わない・虹色にしない・動くのは開いたとき約0.6秒だけ。高さは固定(下の配置を動かさない)
-radar/data.json, radar/history/  自動生成(手で編集しない)。書き込むのは radar.yml だけ
+radar/data.json, radar/history/, radar/rss/  自動生成(手で編集しない)。書き込むのは radar.yml だけ
 .github/workflows/radar.yml  取得と公開。timer.yml の radar ジョブが平日の日中、約1時間おきに起動する
 ```
 
-テストは`tests/test_radar.py`・`tests/test_backfill.py`と、画面を本物のChromeで動かす`tests/test_radar_browser.py`(操作の中身は`tests/radar_harness.html`)。
+テストは`tests/test_radar.py`・`tests/test_feeds.py`・`tests/test_backfill.py`と、画面を本物のChromeで動かす`tests/test_radar_browser.py`(操作の中身は`tests/radar_harness.html`)。
 画面(`radar/index.html`)に機能を足したり不具合を直したりしたら、必ず`radar_harness.html`に操作の確認を足す(文字の一致だけで済ませない)。
 前回読めた項目が1割を超えて消えると`build.py`の`losses`が公開を止める。わざと変えたときだけ、radar.ymlを手動で`accept`を付けて動かす。
 出典(EDINET)と加工した旨の表記を消さない。

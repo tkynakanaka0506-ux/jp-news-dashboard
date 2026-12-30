@@ -402,7 +402,7 @@ class PublishTest(unittest.TestCase):
     def test_company_page_opens_by_url_and_returns_to_the_same_place(self):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
         # 会社ページの目印(#c/コード)が、分類の目印(#holders など)とぶつからない
-        self.assertIn("location.hash.match(/^#c\\/([0-9A-Z]{4})$/)", page)
+        self.assertIn("location.hash.match(/^#c\\/([0-9A-Z]{4})(?:\\/([0-9A-Z]+))?$/)", page)
         route = page[page.index("function route()"):page.index("const TITLE=")]
         for part in ("left=scrollY", "scrollTo(0,left)", "document.title=TITLE"):
             self.assertIn(part, route)
@@ -419,10 +419,11 @@ class PublishTest(unittest.TestCase):
 
     def test_favorites_stay_in_this_browser(self):
         page = (ROOT / "radar/index.html").read_text(encoding="utf-8")
-        part = page[page.index("// お気に入り: "):page.index("// 会社別の画面")]
+        part = page[page.index("// お気に入り: "):page.index("// 新着の受け取り(RSS)")]
         self.assertEqual(part.count("try{"), 2)  # 保存できない設定でも、画面は止めない
         self.assertNotRegex(part, r"fetch\(|sendBeacon|XMLHttp")
         self.assertEqual(len(re.findall(r"\bfetch\(", page)), 2)  # 通信はデータと会社別の履歴の読み込みだけ
+        self.assertIn('href="rss/all.xml"', page)  # RSSリーダーがサイトのURLだけで見つけられるようにする
         # お気に入りだけを見ているとき、最初から選ばれている「総会の結果を除く」で隠さない
         self.assertIn("(q||favOnly)&&c==='events'", page)
         self.assertIn("登録はこのブラウザの中にだけ保存されます", part)
@@ -433,7 +434,7 @@ class PublishTest(unittest.TestCase):
         publish = yml[yml.index("- name: 公開"):]
         self.assertIn("github.event_name != 'pull_request'", publish)
         self.assertNotIn("group: update-dashboard", yml)  # ニュースの更新の順番待ちに入り込まない
-        self.assertTrue(re.search(r"git add radar/data\.json radar/history disclosure/archive\n", publish))
+        self.assertTrue(re.search(r"git add radar/data\.json radar/history radar/rss disclosure/archive\n", publish))
 
 
 class EventReadingTest(unittest.TestCase):

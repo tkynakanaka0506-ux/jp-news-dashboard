@@ -11,7 +11,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from disclosure import archive, edinet, history
+from disclosure import archive, edinet, feeds, history
 from newssite import statefile
 
 JST = timezone(timedelta(hours=9))
@@ -155,7 +155,10 @@ def main():
             print(f"::error::公開を止めました。{text}", file=sys.stderr)
         return 1
     statefile.save_json(DATA_FILE, result, separators=(",", ":"))
-    print(f"[radar] 蓄積: {archive.save(result['items'], result['done'])}日分を保存、会社別の履歴: {history.build(result['items'])}社分を更新")
+    saved = archive.save(result["items"], result["done"])
+    collected = history.collect(result["items"])
+    print(f"[radar] 蓄積: {saved}日分を保存、会社別の履歴: {history.build(result['items'], collected=collected)}社分を更新、"
+          f"RSS: {feeds.build(result['items'], collected[0])}本を更新")
     for e in result["errors"]:
         print(f"::warning::{e}")
     for cat in (edinet.HOLDERS, edinet.BUYBACKS, edinet.EVENTS, edinet.RESULTS):
