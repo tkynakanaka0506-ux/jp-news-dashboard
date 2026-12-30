@@ -358,6 +358,10 @@ class PublishTest(unittest.TestCase):
         self.assertIn("body:has(.status[data-s=bad]) .strip i{display:none}", lockup)
         # オーラは文字より後ろ(前に出すと会社の件数や更新時刻の色が濁る)
         self.assertRegex(page, r"\.dial \.aura\{z-index:-1;")
+        # オーラの明るい所を、一定の速さで回さない(「回ってるだけ」と言われた)
+        flow = page[page.index("const FLOW="):page.index("function breathe(")]
+        self.assertIn("float glow(vec2 d,float k)", flow)
+        self.assertNotRegex(flow, r"turn\([^;]*\bt\s*[*)]")
         # 太すぎる文字を使わない(素人っぽく見える)
         self.assertLessEqual(max(map(int, re.findall(r"font(?:-weight)?:(\d00)\b", page))), 700)
         for name in ("holders", "buybacks", "events", "results"):
