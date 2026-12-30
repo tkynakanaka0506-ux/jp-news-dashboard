@@ -1,20 +1,45 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T12:28:23+09:00",
+ "generated_at": "2026-12-30T13:01:55+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち1件は取得できませんでした。",
- "last_good_at": "2026-12-30T12:28:23+09:00",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち6件は取得できませんでした。",
+ "last_good_at": "2026-12-30T13:01:55+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 1,
+  "failed": 6,
   "news_total": 36,
-  "news_failed": 0,
+  "news_failed": 5,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
+   {
+    "name": "長期金利 国債利回り",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "円相場 為替 ドル円",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中東情勢 原油 イスラエル イラン",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "日本株 東証 株式市場",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米国防総省 調達 契約",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
    {
     "name": "経済産業省",
     "kind": "official",
@@ -24,7 +49,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 28.2,
- "trigger": "schedule",
- "run_number": "1451"
+ "duration_sec": 26.9,
+ "trigger": "workflow_dispatch",
+ "run_number": "1452"
 }
