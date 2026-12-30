@@ -134,7 +134,7 @@ body:has(.status[data-s=bad]) .strip i{display:none}.strip i{font-style:normal;c
 .dial .body,.dial .glow{inset:-5%;width:110%;height:110%}
 /* 光のオーラ: 裏の照明が壁に反射し、もやに散る様子を計算して描いた画像(design/radar_aura.py)。文字より後ろに置く */
 .dial .aura{z-index:-1;inset:-87.5%;width:275%;height:275%;pointer-events:none;opacity:0;transition:opacity 1.6s cubic-bezier(.3,0,.2,1)}
-.aura img{position:absolute;inset:0;width:100%;height:100%}
+.aura>*{position:absolute;inset:0;width:100%;height:100%}.aura.live img{visibility:hidden}
 .lit .aura{opacity:1}
 .glow{opacity:0;will-change:opacity;background:var(--c);-webkit-mask:url(core-lights.webp) center/100% 100%;mask:url(core-lights.webp) center/100% 100%;transition:opacity .5s ease-out,background-color var(--base)}
 .lit .glow{opacity:.72}
@@ -632,13 +632,40 @@ function gauges(){
 function svg(cls,parts,t){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-200 -200 400 400');s.setAttribute('class',cls);if(t)s.style.setProperty('--t',t);
  for(const[tag,a]of parts){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);s.append(e)}return s}
 const ring=(r,stroke,width,dash)=>['circle',{r,stroke,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})}];
+// オーラを生きているように動かす。描いた画像(core-aura.webp)のもやを、計器のふちから外へ流し、炎のように伸び縮みさせる。
+// 使えない端末と、動きを減らす設定では、元の画像のまま。もやは細かくないので、小さめに描いて広げ、1秒30回に抑える
+const FLOW=`precision highp float;varying vec2 u;uniform sampler2D s;uniform float t;
+float h(vec3 p){p=fract(p*vec3(.1031,.103,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);vec2 e=vec2(0,1);
+ return mix(mix(mix(h(i),h(i+e.yxx),f.x),mix(h(i+e.xyx),h(i+e.yyx),f.x),f.y),mix(mix(h(i+e.xxy),h(i+e.yxy),f.x),mix(h(i+e.xyy),h(i+1.),f.x),f.y),f.z);}
+float w(vec3 p){return n(p)*.6+n(p*2.1+7.)*.27+n(p*4.3+3.)*.13;}
+vec2 turn(vec2 v,float a){return vec2(v.x*cos(a)-v.y*sin(a),v.x*sin(a)+v.y*cos(a));}
+void main(){vec2 p=u-.5;float R=.187,r=length(p),o=max(r-R,0.)/(.5-R);if(r<.17||r>.499){gl_FragColor=vec4(0);return;}
+ vec2 d=p/r;vec3 q=vec3(turn(d,t*.05+o*.8)*2.1,o*2.6-t*.34);
+ float a=w(q),b=w(q+vec3(5.2,1.3,8.1)),far=smoothstep(0.,.26,o);
+ float reach=R+(r-R)/max(.5,1.+1.7*(a-.52));
+ vec4 c=texture2D(s,.5+turn(d,t*.025+(b-.5)*1.3*o)*reach);
+ float gain=mix(.94+.5*(n(vec3(d*1.4,t*.4))-.5),.22+1.15*smoothstep(.28,.74,w(q*1.7+a*1.5)),far)*(1.+.09*sin(t*.85));
+ gl_FragColor=c*gain*(1.-smoothstep(.34,.495,r));}`;
+function breathe(img){
+ if(calm.matches)return;const box=img.parentNode,cv=el('canvas'),gl=cv.getContext('webgl',{alpha:true,antialias:false,depth:false,powerPreference:'low-power'});if(!gl)return;
+ const pr=gl.createProgram();for(const[kind,src]of[[gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=p*vec2(.5,-.5)+.5;gl_Position=vec4(p,0,1);}'],[gl.FRAGMENT_SHADER,FLOW]]){const sh=gl.createShader(kind);gl.shaderSource(sh,src);gl.compileShader(sh);gl.attachShader(pr,sh)}
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const at=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+ for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ const time=gl.getUniformLocation(pr,'t');let clock=0,last=0,off=false;
+ const step=now=>{if(off)return;requestAnimationFrame(step);if(calm.matches||$('cockpit').classList.contains('rest')||now-last<30)return;
+  clock+=Math.min(now-last,100)/1000;last=now;const size=Math.round(Math.min(560,Math.max(280,box.offsetWidth*.5)));if(cv.width!==size){cv.width=cv.height=size;gl.viewport(0,0,size,size)}
+  gl.uniform1f(time,clock);gl.drawArrays(gl.TRIANGLES,0,3);box.classList.add('live')};
+ cv.addEventListener('webglcontextlost',()=>{off=true;box.classList.remove('live');cv.remove()});box.append(cv);requestAnimationFrame(step)}
 let dots=[],mode=null,near=null;
 function core(){
  const box=$('dial');
  if(!box.firstChild){
   const sweep=el('div','sweep spin');sweep.style.setProperty('--t','7s');
   const hub=el('div','hub'),mid=el('div'),body=el('img','body');body.src='core.webp';body.alt='';mid.append(el('b','','0'),el('span','','件'));hub.append(mid);
-  const aura=el('div','aura');const haze=el('img');haze.src='core-aura.webp';haze.alt='';aura.append(haze);
+  const aura=el('div','aura');const haze=el('img');haze.src='core-aura.webp';haze.alt='';aura.append(haze);if(haze.complete)breathe(haze);else haze.onload=()=>breathe(haze);
   box.append(aura,body,el('div','glow'),el('div','sheen'),sweep,svg('spin',[ring(172,'rgba(214,244,255,.8)',1.5,'70 470.4')],'40s'),svg('fixed',[]),hub)}
  dots=[];
  for(const[c]of CATS){ // 直近の提出日の書類を点にする。半径は提出時刻(9時=内側、18時=外側)

@@ -95,13 +95,13 @@ class ScreenTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.temp.cleanup()
 
-    def drive(self, widths):
+    def drive(self, widths, least=60, flag="--force-prefers-reduced-motion"):
         server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(self.site)))
         server.done, server.result = threading.Event(), None
         threading.Thread(target=server.serve_forever, daemon=True).start()
         with tempfile.TemporaryDirectory() as profile:
             url = f"http://127.0.0.1:{server.server_port}/radar_harness.html#{json.dumps(widths, separators=(',', ':'))}"
-            chrome = subprocess.Popen([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-first-run", "--disable-background-networking", "--disable-component-update", "--force-prefers-reduced-motion",
+            chrome = subprocess.Popen([CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-first-run", "--disable-background-networking", "--disable-component-update", flag,
                                        "--window-size=2000,900", f"--user-data-dir={profile}/p", url],
                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             try:
@@ -112,8 +112,11 @@ class ScreenTest(unittest.TestCase):
                 server.shutdown()
                 server.server_close()
         self.assertTrue(finished, "画面のテストが60秒で終わらない")
-        self.assertGreater(len(server.result), 60)
+        self.assertGreater(len(server.result), least)
         self.assertEqual([text for ok, text in server.result if not ok], [])
+
+    def test_aura_keeps_moving(self):
+        self.drive("aura", 3, "--enable-unsafe-swiftshader")  # 画面の部品(GPU)が無い所でも、オーラを描けるようにする
 
     def test_phone(self):
         self.drive(WIDTHS[0])

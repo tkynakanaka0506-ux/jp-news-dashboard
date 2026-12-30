@@ -19,7 +19,7 @@ async function run(width){
   ok(p.$$('.row').every(e=>e.getAttribute('aria-controls')===null||p.d.getElementById(e.getAttribute('aria-controls'))),`${where}: 開く先がある`);
   const cut=p.$$('.hex').filter(e=>seen(e)&&!e.querySelector('select,input')&&!((e.id==='fav'&&width<720)||(e.id==='feed'&&width<1440))&&e.scrollWidth>e.clientWidth+1).map(e=>e.textContent);ok(!cut.length,`${where}: ボタンの文字がはみ出さない ${cut}`)};
  let p=await open(width);
- await until(()=>p.$('.item'),'一覧');sound(p,'一覧');
+ await until(()=>p.$('.item'),'一覧');sound(p,'一覧');ok(!p.$('.aura canvas')&&seen(p.$('.aura img')),'動きを減らす設定では、オーラは元の画像のまま');
  ok(seen(p.$('main .item'))&&seen(p.$('.dial'))&&seen(p.$('#q'))&&seen(p.$('#fav'))&&seen(p.$('#feed')),'一覧: 計器・検索・お気に入り・新着のボタン・書類が見える');
  ok(!p.$('#feeds').open&&!seen(p.$('#feeds')),'新着: 押すまでガイドは出ない');
  // 行を開く
@@ -72,6 +72,13 @@ async function feeds(width,ok,sound){
  p.$('.back button').click();await until(()=>seen(p.$('.cockpit')),'一覧へ');p=await open(width,'#c/1001/NOPE');await until(()=>p.$('.trend'),'無い書類');ok(p.$$('.docs .item').length===5&&!p.$('.docs .item.open'),'新着: 無い書類の番号でも、会社ページは出る');
  p=await open(width,'#c/9998');await until(()=>p.$('.docs .empty'),'書類の無い会社');ok(p.$$('.card .link').length===1,'新着: 書類の無い会社には、RSSのボタンを出さない')}
 
-(async()=>{for(const w of JSON.parse(decodeURIComponent(location.hash.slice(1)))){try{await run(w)}catch(e){out.push([false,`${w}px ${e.message}`])}}
+// オーラが動き続けること。会社ページや裏に回ったときは止まること(電池を使い続けない)
+async function aura(){
+ const ok=(v,what)=>out.push([!!v,'オーラ: '+what]),p=await open(1100);await until(()=>p.$('.aura.live canvas'),'動くオーラ');const cv=p.$('.aura canvas'),c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d',{willReadFrequently:true});
+ const looks=async()=>{const s=new Set();for(let n=0;n<40;n++){await new Promise(r=>p.w.requestAnimationFrame(r));g.clearRect(0,0,24,24);g.drawImage(cv,0,0,24,24);const d=g.getImageData(0,0,24,24).data.join();if(/[1-9]/.test(d))s.add(d)}return s.size};
+ const n=await looks();ok(n>=4,`形が変わり続ける(${n}通り)`);ok(!seen(p.$('.aura img')),'元の画像と二重に出ない');
+ p.w.location.hash='#c/1001';await until(()=>p.$('.trend')&&p.$('#cockpit').classList.contains('rest'),'会社ページで休む');await sleep(120);const m=await looks();ok(m<=1,`見えない間は描かない(${m})`);
+ cv.dispatchEvent(new Event('webglcontextlost'));ok(!p.$('.aura canvas')&&!p.$('.aura').classList.contains('live'),'描けなくなったら元の画像に戻す')}
+(async()=>{const job=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(job==='aura')try{await aura()}catch(e){out.push([false,e.message])}else for(const w of job){try{await run(w)}catch(e){out.push([false,`${w}px ${e.message}`])}}
  await fetch('result',{method:'POST',body:JSON.stringify(out)})})()
 </script>
