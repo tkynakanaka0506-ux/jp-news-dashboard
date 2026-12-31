@@ -1,10 +1,43 @@
 {
-  "generated_at": "2027-01-01 00:14",
+  "generated_at": "2027-01-01 02:31",
   "run_type": "evening",
-  "us_market": {},
-  "fx": {},
-  "nikkei_futures": {},
-  "nikkei225": {},
+  "us_market": {
+    "sp500": {
+      "value": "7,236.11",
+      "change_pct": -1.3,
+      "asof": "1/1終値"
+    },
+    "dow": {
+      "value": "49,347.63",
+      "change_pct": -1.23,
+      "asof": "1/1終値"
+    },
+    "nasdaq": {
+      "value": "24,352.44",
+      "change_pct": -1.53,
+      "asof": "1/1終値"
+    },
+    "sox": {
+      "value": "9,301.43",
+      "change_pct": -2.0,
+      "asof": "1/1終値"
+    }
+  },
+  "fx": {
+    "value": "162.88円",
+    "change_pct": 0.09,
+    "asof": "1/1終値"
+  },
+  "nikkei_futures": {
+    "value": "60,140.00",
+    "change_pct": -0.78,
+    "asof": "1/1終値"
+  },
+  "nikkei225": {
+    "value": "61,060.46",
+    "change_pct": 0.5,
+    "asof": "12/30終値"
+  },
   "overnight_news": [],
   "tdnet_morning": [],
   "movers_morning": [],
@@ -170,7 +203,47 @@
       "tag": "他"
     }
   ],
-  "afterclose_news": [],
+  "afterclose_news": [
+    {
+      "title": "米株・国債が下落、中東情勢緊迫やテック先行き不安で－162円台後半 - Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPby1DSkVYZ2Z0UXg0eXhKMzBRcS1GNWh5bUJmdnVNeFpJOEgxZVlHdjBsV1pWU2JLWkc4WWs3ZUxXeTY3VXFhdzI0cmhIU2VHM2RnLW5USkw0RHBfa0I4c0VQaTR3eFJjTE5YLWVNUWNIMzJjVUJ3dGYxNGhwY3hyaThaQnVwdEVxaktZUTN3?oc=5",
+      "source": "Bloomberg",
+      "time": "Thu, 31 Dec 2026 15:11:36 GMT",
+      "investment_sector": "エネルギー・資源",
+      "investment_companies": [
+        "東京電力(9501)",
+        "JXTGホールディングス(5020)"
+      ],
+      "money_flow": "中東情勢の緊迫化に伴いエネルギー関連株への資金流入の傾向がみられる",
+      "money_flow_type": "expected"
+    },
+    {
+      "title": "日銀、利上げ見送り「リスク大きい」 円安進行で物価上振れ警戒 12月会合意見 - ニッキンONLINE",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAyVTFwM1BWNFJvNkdoemZQMDNhQTVjNlpPSFctZXd2NEpWQmpQb3d3RjlDZEQ4VHNYR1pmWVhOcXBSUjJBRkxpRDhKU0V3M1c4dVhUNVJ3?oc=5",
+      "source": "ニッキンONLINE",
+      "time": "Mon, 28 Dec 2026 01:54:00 GMT",
+      "investment_sector": "金融・為替",
+      "investment_companies": [
+        "みずほフィナンシャルグループ(8411)",
+        "三菱UFJフィナンシャル・グループ(8306)"
+      ],
+      "money_flow": "円安が続く見通しで輸出関連銘柄への資金が向かう可能性がある",
+      "money_flow_type": "current"
+    },
+    {
+      "title": "為替の影響を引き続き受ける日銀・金融政策（主な意見）（NRI研究員の時事解説） - Yahoo!ニュース",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1CZ2tKaU9BUjNMV09SVVNsaEhRWmNSM3ZkWURfTGN5Q1hhRl95eHVYYTZiRl84U3FyR1B5MGhLdEFUNWotaXlvSTRJbVhEYmMtSnk4NFIzOWpuNU52VWdqZDNfZGhORVVMYkEtTF9RSW5uTFpiN2xWRmpFRnM1Y1E?oc=5",
+      "source": "Yahoo!ニュース",
+      "time": "Mon, 28 Dec 2026 00:38:51 GMT",
+      "investment_sector": "為替・輸出",
+      "investment_companies": [
+        "ソニー(6758)",
+        "トヨタ自動車(7203)"
+      ],
+      "money_flow": "円安が続くことで輸出企業への資金流入が期待される傾向がみられる",
+      "money_flow_type": "expected"
+    }
+  ],
   "movers_afterclose": [],
   "technical": [
     {
@@ -183,6 +256,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 0.89,
+      "high_52w": 4000.0,
+      "high_52w_dist_pct": 9.32,
+      "volume": 15560600,
+      "avg_volume_5d": 13772520,
+      "volume_ratio": 1.13,
+      "volume_surge": false,
+      "gap_pct": 1.27,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/7203/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -200,6 +283,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 0.52,
+      "high_52w": 4563.0,
+      "high_52w_dist_pct": 6.11,
+      "volume": 11089600,
+      "avg_volume_5d": 6811680,
+      "volume_ratio": 1.63,
+      "volume_surge": false,
+      "gap_pct": 0.02,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/6758/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -217,6 +310,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 2.31,
+      "high_52w": 3813.0,
+      "high_52w_dist_pct": 18.7,
+      "volume": 22460100,
+      "avg_volume_5d": 21673720,
+      "volume_ratio": 1.04,
+      "volume_surge": false,
+      "gap_pct": 0.65,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/8306/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -234,6 +337,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": -0.95,
+      "high_52w": 9074.0,
+      "high_52w_dist_pct": 51.65,
+      "volume": 64898400,
+      "avg_volume_5d": 77694060,
+      "volume_ratio": 0.84,
+      "volume_surge": false,
+      "gap_pct": -1.49,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/9984/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -251,6 +364,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 1.83,
+      "high_52w": 17584.0,
+      "high_52w_dist_pct": 11.43,
+      "volume": 1876600,
+      "avg_volume_5d": 1270060,
+      "volume_ratio": 1.48,
+      "volume_surge": false,
+      "gap_pct": -0.35,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/6861/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -268,6 +391,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 3.99,
+      "high_52w": 8880.0,
+      "high_52w_dist_pct": 29.34,
+      "volume": 4031200,
+      "avg_volume_5d": 4512240,
+      "volume_ratio": 0.89,
+      "volume_surge": false,
+      "gap_pct": 0.44,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/6954/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -285,6 +418,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 5.26,
+      "high_52w": 10890.0,
+      "high_52w_dist_pct": 10.86,
+      "volume": 8650800,
+      "avg_volume_5d": 5916140,
+      "volume_ratio": 1.46,
+      "volume_surge": false,
+      "gap_pct": -0.19,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/7974/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -302,6 +445,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 1.62,
+      "high_52w": 19560.0,
+      "high_52w_dist_pct": 14.88,
+      "volume": 2430600,
+      "avg_volume_5d": 1622960,
+      "volume_ratio": 1.5,
+      "volume_surge": false,
+      "gap_pct": 0.18,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/6098/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -319,6 +472,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 0.93,
+      "high_52w": 16252.0,
+      "high_52w_dist_pct": 49.94,
+      "volume": 11805300,
+      "avg_volume_5d": 11675700,
+      "volume_ratio": 1.01,
+      "volume_surge": false,
+      "gap_pct": -1.5,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/8035/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -336,6 +499,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 2.51,
+      "high_52w": 3121.0,
+      "high_52w_dist_pct": 5.8,
+      "volume": 4644600,
+      "avg_volume_5d": 3816520,
+      "volume_ratio": 1.22,
+      "volume_surge": false,
+      "gap_pct": 0.4,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/9433/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -353,6 +526,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 4.69,
+      "high_52w": 187.9,
+      "high_52w_dist_pct": 0.21,
+      "volume": 170063600,
+      "avg_volume_5d": 111245620,
+      "volume_ratio": 1.53,
+      "volume_surge": false,
+      "gap_pct": 0.88,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/9432/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -370,6 +553,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": -0.39,
+      "high_52w": 1966.0,
+      "high_52w_dist_pct": 1.93,
+      "volume": 12130200,
+      "avg_volume_5d": 13081720,
+      "volume_ratio": 0.93,
+      "volume_surge": false,
+      "gap_pct": 0.71,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/7267/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -387,6 +580,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 0.3,
+      "high_52w": 26440.0,
+      "high_52w_dist_pct": 11.08,
+      "volume": 615700,
+      "avg_volume_5d": 399100,
+      "volume_ratio": 1.54,
+      "volume_surge": false,
+      "gap_pct": 0.41,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/6367/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -404,6 +607,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 0.29,
+      "high_52w": 88690.0,
+      "high_52w_dist_pct": 13.74,
+      "volume": 771300,
+      "avg_volume_5d": 565320,
+      "volume_ratio": 1.36,
+      "volume_surge": false,
+      "gap_pct": 0.62,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/9983/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -421,6 +634,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 1.4,
+      "high_52w": 7930.0,
+      "high_52w_dist_pct": 29.51,
+      "volume": 2818400,
+      "avg_volume_5d": 2813900,
+      "volume_ratio": 1.0,
+      "volume_surge": false,
+      "gap_pct": -0.66,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/4063/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -438,6 +661,16 @@
       "rsi": null,
       "signal": "中立",
       "summary": "売り0/中立0/買い0。",
+      "ret_5d_pct": 0.2,
+      "high_52w": 41990.0,
+      "high_52w_dist_pct": 35.2,
+      "volume": 11952600,
+      "avg_volume_5d": 12830280,
+      "volume_ratio": 0.93,
+      "volume_surge": false,
+      "gap_pct": -1.47,
+      "gap_up": false,
+      "gap_down": false,
       "minkabu_url": "https://minkabu.jp/stock/6857/analyst_consensus",
       "credit_ratio": null,
       "squeeze_potential": null,
@@ -497,9 +730,7 @@
       "squeeze_potential": null,
       "sector": "鉄鋼",
       "sector_avg_change_pct": null,
-      "sector_contrarian": false,
-      "baked_in_warning": true,
-      "baked_in_reason": "直近5日で+5.9%上昇、52週高値まで0.8%"
+      "sector_contrarian": false
     },
     {
       "code": "2413",
@@ -556,7 +787,48 @@
       "sector_contrarian": false
     }
   ],
-  "us_good_news": [],
+  "us_good_news": [
+    {
+      "ticker": "NVDA",
+      "company": "Nvidia Corp",
+      "category": "earnings_beat",
+      "headline": "Nvidia reported earnings and forecasts that beat expectations.",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdFFIYV9qR0U3Q3Q5bFNVM2VscDYtYU01YkxpSDFVRUkxNkYyX0l1NlNDYmRDU25NaHhJR0JvV0tnMDQxRHBvYkx5Y21WaDVwVDA5MjdaNndERWNmZlp2dzVIdm8ySG40RzJRWGVfY1RCdTNkd2NmVlN2Q3JURVpfNWptNDk?oc=5",
+      "time": "Tue, 17 Nov 2026 08:00:00 GMT"
+    },
+    {
+      "ticker": "CHWY",
+      "company": "Chewy Inc",
+      "category": "earnings_beat",
+      "headline": "Chewy stock surged 28% after reporting an earnings beat and announcing a $1.25 billion buyback.",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPQmp3eE1uVEMxVHJiWEwtR3VneGdHNEdST1lBblQzVjVHSmFxY3N2a0NaeXh0NE94LUZBMVJzLUpvQW1IQllzeHdGSG9tbmFzc2RQSXQtYmVabjFjUS1VLXpxWnQxaFNSYkV1M0t1VVhlanNyLWRpQ09Gajh6YXBFOHhPNWdNTkRhNW8yVU84Zk44VWZjQzRjUjloc2JjV1lXUVZheDg1ODNpbkpJckJEclZOMGw5QmZBLVc2YWlub0wxcjJBZXc3QUotYTZCS2dDcHplUnlGU0ZvYWpLZGhrYW9MM0YzbXlOcmVLbHBQQ2R4bEdCaW55V2NkQQ?oc=5",
+      "time": "Wed, 09 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "ticker": "PLTR",
+      "company": "Palantir Technologies",
+      "category": "earnings_beat",
+      "headline": "Analysts discuss whether Palantir's earnings beat shifted the stock's investment narrative.",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE45bkJkdFZ0VGlwLUhQMVVGUmlQRXFVc0Q1UmxhWksycFg4Vkp0YUI4MnJlM0wyaFE1WlpjMzRwcTZxclVMNXVPdHNkQWNWa0NrMFRYcEJGejI?oc=5",
+      "time": "Fri, 04 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "ticker": "JBL",
+      "company": "Jabil Inc",
+      "category": "guidance_raise",
+      "headline": "Jabil raised its guidance driven by AI initiatives.",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYzB4and1V09aUmtINTkySXkyM3FwZnQ0SWRYekhSVHZvaExOSVJrNExENUtTcl9RN1h2QTRQVzY3ZXpIWG5aV0ZxaXhmaGlqT2NheVQxRnlZdVhLdnM2am9fOGM5VEFUX2FLWFJub2lrcHJHVklzSlRJaE13TVNHS1BrdUx6LWFhOTBla0d1U0FfQnktWUpjNDQ0TU0?oc=5",
+      "time": "Thu, 24 Dec 2026 11:09:50 GMT"
+    },
+    {
+      "ticker": "BFLY",
+      "company": "Butterfly Network Inc",
+      "category": "guidance_raise",
+      "headline": "Butterfly Network received fresh attention after raising its guidance.",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNU3BlTVpuakMzRzJWNU90UWJCeDYwcmlvZUJOWDBiSjJ2SEpKU0pPeUY1UU9IM1VGNklPVkhCOXFGS0RZU2twbG1VN1VzSnJFS0p1aXIzenRidUV6Y3RXUmR4NVNNTEctLVR4VEZRUUxlZ18xbnRmMFh0X0FsT3lOcFdJZUdIQ2gtUFVQU1A2cW9VMnRxX3Y0R3dES01sSVBSdnF2a2pYRVVQY280ejNYc210SXZpYjk3RkQwNEh6bU15eG5XUVpVd2Nka0xpdmJD0gHWAUFVX3lxTE5iOGlnWjdHbjQ2OXI2MzVEekdYMTQ2WF85azV6SEp0YjlQSEQzWlFLMnVPNEdXUUFFdFRkYlZuaVdxN2E3ZXhZbXZVbDVGTjNQdjM5bDVocEU4emNjbXpFMVZqaFFsMlhJTnFEaXNLcExwN1ozSkljczNMUnlBNkk4WG16MXZWRWJIRk0xZDdBSDVPUTM0ZW5qQ2Q0b0pvX3BEVXhZUVhXNHBOQjk1NzBpZlVIUTdvSXFnWlFJdmhWaWxENm44RzZxdWF4cUx5NVFwWlV5aEE?oc=5",
+      "time": "Tue, 29 Dec 2026 11:07:13 GMT"
+    }
+  ],
   "economic_calendar": [
     {
       "date": "2027-01-01",
@@ -669,93 +941,167 @@
       "double_signal": false
     }
   ],
-  "pre_earnings_watch": [],
+  "pre_earnings_watch": [
+    {
+      "code": "7203",
+      "company": "トヨタ自動車",
+      "title": "トヨタの27年世界生産、1000万台 HV好調、中国は下期増産へ（時事通信） - Yahoo!ニュース",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE14R1ZlbTYtNWlrMXZOTTFnWHVqeHNHWkFfZENRYnBEaGZkLTEwSTF0N3lqYTNVWmw4dktrakJpS0RNa2xFNjhpMU5BZDFGRTVydXJQOWVWOG1TRXZFOERJRTB1REtIVU1DMnNpYkk1a0J4aDRPeGdzTktNRW1Ua1k?oc=5",
+      "keyword": "増産",
+      "asof": "12/24 09:33"
+    },
+    {
+      "code": "7203",
+      "company": "トヨタ自動車",
+      "title": "Geek+、豊田通商（天津）から深層リピート受注を獲得、AI＋ロボットで世界の自動車産業チェーンへの浸透加速 - BigGo ファイナンス",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1nQ09nRE81aG1aM29iUUVsZ2QtRzUzalgyYk4xRFg3SkxsMHlyZ0pPTF81LTU3cE9BRFBBbnBlOFlId3ZmNkNFNGNaWDVtd1I1NElSMUg5aXNraHVTSy1ma0t3NUdGYUk0dTRxMmhfUTVlVUUy?oc=5",
+      "keyword": "受注",
+      "asof": "12/28 18:55"
+    },
+    {
+      "code": "9984",
+      "company": "ソフトバンクグループ",
+      "title": "ソフトバンクGの米データセンター構想試練（時事通信） - Yahoo!ニュース",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5DX0d1eFRWZWRyZHRUaEZqSGhjN1I3Y3FncDZyS1Bocmxaekl0elRCbl82TkR6b1hXTHF3NUd3VUVOR3F2bzRpRm1jank0dFE0X0hsYTlRdE1MNDdSUUpWOU9qSFAtS2RWQUxDck9fOGdhQWE0SE8xWG9TNHotbFU?oc=5",
+      "keyword": "データセンター",
+      "asof": "12/26 20:00"
+    },
+    {
+      "code": "9984",
+      "company": "ソフトバンクグループ",
+      "title": "孫正義氏の80兆円データセンター構想に資金の壁－AIで大勝負、投資家は待てるか - Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAtWHBSalJjQU5VUTcxZmIwX05lbWZrX1ZsdGh5WXNvbFNQOWhsUGgxWmZqcFFMYzJTbGk0NjRFWXh1cmZkbW9LN0M4b3RUR3R4eF9HSTVHc0tNSXZVUXF4WHlFSER5TVk0akZNSDVWbzZ6c0s1WTVj?oc=5",
+      "keyword": "データセンター",
+      "asof": "12/25 11:03"
+    },
+    {
+      "code": "8035",
+      "company": "東京エレクトロン",
+      "title": "好業績の東京エレクトロン、半導体検査装置出荷60％増…「一気に増産が始まった」 - ニュースイッチ by 日刊工業新聞社",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1mQ1lqakJiMkRUaDdKZEhtdTZkbEN0SEtubDlpWHljd1hWcXJRVW1xYm9NV0Y2LTFJQTBDT1dRaVNUdw?oc=5",
+      "keyword": "増産",
+      "asof": "12/30 06:03"
+    },
+    {
+      "code": "6367",
+      "company": "ダイキン工業",
+      "title": "データセンター冷却に商機、ダイキン工業は増収、高砂熱学工業は受注増 - Traders Union",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQLUFKeXFSc2RGWlBRX2ozMnFsSGh3Sl9qY0VhcW1ERXJzOTluR3lZLVctQUtBTUFiSXJvdEk1YUkwLVhCN00xdkxqT0Y1Q2hfbUNKUHlIaDF1Zkd5emxBY2RUOXVya0RmTDJLc1M0bXAyRzV4QzhlaG5IVUFFZjdXT2M1TGtyMEdRUk1meVRTNF9PQ1RsYlgw?oc=5",
+      "keyword": "受注",
+      "asof": "12/25 13:22"
+    },
+    {
+      "code": "9983",
+      "company": "ファーストリテイリング",
+      "title": "小売業界大手の設備投資動向｜数字は語る by 商業施設新聞 - 産業タイムズ社",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1hRS0zQUVQLWF1WGVHTVJFenF1cWZJdFV5Zm1Ca0g2SnUwRVRWOG5mWDFST3I5U1JzYzZNWkhiRnZjeW82RFNGT215OWNYM09ZQnFCVlJxUkN4TWViWEE?oc=5",
+      "keyword": "設備投資",
+      "asof": "12/22 11:06"
+    },
+    {
+      "code": "9983",
+      "company": "ファーストリテイリング",
+      "title": "フルッタフルッタのアサイー冷凍自動販売機がドン・キホーテ北池袋店、守谷サービスエリア（上下線）、新施設「マチノマ小手指」の3施設4台で稼働開始！ - Infoseek",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5pNTFrXzNNMk9JRUFtT044eFB0UjM0enp1SVBRX0pNVTVlTnlKVndRTnZQa3J0V2lUaFNyZVlrblhQVjBWYVBkWHdjU0xXZTFyU1lWN0dxMjRoQnVGN1VDLXdxMVl1TkNEZlNDelVqTEpCdw?oc=5",
+      "keyword": "稼働開始",
+      "asof": "12/23 11:45"
+    },
+    {
+      "code": "6857",
+      "company": "アドバンテスト",
+      "title": "アドバンテスト－みずほが目標株価引き下げ 米データセンター建設の延期リスクを反映〔DZH 個別株情報〕(時事通信) - Yahoo!ファイナンス",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONEZUbnFnTFFaVXNkZ3Q2ZGR2ZXdsWHlSeFk4ZkVKVGxJc25LZ2lpRF9ybHJzVE1LVGVvc1pIRGVlVzE0M2VqeldzS0E4d3hhaDRmeHRqaFl0dG1kM3I1dmJHTHBaMDROWUxxLXJFNjNMdFVZcHNzQmdLeWhVNDZ5NC1PRlhjcTA?oc=5",
+      "keyword": "データセンター",
+      "asof": "12/23 14:06"
+    }
+  ],
   "line_notify_last": {
     "date": "2026-08-10",
     "code": "ＧＭＯ－ＰＰ"
   },
   "data_updated_at": {
-    "tdnet_afterclose": "2027-01-01 00:14",
-    "technical": "2027-01-01 00:19",
-    "growth_candidates": "2027-01-01 00:14",
-    "pre_earnings_watch": "2027-01-01 00:14",
-    "edinet_large_holdings": "2027-01-01 00:14",
-    "economic_calendar": "2027-01-01 00:14",
-    "afterclose_news": "2027-01-01 00:19",
-    "us_good_news": "2027-01-01 00:19",
-    "movers_afterclose": "2027-01-01 00:19",
-    "pre_earnings_indicator": "2027-01-01 00:19"
+    "market_quotes": "2027-01-01 02:31",
+    "tdnet_afterclose": "2027-01-01 02:31",
+    "technical": "2027-01-01 02:31",
+    "growth_candidates": "2027-01-01 02:31",
+    "pre_earnings_watch": "2027-01-01 02:31",
+    "edinet_large_holdings": "2027-01-01 02:31",
+    "economic_calendar": "2027-01-01 02:31",
+    "afterclose_news": "2027-01-01 02:33",
+    "us_good_news": "2027-01-01 02:33",
+    "movers_afterclose": "2027-01-01 02:33",
+    "pre_earnings_indicator": "2027-01-01 02:33"
   },
   "edinet_large_holdings": [],
   "data_status": {
     "market_quotes": {
-      "state": "unavailable",
-      "checked_at": "2027-01-01 00:14",
-      "message": "市場指数・為替を取得できませんでした。"
+      "state": "updated",
+      "checked_at": "2027-01-01 02:31",
+      "message": "今回の実行で取得・更新しました。"
     },
     "tdnet_morning": {
       "state": "not_requested",
-      "checked_at": "2027-01-01 00:14",
+      "checked_at": "2027-01-01 02:31",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "tdnet_afterclose": {
       "state": "updated",
-      "checked_at": "2027-01-01 00:14",
+      "checked_at": "2027-01-01 02:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "technical": {
       "state": "updated",
-      "checked_at": "2027-01-01 00:19",
+      "checked_at": "2027-01-01 02:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "growth_candidates": {
       "state": "updated",
-      "checked_at": "2027-01-01 00:14",
+      "checked_at": "2027-01-01 02:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "pre_earnings_watch": {
-      "state": "empty",
-      "checked_at": "2027-01-01 00:14",
-      "message": "取得済み・該当する先行材料ニュースはありません。"
+      "state": "updated",
+      "checked_at": "2027-01-01 02:31",
+      "message": "今回の実行で取得・更新しました。"
     },
     "overnight_news": {
       "state": "not_requested",
-      "checked_at": "2027-01-01 00:17",
+      "checked_at": "2027-01-01 02:31",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "afterclose_news": {
-      "state": "empty",
-      "checked_at": "2027-01-01 00:19",
-      "message": "取得済み・該当する主要ニュースはありません。"
+      "state": "updated",
+      "checked_at": "2027-01-01 02:33",
+      "message": "今回の実行で取得・更新しました。"
     },
     "movers_morning": {
       "state": "not_requested",
-      "checked_at": "2027-01-01 00:17",
+      "checked_at": "2027-01-01 02:31",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "movers_afterclose": {
       "state": "empty",
-      "checked_at": "2027-01-01 00:19",
+      "checked_at": "2027-01-01 02:33",
       "message": "取得済み・該当する話題株はありません。"
     },
     "us_good_news": {
-      "state": "empty",
-      "checked_at": "2027-01-01 00:19",
-      "message": "取得済み・該当する米国株好材料はありません。"
+      "state": "updated",
+      "checked_at": "2027-01-01 02:33",
+      "message": "今回の実行で取得・更新しました。"
     },
     "edinet_large_holdings": {
       "state": "empty",
-      "checked_at": "2027-01-01 00:14",
+      "checked_at": "2027-01-01 02:31",
       "message": "取得済み・該当する大量保有報告書はありません。"
     },
     "economic_calendar": {
       "state": "updated",
-      "checked_at": "2027-01-01 00:14",
+      "checked_at": "2027-01-01 02:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "pre_earnings_indicator": {
       "state": "updated",
-      "checked_at": "2027-01-01 00:19",
+      "checked_at": "2027-01-01 02:33",
       "message": "今回の実行で取得・更新しました。"
     }
   },
@@ -855,11 +1201,13 @@
   },
   "pre_earnings_indicator": [
     {
-      "code": "7203",
-      "name": "トヨタ自動車",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
+      "code": "7974",
+      "name": "任天堂",
+      "score": 42,
+      "raw_score": 10.0,
+      "signals": [
+        "直近5日上昇 5.3%"
+      ],
       "urls": [],
       "credit_flags": {
         "delta": null,
@@ -874,15 +1222,42 @@
           "note": "5日線割れでシナリオ崩れ"
         }
       ],
-      "prediction_score": 0.0,
-      "prediction_confidence": 44
+      "prediction_score": 10.0,
+      "prediction_confidence": 55
+    },
+    {
+      "code": "7203",
+      "name": "トヨタ自動車",
+      "score": 45,
+      "raw_score": 12.0,
+      "signals": [
+        "為替追い風"
+      ],
+      "urls": [],
+      "credit_flags": {
+        "delta": null,
+        "sell_rise": false,
+        "notes": []
+      },
+      "prediction_labels": [],
+      "prediction_notes": [],
+      "risk_triggers": [
+        {
+          "type": "ma5_breach",
+          "note": "5日線割れでシナリオ崩れ"
+        }
+      ],
+      "prediction_score": 12.0,
+      "prediction_confidence": 57
     },
     {
       "code": "6758",
       "name": "ソニーグループ",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
+      "score": 45,
+      "raw_score": 12.0,
+      "signals": [
+        "為替追い風"
+      ],
       "urls": [],
       "credit_flags": {
         "delta": null,
@@ -890,15 +1265,17 @@
         "notes": []
       },
       "prediction_labels": [],
-      "prediction_notes": [],
+      "prediction_notes": [
+        "出来高じわ増(先回り買い疑い)"
+      ],
       "risk_triggers": [
         {
           "type": "ma5_breach",
           "note": "5日線割れでシナリオ崩れ"
         }
       ],
-      "prediction_score": 0.0,
-      "prediction_confidence": 44
+      "prediction_score": 22.0,
+      "prediction_confidence": 68
     },
     {
       "code": "8306",
@@ -949,9 +1326,11 @@
     {
       "code": "6861",
       "name": "キーエンス",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
+      "score": 45,
+      "raw_score": 12.0,
+      "signals": [
+        "為替追い風"
+      ],
       "urls": [],
       "credit_flags": {
         "delta": null,
@@ -966,15 +1345,17 @@
           "note": "5日線割れでシナリオ崩れ"
         }
       ],
-      "prediction_score": 0.0,
-      "prediction_confidence": 44
+      "prediction_score": 12.0,
+      "prediction_confidence": 57
     },
     {
       "code": "6954",
       "name": "ファナック",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
+      "score": 45,
+      "raw_score": 12.0,
+      "signals": [
+        "為替追い風"
+      ],
       "urls": [],
       "credit_flags": {
         "delta": null,
@@ -989,31 +1370,8 @@
           "note": "5日線割れでシナリオ崩れ"
         }
       ],
-      "prediction_score": 0.0,
-      "prediction_confidence": 44
-    },
-    {
-      "code": "7974",
-      "name": "任天堂",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
-      "urls": [],
-      "credit_flags": {
-        "delta": null,
-        "sell_rise": false,
-        "notes": []
-      },
-      "prediction_labels": [],
-      "prediction_notes": [],
-      "risk_triggers": [
-        {
-          "type": "ma5_breach",
-          "note": "5日線割れでシナリオ崩れ"
-        }
-      ],
-      "prediction_score": 0.0,
-      "prediction_confidence": 44
+      "prediction_score": 12.0,
+      "prediction_confidence": 57
     },
     {
       "code": "6098",
@@ -1041,9 +1399,11 @@
     {
       "code": "8035",
       "name": "東京エレクトロン",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
+      "score": 45,
+      "raw_score": 12.0,
+      "signals": [
+        "為替追い風"
+      ],
       "urls": [],
       "credit_flags": {
         "delta": null,
@@ -1058,8 +1418,8 @@
           "note": "5日線割れでシナリオ崩れ"
         }
       ],
-      "prediction_score": 0.0,
-      "prediction_confidence": 44
+      "prediction_score": 12.0,
+      "prediction_confidence": 57
     },
     {
       "code": "9433",
@@ -1085,57 +1445,13 @@
       "prediction_confidence": 44
     },
     {
-      "code": "9432",
-      "name": "日本電信電話",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
-      "urls": [],
-      "credit_flags": {
-        "delta": null,
-        "sell_rise": false,
-        "notes": []
-      },
-      "prediction_labels": [],
-      "prediction_notes": [],
-      "risk_triggers": [
-        {
-          "type": "ma5_breach",
-          "note": "5日線割れでシナリオ崩れ"
-        }
-      ],
-      "prediction_score": 0.0,
-      "prediction_confidence": 44
-    },
-    {
-      "code": "7267",
-      "name": "本田技研工業",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
-      "urls": [],
-      "credit_flags": {
-        "delta": null,
-        "sell_rise": false,
-        "notes": []
-      },
-      "prediction_labels": [],
-      "prediction_notes": [],
-      "risk_triggers": [
-        {
-          "type": "ma5_breach",
-          "note": "5日線割れでシナリオ崩れ"
-        }
-      ],
-      "prediction_score": 0.0,
-      "prediction_confidence": 44
-    },
-    {
       "code": "6367",
       "name": "ダイキン工業",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
+      "score": 45,
+      "raw_score": 12.0,
+      "signals": [
+        "為替追い風"
+      ],
       "urls": [],
       "credit_flags": {
         "delta": null,
@@ -1143,15 +1459,17 @@
         "notes": []
       },
       "prediction_labels": [],
-      "prediction_notes": [],
+      "prediction_notes": [
+        "出来高じわ増(先回り買い疑い)"
+      ],
       "risk_triggers": [
         {
           "type": "ma5_breach",
           "note": "5日線割れでシナリオ崩れ"
         }
       ],
-      "prediction_score": 0.0,
-      "prediction_confidence": 44
+      "prediction_score": 22.0,
+      "prediction_confidence": 68
     },
     {
       "code": "9983",
@@ -1179,9 +1497,11 @@
     {
       "code": "4063",
       "name": "信越化学工業",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
+      "score": 45,
+      "raw_score": 12.0,
+      "signals": [
+        "為替追い風"
+      ],
       "urls": [],
       "credit_flags": {
         "delta": null,
@@ -1196,15 +1516,17 @@
           "note": "5日線割れでシナリオ崩れ"
         }
       ],
-      "prediction_score": 0.0,
-      "prediction_confidence": 44
+      "prediction_score": 12.0,
+      "prediction_confidence": 57
     },
     {
       "code": "6857",
       "name": "アドバンテスト",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
+      "score": 45,
+      "raw_score": 12.0,
+      "signals": [
+        "為替追い風"
+      ],
       "urls": [],
       "credit_flags": {
         "delta": null,
@@ -1219,8 +1541,8 @@
           "note": "5日線割れでシナリオ崩れ"
         }
       ],
-      "prediction_score": 0.0,
-      "prediction_confidence": 44
+      "prediction_score": 12.0,
+      "prediction_confidence": 57
     },
     {
       "code": "4519",
@@ -1299,9 +1621,11 @@
     {
       "code": "6645",
       "name": "オムロン",
-      "score": 28,
-      "raw_score": 0.0,
-      "signals": [],
+      "score": 45,
+      "raw_score": 12.0,
+      "signals": [
+        "為替追い風"
+      ],
       "urls": [],
       "credit_flags": {
         "delta": null,
@@ -1316,8 +1640,61 @@
           "note": "5日線割れでシナリオ崩れ"
         }
       ],
+      "prediction_score": 12.0,
+      "prediction_confidence": 57
+    },
+    {
+      "code": "9432",
+      "name": "日本電信電話",
+      "score": 14,
+      "raw_score": -10.0,
+      "signals": [
+        "52週高値に接近(過熱・減点)"
+      ],
+      "urls": [],
+      "credit_flags": {
+        "delta": null,
+        "sell_rise": false,
+        "notes": []
+      },
+      "prediction_labels": [],
+      "prediction_notes": [
+        "出来高じわ増(先回り買い疑い)"
+      ],
+      "risk_triggers": [
+        {
+          "type": "ma5_breach",
+          "note": "5日線割れでシナリオ崩れ"
+        }
+      ],
       "prediction_score": 0.0,
       "prediction_confidence": 44
+    },
+    {
+      "code": "7267",
+      "name": "本田技研工業",
+      "score": 31,
+      "raw_score": 2.0,
+      "signals": [
+        "52週高値に接近(過熱・減点)",
+        "為替追い風"
+      ],
+      "urls": [],
+      "credit_flags": {
+        "delta": null,
+        "sell_rise": false,
+        "notes": []
+      },
+      "prediction_labels": [],
+      "prediction_notes": [],
+      "risk_triggers": [
+        {
+          "type": "ma5_breach",
+          "note": "5日線割れでシナリオ崩れ"
+        }
+      ],
+      "prediction_score": 2.0,
+      "prediction_confidence": 46
     }
   ]
 }

@@ -1021,7 +1021,7 @@
     "media": "2026-09-20",
     "research": "2026-09-20"
    },
-   "occurrences": 664,
+   "occurrences": 665,
    "signals": {
     "multi_source": "2026-09-20"
    }
@@ -2605,7 +2605,7 @@
    "milestones": {
     "government_jp": "2026-10-01"
    },
-   "occurrences": 115
+   "occurrences": 116
   },
   "inbound": {
    "events": [
@@ -4785,7 +4785,7 @@
     "government_jp": "2026-09-20",
     "media": "2026-09-20"
    },
-   "occurrences": 563,
+   "occurrences": 564,
    "signals": {
     "gov_policy": "2026-09-20",
     "gov_source": "2026-09-20",
@@ -6422,7 +6422,7 @@
     "corporate": "2026-10-23",
     "media": "2026-09-20"
    },
-   "occurrences": 445
+   "occurrences": 446
   },
   "rate_cut": {
    "events": [
@@ -9584,7 +9584,7 @@
     "media": "2026-10-08",
     "research": "2026-11-13"
    },
-   "occurrences": 426
+   "occurrences": 427
   },
   "shipbuilding_policy": {
    "events": [
@@ -9654,20 +9654,6 @@
   },
   "shipping_rate": {
    "events": [
-    {
-     "actor_types": [
-      "government_jp"
-     ],
-     "date": "2026-10-02",
-     "item_id": "821b30ae918b",
-     "origin_region": "日本",
-     "regions": [],
-     "signals": [
-      "gov_source"
-     ],
-     "source": "国土交通省(プレスリリース)",
-     "title": "東海汽船株式会社に対する船舶の使用停止命令について〜海上運送法第17条に基づく行政処分〜"
-    },
     {
      "actor_types": [
       "government_jp"
@@ -9781,7 +9767,7 @@
     "government_foreign": "2026-12-30",
     "government_jp": "2026-09-20"
    },
-   "occurrences": 70
+   "occurrences": 71
   },
   "space": {
    "events": [
@@ -9806,71 +9792,6 @@
   },
   "taiwan_china": {
    "events": [
-    {
-     "actor_types": [],
-     "date": "2026-10-02",
-     "item_id": "320bad8f22a0",
-     "origin_region": null,
-     "regions": [
-      "中国",
-      "台湾"
-     ],
-     "signals": [
-      "foreign"
-     ],
-     "source": "reuters.com",
-     "title": "中国の台湾侵攻、28年以前の可能性低下と米関係筋 態勢遅れや総統選で | ロイター"
-    },
-    {
-     "actor_types": [],
-     "date": "2026-10-02",
-     "item_id": "d0f09c72608e",
-     "origin_region": null,
-     "regions": [
-      "中国",
-      "台湾"
-     ],
-     "signals": [
-      "foreign"
-     ],
-     "source": "nikkei.com",
-     "title": "中国が改正国防動員法を施行 民間資源を軍事徴用、台湾統一にらむ"
-    },
-    {
-     "actor_types": [
-      "media"
-     ],
-     "date": "2026-10-02",
-     "item_id": "9092424a95c6",
-     "origin_region": null,
-     "regions": [
-      "台湾",
-      "米国"
-     ],
-     "signals": [
-      "foreign",
-      "multi_source"
-     ],
-     "source": "ニューズウィーク日本版",
-     "title": "台湾の安全保障、米国は関与堅持を 米上院軍事委員長が訴え"
-    },
-    {
-     "actor_types": [
-      "media"
-     ],
-     "date": "2026-10-02",
-     "item_id": "9fb4099c9e2c",
-     "origin_region": null,
-     "regions": [
-      "台湾"
-     ],
-     "signals": [
-      "foreign",
-      "multi_source"
-     ],
-     "source": "朝日新聞",
-     "title": "台湾の蔡英文前総統が訪米へ、退任後初 安全保障めぐる会議で講演"
-    },
     {
      "actor_types": [],
      "date": "2026-10-05",
@@ -12014,7 +11935,7 @@
     "media": "2026-09-26",
     "research": "2026-09-27"
    },
-   "occurrences": 541,
+   "occurrences": 542,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -12429,52 +12350,6 @@
   },
   "ukraine_russia": {
    "events": [
-    {
-     "actor_types": [
-      "government_jp"
-     ],
-     "date": "2026-10-02",
-     "item_id": "18bd3f150cd0",
-     "origin_region": "日本",
-     "regions": [
-      "日本"
-     ],
-     "signals": [
-      "foreign",
-      "gov_source"
-     ],
-     "source": "厚生労働省",
-     "title": "ロシア連邦政府等から提供された抑留者に関する資料を日本側の資料と照合し、抑留中に死亡した者の個人を特定しました"
-    },
-    {
-     "actor_types": [
-      "international_org"
-     ],
-     "date": "2026-10-02",
-     "item_id": "db0c0b78791f",
-     "origin_region": null,
-     "regions": [],
-     "signals": [
-      "foreign"
-     ],
-     "source": "Межа. Новини України.",
-     "title": "トルコと国連がウクライナ・ロシアの黒海停戦協議を準備"
-    },
-    {
-     "actor_types": [
-      "government_jp"
-     ],
-     "date": "2026-10-02",
-     "item_id": "7054f658fcad",
-     "origin_region": "日本",
-     "regions": [],
-     "signals": [
-      "foreign",
-      "gov_source"
-     ],
-     "source": "財務省",
-     "title": "ウクライナ情勢に関する外国為替及び外国貿易法に基づく措置について（令和8年10月2日）"
-    },
     {
      "actor_types": [],
      "date": "2026-10-04",
@@ -17358,6 +17233,18 @@
      ],
      "source": "時事ドットコム",
      "title": "ウクライナで新年停戦 捕虜１４００人交換：時事ドットコム"
+    },
+    {
+     "actor_types": [],
+     "date": "2027-01-01",
+     "item_id": "f14c0420bc2c",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "沖縄タイムス社",
+     "title": "ロシア西部に攻撃、２３人死亡 ウクライナ軍、一時停戦前と知事"
     }
    ],
    "first_seen": "2026-09-20",
@@ -17367,72 +17254,13 @@
     "international_org": "2026-09-24",
     "media": "2026-09-24"
    },
-   "occurrences": 603,
+   "occurrences": 604,
    "signals": {
     "foreign": "2026-09-20"
    }
   },
   "us_stock_move": {
    "events": [
-    {
-     "actor_types": [],
-     "date": "2026-10-02",
-     "item_id": "420dad147956",
-     "origin_region": null,
-     "regions": [
-      "米国"
-     ],
-     "signals": [
-      "foreign"
-     ],
-     "source": "Yahoo!ファイナンス",
-     "title": "米国株式市場、ＮＹダウ４日ぶり反発、ナスダックは続伸(ウエルスアドバイザー)"
-    },
-    {
-     "actor_types": [],
-     "date": "2026-10-02",
-     "item_id": "d11a24875e0a",
-     "origin_region": null,
-     "regions": [
-      "米国"
-     ],
-     "signals": [
-      "foreign"
-     ],
-     "source": "TradingView",
-     "title": "米国株相場、持ち直す ダウ・ナスダックは上げに転じる"
-    },
-    {
-     "actor_types": [],
-     "date": "2026-10-02",
-     "item_id": "ce2bd9b2208d",
-     "origin_region": null,
-     "regions": [
-      "米国"
-     ],
-     "signals": [
-      "foreign"
-     ],
-     "source": "TradingView",
-     "title": "米国株相場、下げ渋り ダウ平均は57ドル安・ナスダックは0.13％安"
-    },
-    {
-     "actor_types": [
-      "media"
-     ],
-     "date": "2026-10-02",
-     "item_id": "9bf8577a2224",
-     "origin_region": null,
-     "regions": [
-      "米国"
-     ],
-     "signals": [
-      "foreign",
-      "multi_source"
-     ],
-     "source": "TradingView",
-     "title": "米国株相場、下げ渋り ダウ平均は57ドル安・ナスダックは0.13％安"
-    },
     {
      "actor_types": [],
      "date": "2026-10-03",
@@ -22052,6 +21880,34 @@
      ],
      "source": "TradingView",
      "title": "米国株相場、軟調 ダウ平均は452ドル安・ナスダックは1.08％安"
+    },
+    {
+     "actor_types": [],
+     "date": "2027-01-01",
+     "item_id": "0f9f97a061a1",
+     "origin_region": null,
+     "regions": [
+      "米国"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "株探",
+     "title": "ダウ先物、ナスダック１００とも下落＝米国株"
+    },
+    {
+     "actor_types": [],
+     "date": "2027-01-01",
+     "item_id": "1190e44336f3",
+     "origin_region": null,
+     "regions": [
+      "米国"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "TradingView",
+     "title": "米国株式市場概況・30日 ダウ・ナスダック、3日続落"
     }
    ],
    "first_seen": "2026-09-20",
@@ -22060,7 +21916,7 @@
     "government_foreign": "2026-12-11",
     "media": "2026-09-23"
    },
-   "occurrences": 657,
+   "occurrences": 658,
    "signals": {}
   },
   "yen_strong": {
@@ -22239,7 +22095,7 @@
     "corporate": "2026-10-28",
     "media": "2026-09-20"
    },
-   "occurrences": 271,
+   "occurrences": 272,
    "signals": {}
   },
   "yen_weak": {
@@ -22774,7 +22630,7 @@
     "media": "2026-09-24",
     "research": "2026-12-22"
    },
-   "occurrences": 510,
+   "occurrences": 511,
    "signals": {}
   }
  }
