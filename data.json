@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 14:31",
+  "generated_at": "2026-12-31 16:31",
   "run_type": "evening",
   "us_market": {
     "sp500": {
@@ -24,13 +24,13 @@
     }
   },
   "fx": {
-    "value": "162.43円",
+    "value": "162.42円",
     "change_pct": -0.19,
     "asof": "12/31終値"
   },
   "nikkei_futures": {
-    "value": "60,725.00",
-    "change_pct": 0.18,
+    "value": "60,460.00",
+    "change_pct": -0.26,
     "asof": "12/31終値"
   },
   "nikkei225": {
@@ -212,11 +212,24 @@
       "investment_sector": "半導体・AI関連",
       "investment_companies": [
         "東京エレクトロン(8035)",
-        "キーエンス(6861)",
-        "ソニー(6758)"
+        "ソニー(6758)",
+        "キーエンス(6861)"
       ],
-      "money_flow": "半導体関連銘柄への資金が流入する可能性がある",
-      "money_flow_type": "expected"
+      "money_flow": "米国の半導体輸出規制強化の報道を受け、半導体関連株への資金流入の傾向がみられる",
+      "money_flow_type": "current"
+    },
+    {
+      "title": "日銀、利上げ見送り「リスク大きい」 円安進行で物価上振れ警戒 12月会合意見 - ニッキンONLINE",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAyVTFwM1BWNFJvNkdoemZQMDNhQTVjNlpPSFctZXd2NEpWQmpQb3d3RjlDZEQ4VHNYR1pmWVhOcXBSUjJBRkxpRDhKU0V3M1c4dVhUNVJ3?oc=5",
+      "source": "ニッキンONLINE",
+      "time": "Mon, 28 Dec 2026 01:54:00 GMT",
+      "investment_sector": "金融・銀行",
+      "investment_companies": [
+        "三菱UFJフィナンシャル・グループ(8306)",
+        "みずほフィナンシャルグループ(8411)"
+      ],
+      "money_flow": "日銀の利上げ見送りを受け、円安局面で輸出関連株への資金が向かう可能性がある",
+      "money_flow_type": "current"
     },
     {
       "title": "【経済回顧2026】乱高下した原油価格、中東情勢に翻弄 27年も高止まりの見方根強く - 産経ニュース",
@@ -225,24 +238,11 @@
       "time": "Mon, 28 Dec 2026 11:27:48 GMT",
       "investment_sector": "エネルギー・資源",
       "investment_companies": [
-        "出光興産(5019)",
         "JXTGホールディングス(5020)",
-        "東京ガス(9531)"
+        "出光興産(5019)",
+        "ENEOSホールディングス(5020)"
       ],
-      "money_flow": "エネルギー関連株への資金が向かうと考えられる",
-      "money_flow_type": "expected"
-    },
-    {
-      "title": "日銀、利上げ見送り「リスク大きい」 円安進行で物価上振れ警戒 12月会合意見 - ニッキンONLINE",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAyVTFwM1BWNFJvNkdoemZQMDNhQTVjNlpPSFctZXd2NEpWQmpQb3d3RjlDZEQ4VHNYR1pmWVhOcXBSUjJBRkxpRDhKU0V3M1c4dVhUNVJ3?oc=5",
-      "source": "ニッキンONLINE",
-      "time": "Mon, 28 Dec 2026 01:54:00 GMT",
-      "investment_sector": "金融・為替",
-      "investment_companies": [
-        "三菱UFJフィナンシャル・グループ(8306)",
-        "みずほフィナンシャルグループ(8411)"
-      ],
-      "money_flow": "金融株への資金流入の傾向がみられる",
+      "money_flow": "中東情勢による原油価格の乱高下を背景に、エネルギー関連株への資金が向かうと考えられる",
       "money_flow_type": "current"
     }
   ],
@@ -789,48 +789,7 @@
       "sector_contrarian": false
     }
   ],
-  "us_good_news": [
-    {
-      "ticker": "CHWY",
-      "company": "Chewy",
-      "category": "earnings_beat",
-      "headline": "Chewy Stock Surges 28% as Earnings Beat and $1.25 Billion Buyback Ignite a Rally",
-      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPQmp3eE1uVEMxVHJiWEwtR3VneGdHNEdST1lBblQzVjVHSmFxY3N2a0NaeXh0NE94LUZBMVJzLUpvQW1IQllzeHdGSG9tbmFzc2RQSXQtYmVabjFjUS1VLXpxWnQxaFNSYkV1M0t1VVhlanNyLWRpQ09Gajh6YXBFOHhPNWdNTkRhNW8yVU84Zk44VWZjQzRjUjloc2JjV1lXUVZheDg1ODNpbkpJckJEclZOMGw5QmZBLVc2YWlub0wxcjJBZXc3QUotYTZCS2dDcHplUnlGU0ZvYWpLZGhrYW9MM0YzbXlOcmVLbHBQQ2R4bEdCaW55V2NkQQ?oc=5",
-      "time": "Wed, 09 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "ticker": "NVDA",
-      "company": "Nvidia",
-      "category": "earnings_beat",
-      "headline": "Nvidia Earnings and Forecasts Beat Expectations",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdFFIYV9qR0U3Q3Q5bFNVM2VscDYtYU01YkxpSDFVRUkxNkYyX0l1NlNDYmRDU25NaHhJR0JvV0tnMDQxRHBvYkx5Y21WaDVwVDA5MjdaNndERWNmZlp2dzVIdm8ySG40RzJRWGVfY1RCdTNkd2NmVlN2Q3JURVpfNWptNDk?oc=5",
-      "time": "Tue, 17 Nov 2026 08:00:00 GMT"
-    },
-    {
-      "ticker": "PLTR",
-      "company": "Palantir",
-      "category": "guidance_raise",
-      "headline": "Learn Why The Bull Case For Palantir Stock Could Change Following Guidance Raise",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMWc2YmlrUmpfa04zSzZ4UFpET2FYMW9OSEFvcEZMZko4bXQwRENRU094QWxibmJCTmxSbjFZeTlmeTAza2hZM0tQeVpIYURBOHRYckdfQU9CdXRHR3p4MzhhX25QWnhHNTdCRjhRRzJzN0hfd0hWUm1VcktGWVF4RS1lajJvUkNIUjFhX21HckxXSEtCb1Y4ag?oc=5",
-      "time": "Wed, 30 Dec 2026 21:09:27 GMT"
-    },
-    {
-      "ticker": "FLGT",
-      "company": "Butterfly Network",
-      "category": "guidance_raise",
-      "headline": "Butterfly Network Stock Gets Fresh Attention After Guidance Raise",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNU3BlTVpuakMzRzJWNU90UWJCeDYwcmlvZUJOWDBiSjJ2SEpKU0pPeUY1UU9IM1VGNklPVkhCOXFGS0RZU2twbG1VN1VzSnJFS0p1aXIzenRidUV6Y3RXUmR4NVNNTEctLVR4VEZRUUxlZ18xbnRmMFh0X0FsT3lOcFdJZUdIQ2gtUFVQU1A2cW9VMnRxX3Y0R3dES01sSVBSdnF2a2pYRVVQY280ejNYc210SXZpYjk3RkQwNEh6bU15eG5XUVpVd2Nka0xpdmJD0gHWAUFVX3lxTE5iOGlnWjdHbjQ2OXI2MzVEekdYMTQ2WF85azV6SEp0YjlQSEQzWlFLMnVPNEdXUUFFdFRkYlZuaVdxN2E3ZXhZbXZVbDVGTjNQdjM5bDVocEU4emNjbXpFMVZqaFFsMlhJTnFEaXNLcExwN1ozSkljczNMUnlBNkk4WG16MXZWRWJIRk0xZDdBSDVPUTM0ZW5qQ2Q0b0pvX3BEVXhZUVhXNHBOQjk1NzBpZlVIUTdvSXFnWlFJdmhWaWxENm44RzZxdWF4cUx5NVFwWlV5aEE?oc=5",
-      "time": "Tue, 29 Dec 2026 11:07:13 GMT"
-    },
-    {
-      "ticker": "CRWD",
-      "company": "CrowdStrike",
-      "category": "upgrade",
-      "headline": "BofA Securities Upgrades CrowdStrike to Buy, Disney Price Target Raised to $155 by Goldman Sachs",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVG96WDhHd0hiOFpjeGhoS3JhWTZzSjY4cm9XMjlwemtpVXhaVnE0bVdsdkRmdlBKMmRVY0t4aWVBOEtpSDZ4NndEUERJWUd5UVMzaWtwZmFlUkNLd1Q3N29NZVRCSHVCcm5xSWVqb25NYm9zbHJ2M09PVjZzcGxDcTlhal8xV1prRk10Z252bUgwWTF0R2t3enplUW45UlVMUk05X3RaVS1pdDAyV1gw?oc=5",
-      "time": "Thu, 24 Dec 2026 13:00:00 GMT"
-    }
-  ],
+  "us_good_news": [],
   "economic_calendar": [
     {
       "date": "2027-01-01",
@@ -979,6 +938,14 @@
       "asof": "12/30 06:03"
     },
     {
+      "code": "6367",
+      "company": "ダイキン工業",
+      "title": "データセンター冷却に商機、ダイキン工業は増収、高砂熱学工業は受注増 - Traders Union",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQLUFKeXFSc2RGWlBRX2ozMnFsSGh3Sl9qY0VhcW1ERXJzOTluR3lZLVctQUtBTUFiSXJvdEk1YUkwLVhCN00xdkxqT0Y1Q2hfbUNKUHlIaDF1Zkd5emxBY2RUOXVya0RmTDJLc1M0bXAyRzV4QzhlaG5IVUFFZjdXT2M1TGtyMEdRUk1meVRTNF9PQ1RsYlgw?oc=5",
+      "keyword": "受注",
+      "asof": "12/25 13:22"
+    },
+    {
       "code": "9983",
       "company": "ファーストリテイリング",
       "title": "小売業界大手の設備投資動向｜数字は語る by 商業施設新聞 - 産業タイムズ社",
@@ -1032,87 +999,86 @@
     "code": "ＧＭＯ－ＰＰ"
   },
   "data_updated_at": {
-    "market_quotes": "2026-12-31 14:31",
-    "tdnet_afterclose": "2026-12-31 14:31",
-    "technical": "2026-12-31 14:31",
-    "growth_candidates": "2026-12-31 14:31",
-    "pre_earnings_watch": "2026-12-31 14:31",
-    "edinet_large_holdings": "2026-12-31 14:31",
-    "economic_calendar": "2026-12-31 14:31",
-    "afterclose_news": "2026-12-31 14:32",
-    "us_good_news": "2026-12-31 14:32",
-    "pre_earnings_indicator": "2026-12-31 14:32"
+    "market_quotes": "2026-12-31 16:31",
+    "tdnet_afterclose": "2026-12-31 16:31",
+    "technical": "2026-12-31 16:31",
+    "growth_candidates": "2026-12-31 16:31",
+    "pre_earnings_watch": "2026-12-31 16:31",
+    "edinet_large_holdings": "2026-12-31 16:31",
+    "economic_calendar": "2026-12-31 16:31",
+    "afterclose_news": "2026-12-31 16:33",
+    "pre_earnings_indicator": "2026-12-31 16:33"
   },
   "edinet_large_holdings": [],
   "data_status": {
     "market_quotes": {
       "state": "updated",
-      "checked_at": "2026-12-31 14:31",
+      "checked_at": "2026-12-31 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "tdnet_morning": {
       "state": "not_requested",
-      "checked_at": "2026-12-31 14:31",
+      "checked_at": "2026-12-31 16:31",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "tdnet_afterclose": {
       "state": "updated",
-      "checked_at": "2026-12-31 14:31",
+      "checked_at": "2026-12-31 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "technical": {
       "state": "updated",
-      "checked_at": "2026-12-31 14:31",
+      "checked_at": "2026-12-31 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "growth_candidates": {
       "state": "updated",
-      "checked_at": "2026-12-31 14:31",
+      "checked_at": "2026-12-31 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "pre_earnings_watch": {
       "state": "updated",
-      "checked_at": "2026-12-31 14:31",
+      "checked_at": "2026-12-31 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "overnight_news": {
       "state": "not_requested",
-      "checked_at": "2026-12-31 14:31",
+      "checked_at": "2026-12-31 16:31",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "afterclose_news": {
       "state": "updated",
-      "checked_at": "2026-12-31 14:32",
+      "checked_at": "2026-12-31 16:33",
       "message": "今回の実行で取得・更新しました。"
     },
     "movers_morning": {
       "state": "not_requested",
-      "checked_at": "2026-12-31 14:31",
+      "checked_at": "2026-12-31 16:31",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "movers_afterclose": {
       "state": "unavailable",
-      "checked_at": "2026-12-31 14:32",
+      "checked_at": "2026-12-31 16:33",
       "message": "話題株分析APIで取得できませんでした。"
     },
     "us_good_news": {
-      "state": "updated",
-      "checked_at": "2026-12-31 14:32",
-      "message": "今回の実行で取得・更新しました。"
+      "state": "unavailable",
+      "checked_at": "2026-12-31 16:33",
+      "message": "ニュース分析APIで取得できませんでした。"
     },
     "edinet_large_holdings": {
       "state": "empty",
-      "checked_at": "2026-12-31 14:31",
+      "checked_at": "2026-12-31 16:31",
       "message": "取得済み・該当する大量保有報告書はありません。"
     },
     "economic_calendar": {
       "state": "updated",
-      "checked_at": "2026-12-31 14:31",
+      "checked_at": "2026-12-31 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "pre_earnings_indicator": {
       "state": "updated",
-      "checked_at": "2026-12-31 14:32",
+      "checked_at": "2026-12-31 16:33",
       "message": "今回の実行で取得・更新しました。"
     }
   },

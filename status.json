@@ -1,57 +1,42 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T14:31:40+09:00",
- "status": "partial",
- "level": "warn",
- "status_message": "情報源55件のうち9件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2026-12-31T14:31:40+09:00",
+ "generated_at": "2026-12-31T16:31:29+09:00",
+ "status": "updated",
+ "level": "ok",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち6件は取得できませんでした。",
+ "last_good_at": "2026-12-31T16:31:29+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 9,
+  "failed": 6,
   "news_total": 36,
-  "news_failed": 8,
+  "news_failed": 5,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "輸出規制 経済安全保障 半導体",
+    "name": "関税 貿易摩擦 通商",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "半導体 AI 投資 増産",
+    "name": "原油価格 OPEC 資源価格",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "自社株買い 増配 TOB 買収",
+    "name": "日本株 東証 株式市場",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "造船 海事 政策 支援 投資",
+    "name": "米国防総省 調達 契約",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "経済産業省 発表",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "米国株 ダウ ナスダック",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "米商務省 輸出規制",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "韓国政府 半導体 支援策",
+    "name": "大学 研究開発 実用化 技術",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -64,7 +49,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 7.7,
+ "duration_sec": 10.1,
  "trigger": "workflow_dispatch",
- "run_number": "1471"
+ "run_number": "1472"
 }
