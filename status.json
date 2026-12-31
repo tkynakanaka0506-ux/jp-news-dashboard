@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T20:31:32+09:00",
+ "generated_at": "2026-12-31T21:10:20+09:00",
  "status": "updated",
  "level": "ok",
  "status_message": "40件のニュースを取得しました。情報源55件のうち3件は取得できませんでした。",
- "last_good_at": "2026-12-31T20:31:32+09:00",
+ "last_good_at": "2026-12-31T21:10:20+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
@@ -16,12 +16,12 @@
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "レアアース 希土類 輸出規制 中国",
+    "name": "関税 貿易摩擦 通商",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "英国政府 産業戦略 投資",
+    "name": "輸出規制 経済安全保障 半導体",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -34,7 +34,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 10.3,
- "trigger": "workflow_dispatch",
- "run_number": "1474"
+ "duration_sec": 8.4,
+ "trigger": "schedule",
+ "run_number": "1475"
 }
