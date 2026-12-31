@@ -1,37 +1,27 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T18:32:01+09:00",
+ "generated_at": "2026-12-31T20:31:32+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち5件は取得できませんでした。",
- "last_good_at": "2026-12-31T18:32:01+09:00",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち3件は取得できませんでした。",
+ "last_good_at": "2026-12-31T20:31:32+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 5,
+  "failed": 3,
   "news_total": 36,
-  "news_failed": 4,
+  "news_failed": 2,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "エヌビディア 生成AI 決算",
+    "name": "レアアース 希土類 輸出規制 中国",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "造船 海事 政策 支援 投資",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "中国政府 産業政策 輸出管理",
+    "name": "英国政府 産業戦略 投資",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -44,7 +34,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 8.7,
+ "duration_sec": 10.3,
  "trigger": "workflow_dispatch",
- "run_number": "1473"
+ "run_number": "1474"
 }
