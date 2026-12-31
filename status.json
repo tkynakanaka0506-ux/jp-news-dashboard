@@ -1,22 +1,47 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T04:31:30+09:00",
- "status": "updated",
- "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち4件は取得できませんでした。",
- "last_good_at": "2027-01-01T04:31:30+09:00",
+ "generated_at": "2027-01-01T06:31:33+09:00",
+ "status": "partial",
+ "level": "warn",
+ "status_message": "情報源55件のうち12件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2027-01-01T06:31:33+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 4,
+  "failed": 12,
   "news_total": 36,
-  "news_failed": 3,
+  "news_failed": 11,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "中東情勢 原油 イスラエル イラン",
+    "name": "日銀 金融政策 金利",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "FRB FOMC 利上げ 利下げ",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "輸出規制 経済安全保障 半導体",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "レアアース 希土類 輸出規制 中国",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "エヌビディア 生成AI 決算",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "造船 海事 政策 支援 投資",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -26,7 +51,22 @@
     "error": "HTTP 429"
    },
    {
-    "name": "韓国政府 半導体 支援策",
+    "name": "経済産業省 発表",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "訪日客 インバウンド 消費",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米エネルギー省 補助金 半導体",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "大学 研究開発 実用化 技術",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -39,7 +79,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 10.0,
+ "duration_sec": 8.2,
  "trigger": "workflow_dispatch",
- "run_number": "1479"
+ "run_number": "1480"
 }
