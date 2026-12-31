@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T10:31:28+09:00",
+ "generated_at": "2026-12-31T12:31:29+09:00",
  "status": "updated",
  "level": "ok",
  "status_message": "40件のニュースを取得しました。情報源55件のうち7件は取得できませんでした。",
- "last_good_at": "2026-12-31T10:31:28+09:00",
+ "last_good_at": "2026-12-31T12:31:29+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
@@ -16,7 +16,12 @@
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "日銀 金融政策 金利",
+    "name": "中東情勢 原油 イスラエル イラン",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "ウクライナ ロシア 停戦",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -26,22 +31,17 @@
     "error": "HTTP 429"
    },
    {
-    "name": "造船 海事 政策 支援 投資",
+    "name": "データセンター投資 GPU調達 AI インフラ",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "訪日客 インバウンド 消費",
+    "name": "上方修正 業績予想 決算",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "米国防総省 調達 契約",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "韓国政府 半導体 支援策",
+    "name": "中国政府 産業政策 輸出管理",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -54,7 +54,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 11.7,
+ "duration_sec": 12.7,
  "trigger": "workflow_dispatch",
- "run_number": "1468"
+ "run_number": "1469"
 }
