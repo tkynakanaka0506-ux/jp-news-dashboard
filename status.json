@@ -1,47 +1,22 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T12:31:29+09:00",
+ "generated_at": "2026-12-31T12:39:16+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち7件は取得できませんでした。",
- "last_good_at": "2026-12-31T12:31:29+09:00",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち2件は取得できませんでした。",
+ "last_good_at": "2026-12-31T12:39:16+09:00",
  "consecutive_failures": 0,
  "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 7,
+  "failed": 2,
   "news_total": 36,
-  "news_failed": 6,
+  "news_failed": 1,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "中東情勢 原油 イスラエル イラン",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "ウクライナ ロシア 停戦",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "台湾 中国 安全保障",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "データセンター投資 GPU調達 AI インフラ",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "上方修正 業績予想 決算",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "中国政府 産業政策 輸出管理",
+    "name": "米商務省 輸出規制",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -54,7 +29,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 12.7,
- "trigger": "workflow_dispatch",
- "run_number": "1469"
+ "duration_sec": 27.1,
+ "trigger": "schedule",
+ "run_number": "1470"
 }
