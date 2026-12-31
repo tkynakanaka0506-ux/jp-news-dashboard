@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 16:31",
+  "generated_at": "2026-12-31 18:31",
   "run_type": "evening",
   "us_market": {
     "sp500": {
@@ -24,13 +24,13 @@
     }
   },
   "fx": {
-    "value": "162.42円",
-    "change_pct": -0.19,
+    "value": "162.48円",
+    "change_pct": -0.16,
     "asof": "12/31終値"
   },
   "nikkei_futures": {
-    "value": "60,460.00",
-    "change_pct": -0.26,
+    "value": "60,425.00",
+    "change_pct": -0.31,
     "asof": "12/31終値"
   },
   "nikkei225": {
@@ -213,23 +213,10 @@
       "investment_companies": [
         "東京エレクトロン(8035)",
         "ソニー(6758)",
-        "キーエンス(6861)"
+        "キヤノン(7751)"
       ],
-      "money_flow": "米国の半導体輸出規制強化の報道を受け、半導体関連株への資金流入の傾向がみられる",
-      "money_flow_type": "current"
-    },
-    {
-      "title": "日銀、利上げ見送り「リスク大きい」 円安進行で物価上振れ警戒 12月会合意見 - ニッキンONLINE",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAyVTFwM1BWNFJvNkdoemZQMDNhQTVjNlpPSFctZXd2NEpWQmpQb3d3RjlDZEQ4VHNYR1pmWVhOcXBSUjJBRkxpRDhKU0V3M1c4dVhUNVJ3?oc=5",
-      "source": "ニッキンONLINE",
-      "time": "Mon, 28 Dec 2026 01:54:00 GMT",
-      "investment_sector": "金融・銀行",
-      "investment_companies": [
-        "三菱UFJフィナンシャル・グループ(8306)",
-        "みずほフィナンシャルグループ(8411)"
-      ],
-      "money_flow": "日銀の利上げ見送りを受け、円安局面で輸出関連株への資金が向かう可能性がある",
-      "money_flow_type": "current"
+      "money_flow": "半導体関連株への資金流入の傾向がみられる",
+      "money_flow_type": "expected"
     },
     {
       "title": "【経済回顧2026】乱高下した原油価格、中東情勢に翻弄 27年も高止まりの見方根強く - 産経ニュース",
@@ -238,11 +225,25 @@
       "time": "Mon, 28 Dec 2026 11:27:48 GMT",
       "investment_sector": "エネルギー・資源",
       "investment_companies": [
-        "JXTGホールディングス(5020)",
+        "INPEX(1605)",
         "出光興産(5019)",
-        "ENEOSホールディングス(5020)"
+        "JXTGホールディングス(5020)"
       ],
-      "money_flow": "中東情勢による原油価格の乱高下を背景に、エネルギー関連株への資金が向かうと考えられる",
+      "money_flow": "エネルギー株への資金が向かう可能性がある",
+      "money_flow_type": "current"
+    },
+    {
+      "title": "日銀、利上げ見送り「リスク大きい」 円安進行で物価上振れ警戒 12月会合意見 - ニッキンONLINE",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAyVTFwM1BWNFJvNkdoemZQMDNhQTVjNlpPSFctZXd2NEpWQmpQb3d3RjlDZEQ4VHNYR1pmWVhOcXBSUjJBRkxpRDhKU0V3M1c4dVhUNVJ3?oc=5",
+      "source": "ニッキンONLINE",
+      "time": "Mon, 28 Dec 2026 01:54:00 GMT",
+      "investment_sector": "為替・金融",
+      "investment_companies": [
+        "三菱UFJフィナンシャル・グループ(8306)",
+        "みずほフィナンシャルグループ(8411)",
+        "野村ホールディングス(8604)"
+      ],
+      "money_flow": "円安が続く中で輸出関連株への資金が向かうと考えられる",
       "money_flow_type": "current"
     }
   ],
@@ -543,7 +544,9 @@
       "squeeze_potential": null,
       "sector": "情報・通信業",
       "sector_avg_change_pct": null,
-      "sector_contrarian": false
+      "sector_contrarian": false,
+      "baked_in_warning": true,
+      "baked_in_reason": "直近5日で+4.69%上昇、52週高値まで0.21%の距離"
     },
     {
       "code": "7267",
@@ -732,7 +735,9 @@
       "squeeze_potential": null,
       "sector": "鉄鋼",
       "sector_avg_change_pct": null,
-      "sector_contrarian": false
+      "sector_contrarian": false,
+      "baked_in_warning": true,
+      "baked_in_reason": "直近5日で+5.90%上昇、52週高値まで0.80%の距離"
     },
     {
       "code": "2413",
@@ -914,6 +919,22 @@
       "asof": "12/28 18:55"
     },
     {
+      "code": "9984",
+      "company": "ソフトバンクグループ",
+      "title": "ソフトバンクGの米データセンター構想試練（時事通信） - Yahoo!ニュース",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5DX0d1eFRWZWRyZHRUaEZqSGhjN1I3Y3FncDZyS1Bocmxaekl0elRCbl82TkR6b1hXTHF3NUd3VUVOR3F2bzRpRm1jank0dFE0X0hsYTlRdE1MNDdSUUpWOU9qSFAtS2RWQUxDck9fOGdhQWE0SE8xWG9TNHotbFU?oc=5",
+      "keyword": "データセンター",
+      "asof": "12/26 20:00"
+    },
+    {
+      "code": "9984",
+      "company": "ソフトバンクグループ",
+      "title": "孫正義氏の80兆円データセンター構想に資金の壁－AIで大勝負、投資家は待てるか - Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAtWHBSalJjQU5VUTcxZmIwX05lbWZrX1ZsdGh5WXNvbFNQOWhsUGgxWmZqcFFMYzJTbGk0NjRFWXh1cmZkbW9LN0M4b3RUR3R4eF9HSTVHc0tNSXZVUXF4WHlFSER5TVk0akZNSDVWbzZ6c0s1WTVj?oc=5",
+      "keyword": "データセンター",
+      "asof": "12/25 11:03"
+    },
+    {
       "code": "6954",
       "company": "ファナック",
       "title": "ファナック（6954）の株価が好決算でも14％下落｜今後は受注2,819億円に注目 - 日本投資機構株式会社",
@@ -970,14 +991,6 @@
       "asof": "12/23 14:06"
     },
     {
-      "code": "6857",
-      "company": "アドバンテスト",
-      "title": "【アドバンテスト／注目銘柄の最新決算を読む】半導体テスター「世界シェア70％超」へ 海外売上高比率99％、来期業績の鍵を握る「世界のAI投資拡大」 - マネーポストWEB",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5XXy1hZW9PWXkwdTR0LWhmTjM2czJyYUFvbFY5OEIxS09iSE1UNzRqNWk3NUE3R0ZmRVJuVzJxdG9Zbi1LYmpj?oc=5",
-      "keyword": "AI投資",
-      "asof": "12/17 17:00"
-    },
-    {
       "code": "5401",
       "company": "日本製鉄",
       "title": "2026-27シーズン オーセンティックジャージーの受注販売について - 釜石シーウェイブスRFC",
@@ -999,86 +1012,87 @@
     "code": "ＧＭＯ－ＰＰ"
   },
   "data_updated_at": {
-    "market_quotes": "2026-12-31 16:31",
-    "tdnet_afterclose": "2026-12-31 16:31",
-    "technical": "2026-12-31 16:31",
-    "growth_candidates": "2026-12-31 16:31",
-    "pre_earnings_watch": "2026-12-31 16:31",
-    "edinet_large_holdings": "2026-12-31 16:31",
-    "economic_calendar": "2026-12-31 16:31",
-    "afterclose_news": "2026-12-31 16:33",
-    "pre_earnings_indicator": "2026-12-31 16:33"
+    "market_quotes": "2026-12-31 18:31",
+    "tdnet_afterclose": "2026-12-31 18:31",
+    "technical": "2026-12-31 18:33",
+    "growth_candidates": "2026-12-31 18:31",
+    "pre_earnings_watch": "2026-12-31 18:31",
+    "edinet_large_holdings": "2026-12-31 18:31",
+    "economic_calendar": "2026-12-31 18:31",
+    "afterclose_news": "2026-12-31 18:33",
+    "movers_afterclose": "2026-12-31 18:33",
+    "pre_earnings_indicator": "2026-12-31 18:33"
   },
   "edinet_large_holdings": [],
   "data_status": {
     "market_quotes": {
       "state": "updated",
-      "checked_at": "2026-12-31 16:31",
+      "checked_at": "2026-12-31 18:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "tdnet_morning": {
       "state": "not_requested",
-      "checked_at": "2026-12-31 16:31",
+      "checked_at": "2026-12-31 18:31",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "tdnet_afterclose": {
       "state": "updated",
-      "checked_at": "2026-12-31 16:31",
+      "checked_at": "2026-12-31 18:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "technical": {
       "state": "updated",
-      "checked_at": "2026-12-31 16:31",
+      "checked_at": "2026-12-31 18:33",
       "message": "今回の実行で取得・更新しました。"
     },
     "growth_candidates": {
       "state": "updated",
-      "checked_at": "2026-12-31 16:31",
+      "checked_at": "2026-12-31 18:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "pre_earnings_watch": {
       "state": "updated",
-      "checked_at": "2026-12-31 16:31",
+      "checked_at": "2026-12-31 18:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "overnight_news": {
       "state": "not_requested",
-      "checked_at": "2026-12-31 16:31",
+      "checked_at": "2026-12-31 18:32",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "afterclose_news": {
       "state": "updated",
-      "checked_at": "2026-12-31 16:33",
+      "checked_at": "2026-12-31 18:33",
       "message": "今回の実行で取得・更新しました。"
     },
     "movers_morning": {
       "state": "not_requested",
-      "checked_at": "2026-12-31 16:31",
+      "checked_at": "2026-12-31 18:32",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "movers_afterclose": {
-      "state": "unavailable",
-      "checked_at": "2026-12-31 16:33",
-      "message": "話題株分析APIで取得できませんでした。"
+      "state": "empty",
+      "checked_at": "2026-12-31 18:33",
+      "message": "取得済み・該当する話題株はありません。"
     },
     "us_good_news": {
       "state": "unavailable",
-      "checked_at": "2026-12-31 16:33",
+      "checked_at": "2026-12-31 18:33",
       "message": "ニュース分析APIで取得できませんでした。"
     },
     "edinet_large_holdings": {
       "state": "empty",
-      "checked_at": "2026-12-31 16:31",
+      "checked_at": "2026-12-31 18:31",
       "message": "取得済み・該当する大量保有報告書はありません。"
     },
     "economic_calendar": {
       "state": "updated",
-      "checked_at": "2026-12-31 16:31",
+      "checked_at": "2026-12-31 18:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "pre_earnings_indicator": {
       "state": "updated",
-      "checked_at": "2026-12-31 16:33",
+      "checked_at": "2026-12-31 18:33",
       "message": "今回の実行で取得・更新しました。"
     }
   },
