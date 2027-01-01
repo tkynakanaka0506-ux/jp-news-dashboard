@@ -1,47 +1,22 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T07:01:36+09:00",
+ "generated_at": "2027-01-02T07:40:51+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "31件のニュースを取得しました。情報源55件のうち7件は取得できませんでした。",
- "last_good_at": "2027-01-02T07:01:36+09:00",
+ "status_message": "35件のニュースを取得しました。情報源55件のうち2件は取得できませんでした。",
+ "last_good_at": "2027-01-02T07:40:51+09:00",
  "consecutive_failures": 0,
- "news_count": 31,
+ "news_count": 35,
  "fetch_health": {
   "total": 55,
-  "failed": 7,
+  "failed": 2,
   "news_total": 36,
-  "news_failed": 6,
+  "news_failed": 1,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "長期金利 国債利回り",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "日本株 東証 株式市場",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "日経平均 急騰 急落",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "上方修正 業績予想 決算",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "経済産業省 発表",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "訪日客 インバウンド 消費",
+    "name": "自社株買い 増配 TOB 買収",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -54,7 +29,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 9.3,
- "trigger": "workflow_dispatch",
- "run_number": "1494"
+ "duration_sec": 26.9,
+ "trigger": "schedule",
+ "run_number": "1495"
 }
