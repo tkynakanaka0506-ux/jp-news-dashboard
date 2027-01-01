@@ -1,67 +1,77 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T15:01:50+09:00",
+ "generated_at": "2027-01-01T17:01:34+09:00",
  "status": "partial",
  "level": "warn",
- "status_message": "情報源55件のうち12件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
- "last_good_at": "2027-01-01T15:01:50+09:00",
+ "status_message": "情報源55件のうち14件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2027-01-01T17:01:34+09:00",
  "consecutive_failures": 0,
- "news_count": 39,
+ "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 12,
+  "failed": 14,
   "news_total": 36,
-  "news_failed": 11,
+  "news_failed": 13,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
-   {
-    "name": "日銀 金融政策 金利",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
    {
     "name": "FRB FOMC 利上げ 利下げ",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "長期金利 国債利回り",
+    "name": "関税 貿易摩擦 通商",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "為替介入 円安 円高",
+    "name": "輸出規制 経済安全保障 半導体",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "中東情勢 原油 イスラエル イラン",
+    "name": "レアアース 希土類 輸出規制 中国",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "日本株 東証 株式市場",
+    "name": "エヌビディア 生成AI 決算",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "経済対策 補正予算 政府",
+    "name": "上方修正 業績予想 決算",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "米国防総省 調達 契約",
+    "name": "自社株買い 増配 TOB 買収",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "英国政府 産業戦略 投資",
+    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "韓国政府 半導体 支援策",
+    "name": "訪日客 インバウンド 消費",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米商務省 輸出規制",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米エネルギー省 補助金 半導体",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中国政府 産業政策 輸出管理",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -79,7 +89,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 7.5,
+ "duration_sec": 10.4,
  "trigger": "workflow_dispatch",
- "run_number": "1485"
+ "run_number": "1486"
 }
