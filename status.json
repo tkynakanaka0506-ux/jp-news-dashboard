@@ -1,47 +1,27 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T09:31:36+09:00",
+ "generated_at": "2027-01-01T11:31:43+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "37件のニュースを取得しました。情報源55件のうち7件は取得できませんでした。",
- "last_good_at": "2027-01-01T09:31:36+09:00",
+ "status_message": "40件のニュースを取得しました。情報源55件のうち3件は取得できませんでした。",
+ "last_good_at": "2027-01-01T11:31:43+09:00",
  "consecutive_failures": 0,
- "news_count": 37,
+ "news_count": 40,
  "fetch_health": {
   "total": 55,
-  "failed": 7,
+  "failed": 3,
   "news_total": 36,
-  "news_failed": 6,
+  "news_failed": 2,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "日銀 金融政策 金利",
+    "name": "経済対策 補正予算 政府",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "長期金利 国債利回り",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "ウクライナ ロシア 停戦",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "訪日客 インバウンド 消費",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "欧州委員会 規制 産業政策",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "韓国政府 半導体 支援策",
+    "name": "米エネルギー省 補助金 半導体",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -54,7 +34,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 8.6,
+ "duration_sec": 7.6,
  "trigger": "workflow_dispatch",
- "run_number": "1482"
+ "run_number": "1483"
 }
