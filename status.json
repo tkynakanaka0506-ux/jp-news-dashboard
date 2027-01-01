@@ -1,27 +1,32 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T00:46:05+09:00",
- "status": "updated",
- "level": "ok",
- "status_message": "40件のニュースを取得しました。情報源55件のうち8件は取得できませんでした。",
- "last_good_at": "2027-01-02T00:46:05+09:00",
+ "generated_at": "2027-01-02T03:01:53+09:00",
+ "status": "partial",
+ "level": "warn",
+ "status_message": "情報源55件のうち11件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2027-01-02T03:01:53+09:00",
  "consecutive_failures": 0,
- "news_count": 40,
+ "news_count": 39,
  "fetch_health": {
   "total": 55,
-  "failed": 8,
+  "failed": 11,
   "news_total": 36,
-  "news_failed": 7,
+  "news_failed": 10,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "関税 貿易摩擦 通商",
+    "name": "輸出規制 経済安全保障 半導体",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
+    "name": "レアアース 希土類 輸出規制 中国",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "電力需要 データセンター 原発",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -31,22 +36,32 @@
     "error": "HTTP 429"
    },
    {
-    "name": "上方修正 業績予想 決算",
+    "name": "日経平均 急騰 急落",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "造船 海事 政策 支援 投資",
+    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "米商務省 輸出規制",
+    "name": "訪日客 インバウンド 消費",
     "kind": "news",
     "error": "HTTP 429"
    },
    {
-    "name": "英国政府 産業戦略 投資",
+    "name": "米エネルギー省 補助金 半導体",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "欧州委員会 規制 産業政策",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中国政府 産業政策 輸出管理",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -59,7 +74,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 8.8,
- "trigger": "schedule",
- "run_number": "1491"
+ "duration_sec": 9.0,
+ "trigger": "workflow_dispatch",
+ "run_number": "1492"
 }
