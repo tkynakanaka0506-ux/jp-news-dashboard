@@ -1,22 +1,27 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T18:31:30+09:00",
+ "generated_at": "2027-01-02T19:47:00+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "35件のニュースを取得しました。情報源55件のうち2件は取得できませんでした。",
- "last_good_at": "2027-01-02T18:31:30+09:00",
+ "status_message": "32件のニュースを取得しました。情報源55件のうち3件は取得できませんでした。",
+ "last_good_at": "2027-01-02T19:47:00+09:00",
  "consecutive_failures": 0,
- "news_count": 35,
+ "news_count": 32,
  "fetch_health": {
   "total": 55,
-  "failed": 2,
+  "failed": 3,
   "news_total": 36,
-  "news_failed": 1,
+  "news_failed": 2,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "日本株 東証 株式市場",
+    "name": "中東情勢 原油 イスラエル イラン",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中国政府 産業政策 輸出管理",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -29,7 +34,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 9.1,
- "trigger": "workflow_dispatch",
- "run_number": "1501"
+ "duration_sec": 9.7,
+ "trigger": "schedule",
+ "run_number": "1502"
 }
