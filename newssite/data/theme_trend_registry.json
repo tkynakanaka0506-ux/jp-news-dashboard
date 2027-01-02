@@ -1021,7 +1021,7 @@
     "media": "2026-09-20",
     "research": "2026-09-20"
    },
-   "occurrences": 680,
+   "occurrences": 681,
    "signals": {
     "multi_source": "2026-09-20"
    }
@@ -4785,7 +4785,7 @@
     "government_jp": "2026-09-20",
     "media": "2026-09-20"
    },
-   "occurrences": 586,
+   "occurrences": 587,
    "signals": {
     "gov_policy": "2026-09-20",
     "gov_source": "2026-09-20",
@@ -5394,15 +5394,50 @@
      ],
      "source": "企業情報オンライン",
      "title": "【中東情勢緊迫】米・イスラエルがイラン攻撃を再開、原油調達と企業のコスト耐性が焦点に"
+    },
+    {
+     "actor_types": [
+      "government_foreign"
+     ],
+     "date": "2027-01-02",
+     "item_id": "c27d453e08a0",
+     "origin_region": "韓国",
+     "regions": [
+      "韓国"
+     ],
+     "signals": [
+      "foreign",
+      "gov_policy"
+     ],
+     "source": "BigGo ファイナンス",
+     "title": "米・イスラエルのイラン再空爆で原油価格が動揺…韓国政府、ガソリン最高価格制を1日で再導入検討"
+    },
+    {
+     "actor_types": [
+      "government_foreign"
+     ],
+     "date": "2027-01-02",
+     "item_id": "ee100ad6453b",
+     "origin_region": "韓国",
+     "regions": [
+      "韓国"
+     ],
+     "signals": [
+      "foreign",
+      "gov_policy"
+     ],
+     "source": "조선일보",
+     "title": "中東情勢再燃、韓国政府「原油急騰ならガソリン最高価格再導入検討」"
     }
    ],
    "first_seen": "2026-09-20",
    "milestones": {
     "corporate": "2026-11-03",
+    "government_foreign": "2027-01-02",
     "government_jp": "2026-10-24",
     "media": "2026-10-28"
    },
-   "occurrences": 268
+   "occurrences": 269
   },
   "oil_down": {
    "events": [
@@ -6387,7 +6422,7 @@
     "corporate": "2026-10-23",
     "media": "2026-09-20"
    },
-   "occurrences": 463
+   "occurrences": 464
   },
   "rate_cut": {
    "events": [
@@ -9550,7 +9585,7 @@
     "media": "2026-10-08",
     "research": "2026-11-13"
    },
-   "occurrences": 440
+   "occurrences": 441
   },
   "shipbuilding_policy": {
    "events": [
@@ -11984,6 +12019,21 @@
      ],
      "source": "Yahoo!ニュース",
      "title": "2027年、台湾を取り巻く安全保障はどうなる 全面侵攻のハードルと中国の戦略的選択"
+    },
+    {
+     "actor_types": [],
+     "date": "2027-01-02",
+     "item_id": "ea16357274b4",
+     "origin_region": null,
+     "regions": [
+      "中国",
+      "台湾"
+     ],
+     "signals": [
+      "foreign"
+     ],
+     "source": "風傳媒日本語版",
+     "title": "【舞台裏】台湾・蔡英文前総統は今、中国をどう見ているのか メモに書き留めた「2文字」 が鍵に"
     }
    ],
    "first_seen": "2026-09-20",
@@ -11995,7 +12045,7 @@
     "media": "2026-09-26",
     "research": "2026-09-27"
    },
-   "occurrences": 562,
+   "occurrences": 563,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -17522,6 +17572,18 @@
      ],
      "source": "Yahoo!ニュース",
      "title": "ロシアとウクライナの年末年始の一時停戦が終了 双方が停戦違反を主張 首都キーウでは空襲警報"
+    },
+    {
+     "actor_types": [],
+     "date": "2027-01-02",
+     "item_id": "db0a7e252961",
+     "origin_region": null,
+     "regions": [],
+     "signals": [
+      "foreign"
+     ],
+     "source": "毎日新聞",
+     "title": "露ウクライナ、一時停戦2回目終了 双方が前線付近で違反行為か"
     }
    ],
    "first_seen": "2026-09-20",
@@ -17531,7 +17593,7 @@
     "international_org": "2026-09-24",
     "media": "2026-09-24"
    },
-   "occurrences": 624,
+   "occurrences": 625,
    "signals": {
     "foreign": "2026-09-20"
    }
@@ -22230,7 +22292,7 @@
     "government_foreign": "2026-12-11",
     "media": "2026-09-23"
    },
-   "occurrences": 679,
+   "occurrences": 680,
    "signals": {}
   },
   "yen_strong": {
@@ -22944,7 +23006,7 @@
     "media": "2026-09-24",
     "research": "2026-12-22"
    },
-   "occurrences": 532,
+   "occurrences": 533,
    "signals": {}
   }
  }

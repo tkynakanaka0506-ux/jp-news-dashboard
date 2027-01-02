@@ -1,32 +1,22 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T16:31:50+09:00",
+ "generated_at": "2027-01-02T18:31:30+09:00",
  "status": "updated",
  "level": "ok",
- "status_message": "24件のニュースを取得しました。情報源55件のうち4件は取得できませんでした。",
- "last_good_at": "2027-01-02T16:31:50+09:00",
+ "status_message": "35件のニュースを取得しました。情報源55件のうち2件は取得できませんでした。",
+ "last_good_at": "2027-01-02T18:31:30+09:00",
  "consecutive_failures": 0,
- "news_count": 24,
+ "news_count": 35,
  "fetch_health": {
   "total": 55,
-  "failed": 4,
+  "failed": 2,
   "news_total": 36,
-  "news_failed": 3,
+  "news_failed": 1,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "長期金利 国債利回り",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "ウクライナ ロシア 停戦",
-    "kind": "news",
-    "error": "HTTP 429"
-   },
-   {
-    "name": "経済安全保障 基幹産業 支援策 国土交通省 経済産業省",
+    "name": "日本株 東証 株式市場",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -39,7 +29,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 8.5,
+ "duration_sec": 9.1,
  "trigger": "workflow_dispatch",
- "run_number": "1500"
+ "run_number": "1501"
 }
