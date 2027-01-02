@@ -1,22 +1,57 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-02T07:40:51+09:00",
- "status": "updated",
- "level": "ok",
- "status_message": "35件のニュースを取得しました。情報源55件のうち2件は取得できませんでした。",
- "last_good_at": "2027-01-02T07:40:51+09:00",
+ "generated_at": "2027-01-02T10:01:27+09:00",
+ "status": "partial",
+ "level": "warn",
+ "status_message": "情報源55件のうち9件を取得できませんでした。載っていない重要ニュースがある可能性があります。",
+ "last_good_at": "2027-01-02T10:01:27+09:00",
  "consecutive_failures": 0,
- "news_count": 35,
+ "news_count": 24,
  "fetch_health": {
   "total": 55,
-  "failed": 2,
+  "failed": 9,
   "news_total": 36,
-  "news_failed": 1,
+  "news_failed": 8,
   "official_total": 19,
   "official_failed": 1,
   "failed_sources": [
    {
-    "name": "自社株買い 増配 TOB 買収",
+    "name": "FRB FOMC 利上げ 利下げ",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "レアアース 希土類 輸出規制 中国",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "電力需要 データセンター 原発",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "Meta Microsoft Amazon Google 設備投資 Capex",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "SNS規制 未成年 プラットフォーム訴訟",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "経済産業省 発表",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "米国株 ダウ ナスダック",
+    "kind": "news",
+    "error": "HTTP 429"
+   },
+   {
+    "name": "中国政府 産業政策 輸出管理",
     "kind": "news",
     "error": "HTTP 429"
    },
@@ -29,7 +64,7 @@
  },
  "market_status": "ok",
  "llm_status": "applied",
- "duration_sec": 26.9,
- "trigger": "schedule",
- "run_number": "1495"
+ "duration_sec": 9.9,
+ "trigger": "workflow_dispatch",
+ "run_number": "1496"
 }
