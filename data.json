@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02 14:30",
+  "generated_at": "2027-01-02 16:31",
   "run_type": "evening",
   "us_market": {
     "sp500": {
@@ -211,12 +211,12 @@
       "time": "Mon, 28 Dec 2026 05:39:49 GMT",
       "investment_sector": "半導体・AI関連",
       "investment_companies": [
-        "TSMC(2377)",
+        "TSMC(2370)",
         "ソニー(6758)",
         "ルネサスエレクトロニクス(6723)"
       ],
       "money_flow": "半導体関連銘柄への資金流入の傾向がみられる",
-      "money_flow_type": "current"
+      "money_flow_type": "expected"
     },
     {
       "title": "【中東情勢緊迫】米・イスラエルがイラン攻撃を再開、原油調達と企業のコスト耐性が焦点に - 企業情報オンライン",
@@ -226,10 +226,11 @@
       "investment_sector": "エネルギー・資源",
       "investment_companies": [
         "INPEX(1605)",
+        "JXエネルギー(5020)",
         "出光興産(5019)"
       ],
-      "money_flow": "原油関連銘柄への資金が向かう可能性がある",
-      "money_flow_type": "current"
+      "money_flow": "エネルギー関連株への資金が向かう可能性がある",
+      "money_flow_type": "expected"
     },
     {
       "title": "協調為替介入を受け利上げペースは加速するか 高市政権から9月利上げ容認メッセージが出るかに注目 野村證券・宍戸知暁 - 野村證券",
@@ -239,10 +240,11 @@
       "investment_sector": "金融・為替",
       "investment_companies": [
         "トヨタ自動車(7203)",
-        "ソフトバンクグループ(9984)"
+        "三菱UFJフィナンシャル・グループ(8306)",
+        "みずほフィナンシャルグループ(8411)"
       ],
-      "money_flow": "円安抑止策への期待から輸出関連株への資金流入が期待できる可能性がある",
-      "money_flow_type": "expected"
+      "money_flow": "円安抑止のための為替介入に対し、円高期待で金融株への資金流入が見られる",
+      "money_flow_type": "current"
     }
   ],
   "movers_afterclose": [],
@@ -788,7 +790,48 @@
       "sector_contrarian": false
     }
   ],
-  "us_good_news": [],
+  "us_good_news": [
+    {
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "category": "earnings_beat",
+      "headline": "Nvidia posted earnings and forecasts that beat expectations",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdFFIYV9qR0U3Q3Q5bFNVM2VscDYtYU01YkxpSDFVRUkxNkYyX0l1NlNDYmRDU25NaHhJR0JvV0tnMDQxRHBvYkx5Y21WaDVwVDA5MjdaNndERWNmZlp2dzVIdm8ySG40RzJRWGVfY1RCdTNkd2NmVlN2Q3JURVpfNWptNDk?oc=5",
+      "time": "Fri, 11 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "ticker": "CHWY",
+      "company": "Chewy",
+      "category": "earnings_beat",
+      "headline": "Chewy stock surges 28% as earnings beat and $1.25 billion buyback ignite a rally",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPQmp3eE1uVEMxVHJiWEwtR3VneGdHNEdST1lBblQzVjVHSmFxY3N2a0NaeXh0NE94LUZBMVJzLUpvQW1IQllzeHdGSG9tbmFzc2RQSXQtYmVabjFjUS1VLXpxWnQxaFNSYkV1M0t1VVhlanNyLWRpQ09Gajh6YXBFOHhPNWdNTkRhNW8yVU84Zk44VWZjQzRjUjloc2JjV1lXUVZheDg1ODNpbkpJckJEclZOMGw5QmZBLVc2YWlub0wxcjJBZXc3QUotYTZCS2dDcHplUnlGU0ZvYWpLZGhrYW9MM0YzbXlOcmVLbHBQQ2R4bEdCaW55V2NkQQ?oc=5",
+      "time": "Wed, 09 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "ticker": "PLTR",
+      "company": "Palantir",
+      "category": "guidance_raise",
+      "headline": "Palantir raises guidance",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMWc2YmlrUmpfa04zSzZ4UFpET2FYMW9OSEFvcEZMZko4bXQwRENRU094QWxibmJCTmxSbjFZeTlmeTAza2hZM0tQeVpIYURBOHRYckdfQU9CdXRHR3p4MzhhX25QWnhHNTdCRjhRRzJzN0hfd0hWUm1VcktGWVF4RS1lajJvUkNIUjFhX21HckxXSEtCb1Y4ag?oc=5",
+      "time": "Wed, 30 Dec 2026 21:09:27 GMT"
+    },
+    {
+      "ticker": "BFNC",
+      "company": "Butterfly Network",
+      "category": "guidance_raise",
+      "headline": "Butterfly Network stock gets fresh attention after guidance raise",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNU3BlTVpuakMzRzJWNU90UWJCeDYwcmlvZUJOWDBiSjJ2SEpKU0pPeUY1UU9IM1VGNklPVkhCOXFGS0RZU2twbG1VN1VzSnJFS0p1aXIzenRidUV6Y3RXUmR4NVNNTEctLVR4VEZRUUxlZ18xbnRmMFh0X0FsT3lOcFdJZUdIQ2gtUFVQU1A2cW9VMnRxX3Y0R3dES01sSVBSdnF2a2pYRVVQY280ejNYc210SXZpYjk3RkQwNEh6bU15eG5XUVpVd2Nka0xpdmJD0gHWAUFVX3lxTE5iOGlnWjdHbjQ2OXI2MzVEekdYMTQ2WF85azV6SEp0YjlQSEQzWlFLMnVPNEdXUUFFdFRkYlZuaVdxN2E3ZXhZbXZVbDVGTjNQdjM5bDVocEU4emNjbXpFMVZqaFFsMlhJTnFEaXNLcExwN1ozSkljczNMUnlBNkk4WG16MXZWRWJIRk0xZDdBSDVPUTM0ZW5qQ2Q0b0pvX3BEVXhZUVhXNHBOQjk1NzBpZlVIUTdvSXFnWlFJdmhWaWxENm44RzZxdWF4cUx5NVFwWlV5aEE?oc=5",
+      "time": "Tue, 29 Dec 2026 11:07:13 GMT"
+    },
+    {
+      "ticker": "",
+      "company": "",
+      "category": "upgrade",
+      "headline": "BofA Securities upgrades CrowdStrike to Buy, Disney price target raised to $155 by Goldman Sachs",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVG96WDhHd0hiOFpjeGhoS3JhWTZzSjY4cm9XMjlwemtpVXhaVnE0bVdsdkRmdlBKMmRVY0t4aWVBOEtpSDZ4NndEUERJWUd5UVMzaWtwZmFlUkNLd1Q3N29NZVRCSHVCcm5xSWVqb25NYm9zbHJ2M09PVjZzcGxDcTlhal8xV1prRk10Z252bUgwWTF0R2t3enplUW45UlVMUk05X3RaVS1pdDAyV1gw?oc=5",
+      "time": "Thu, 24 Dec 2026 13:00:00 GMT"
+    }
+  ],
   "economic_calendar": [
     {
       "date": "2027-02-05",
@@ -1003,10 +1046,10 @@
     {
       "code": "5401",
       "company": "日本製鉄",
-      "title": "日鉄、米製鉄所に４７００億円 生産増強へ設備投資 - 山陽新聞",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBLN1pkU1VyRlRyMW9TUThyUTlFQ0FseWVIeWJHLTRLS09FNThodFFqUU5sM1BMMTFzNWxfeUJGY0JOZWZBWlZPUmN5dHF0M1I1djdjcHUtTEpoUGdrWndSUms1eV9wVTg?oc=5",
-      "keyword": "設備投資",
-      "asof": "12/28 17:35"
+      "title": "日本製鉄、山口製鉄所の新スラブ連続鋳造機が商業運転 生産能力は年約50万トン - 日刊自動車新聞",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9xQUdncS1VLXBENjg4Ml9tZHZMbkxjN2pOamM3TzhpYm5GQ3NzaHdVYmk4Z0pERDhaSWcxMi1abWQyT29nQlZNa3JrZlJ1NVU4MlE?oc=5",
+      "keyword": "生産能力",
+      "asof": "12/22 05:00"
     }
   ],
   "line_notify_last": {
@@ -1014,86 +1057,88 @@
     "code": "ＧＭＯ－ＰＰ"
   },
   "data_updated_at": {
-    "market_quotes": "2027-01-02 14:30",
-    "tdnet_afterclose": "2027-01-02 14:30",
-    "technical": "2027-01-02 14:30",
-    "growth_candidates": "2027-01-02 14:30",
-    "pre_earnings_watch": "2027-01-02 14:30",
-    "edinet_large_holdings": "2027-01-02 14:30",
-    "economic_calendar": "2027-01-02 14:30",
-    "afterclose_news": "2027-01-02 14:32",
-    "pre_earnings_indicator": "2027-01-02 14:32"
+    "market_quotes": "2027-01-02 16:31",
+    "tdnet_afterclose": "2027-01-02 16:31",
+    "technical": "2027-01-02 16:31",
+    "growth_candidates": "2027-01-02 16:31",
+    "pre_earnings_watch": "2027-01-02 16:31",
+    "edinet_large_holdings": "2027-01-02 16:31",
+    "economic_calendar": "2027-01-02 16:31",
+    "afterclose_news": "2027-01-02 16:33",
+    "us_good_news": "2027-01-02 16:33",
+    "movers_afterclose": "2027-01-02 16:33",
+    "pre_earnings_indicator": "2027-01-02 16:33"
   },
   "edinet_large_holdings": [],
   "data_status": {
     "market_quotes": {
       "state": "updated",
-      "checked_at": "2027-01-02 14:30",
+      "checked_at": "2027-01-02 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "tdnet_morning": {
       "state": "not_requested",
-      "checked_at": "2027-01-02 14:30",
+      "checked_at": "2027-01-02 16:31",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "tdnet_afterclose": {
       "state": "updated",
-      "checked_at": "2027-01-02 14:30",
+      "checked_at": "2027-01-02 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "technical": {
       "state": "updated",
-      "checked_at": "2027-01-02 14:30",
+      "checked_at": "2027-01-02 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "growth_candidates": {
       "state": "updated",
-      "checked_at": "2027-01-02 14:30",
+      "checked_at": "2027-01-02 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "pre_earnings_watch": {
       "state": "updated",
-      "checked_at": "2027-01-02 14:30",
+      "checked_at": "2027-01-02 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "overnight_news": {
       "state": "not_requested",
-      "checked_at": "2027-01-02 14:31",
+      "checked_at": "2027-01-02 16:31",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "afterclose_news": {
       "state": "updated",
-      "checked_at": "2027-01-02 14:32",
+      "checked_at": "2027-01-02 16:33",
       "message": "今回の実行で取得・更新しました。"
     },
     "movers_morning": {
       "state": "not_requested",
-      "checked_at": "2027-01-02 14:31",
+      "checked_at": "2027-01-02 16:31",
       "message": "今回の実行モードでは更新対象外です。"
     },
     "movers_afterclose": {
-      "state": "unavailable",
-      "checked_at": "2027-01-02 14:32",
-      "message": "話題株分析APIで取得できませんでした。"
+      "state": "empty",
+      "checked_at": "2027-01-02 16:33",
+      "message": "取得済み・該当する話題株はありません。"
     },
     "us_good_news": {
-      "state": "unavailable",
-      "checked_at": "2027-01-02 14:32",
-      "message": "ニュース分析APIで取得できませんでした。"
+      "state": "updated",
+      "checked_at": "2027-01-02 16:33",
+      "message": "今回の実行で取得・更新しました。"
     },
     "edinet_large_holdings": {
       "state": "empty",
-      "checked_at": "2027-01-02 14:30",
+      "checked_at": "2027-01-02 16:31",
       "message": "取得済み・該当する大量保有報告書はありません。"
     },
     "economic_calendar": {
       "state": "updated",
-      "checked_at": "2027-01-02 14:30",
+      "checked_at": "2027-01-02 16:31",
       "message": "今回の実行で取得・更新しました。"
     },
     "pre_earnings_indicator": {
       "state": "updated",
-      "checked_at": "2027-01-02 14:32",
+      "checked_at": "2027-01-02 16:33",
       "message": "今回の実行で取得・更新しました。"
     }
   },
